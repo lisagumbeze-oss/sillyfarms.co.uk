@@ -1,0 +1,935 @@
+import crypto from 'crypto';
+import { Router } from 'express';
+import { z } from 'zod';
+import { verifyPassword } from '../auth/password.ts';
+import { ADMIN_ROLES, getPermissionsForRole } from '../auth/rbac.ts';
+import {
+  clearSessionCookie,
+  hashToken,
+  setSessionCookie,
+} from '../auth/session.ts';
+import { getServerEnv } from '../config/env.ts';
+import {
+  getMigrationStatus,
+  verifyDatabaseConnectivity,
+} from '../db/client.ts';
+import {
+  appendAuditLog,
+  bootstrapFirstSuperAdmin,
+  countAdminUsers,
+  createAdminSession,
+  createAdminUserAccount,
+  findAdminUserByEmail,
+  invalidateSession,
+  listAdminUsers,
+  listAuditLogs,
+  requireDbSafeAudit,
+  rotateSessionCsrfToken,
+  updateAdminUserRole,
+} from '../db/repositories/adminRepository.ts';
+import {
+  getComplianceDossier,
+  getPrivateDocumentForDownload,
+  listAdminDocuments,
+  listComplianceQueue,
+  submitComplianceDecision,
+  updateDocumentVerificationStatus,
+  uploadPrivateProductDocument,
+} from '../db/repositories/complianceRepository.ts';
+import { emailService } from '../services/email/emailService.ts';
+import { buildAdminLoginSecurityEmail } from '../services/email/templates/index.ts';
+import {
+  createAdminProduct,
+  getAdminDashboardMetrics,
+  getAdminProductDetail,
+  listAdminProducts,
+  updateAdminProduct,
+} from '../db/repositories/productRepository.ts';
+import {
+  createSupplier,
+  getSupplierDetail,
+  listSuppliers,
+  updateSupplier,
+} from '../db/repositories/supplierRepository.ts';
+import {
+  checkLoginRateLimit,
+  clearLoginFailures,
+  getClientIp,
+  recordLoginFailure,
+  requireAdminSession,
+  requireCsrf,
+  requireDatabaseReady,
+  requirePermission,
+  type AuthenticatedAdminRequest,
+} from '../middleware/adminAuth.ts';
+
+export const adminRouter = Router();
+
+const uuidParamSchema = z.string().uuid();
+
+const loginSchema = z.object({
+  email: z.string().email().max(255),
+  password: z.string().min(1).max(200),
+});
+
+const bootstrapSchema = z.object({
+  bootstrapSecret: z.string().min(12).max(200),
+  fullName: z.string().trim().min(2).max(160),
+  email: z.string().email().max(255),
+  password: z.string().min(12).max(200),
+});
+
+const createSupplierSchema = z.object({
+  legalName: z.string().trim().min(2).max(200),
+  tradingName: z.string().trim().max(200).optional().nullable(),
+  registrationNumber: z.string().trim().max(100).optional().nullable(),
+  country: z.string().trim().min(2).max(100),
+  address: z.string().trim().min(5).max(500),
+  contactName: z.string().trim().min(2).max(160),
+  contactEmail: z.string().email().max(255),
+  internalNotes: z.string().trim().max(2000).optional().nullable(),
+});
+
+const updateSupplierSchema = createSupplierSchema.partial().extend({
+  verificationStatus: z
+    .enum(['UNVERIFIED', 'PENDING', 'VERIFIED', 'REJECTED', 'SUSPENDED'])
+    .optional(),
+});
+
+const createProductSchema = z.object({
+  supplierId: z.string().uuid().optional().nullable(),
+  name: z.string().trim().min(2).max(200),
+  slug: z
+    .string()
+    .trim()
+    .min(2)
+    .max(160)
+    .regex(/^[a-z0-9-]+$/),
+  sku: z.string().trim().min(2).max(80),
+  internalDescription: z.string().trim().min(5).max(3000),
+  category: z.string().trim().min(2).max(120),
+  productType: z.string().trim().min(2).max(120),
+  countryOfOrigin: z.string().trim().max(100).optional().nullable(),
+  containsControlledSubstance: z.boolean().optional(),
+  initialVariant: z.object({
+    variantName: z.string().trim().min(1).max(160),
+    sku: z.string().trim().min(2).max(80),
+    size: z.string().trim().max(80).optional().nullable(),
+    packaging: z.string().trim().max(120).optional().nullable(),
+    priceMinorUnits: z.number().int().min(0).max(100_000_00),
+  }),
+  ingredients: z
+    .array(
+      z.object({
+        ingredientName: z.string().trim().min(1).max(160),
+        ingredientDescription: z.string().trim().max(500).optional().nullable(),
+        quantity: z.string().trim().max(64).optional().nullable(),
+        unit: z.string().trim().max(40).optional().nullable(),
+        ingredientSource: z.string().trim().max(160).optional().nullable(),
+      })
+    )
+    .max(50)
+    .optional(),
+  allergens: z
+    .array(
+      z.object({
+        allergenName: z.string().trim().min(1).max(120),
+        allergenStatus: z.enum([
+          'CONTAINS',
+          'MAY_CONTAIN',
+          'FREE_FROM',
+          'PENDING_ASSESSMENT',
+        ]),
+        disclosureNotes: z.string().trim().max(500).optional().nullable(),
+      })
+    )
+    .max(30)
+    .optional(),
+});
+
+const updateProductSchema = z.object({
+  supplierId: z.string().uuid().optional().nullable(),
+  name: z.string().trim().min(2).max(200).optional(),
+  internalDescription: z.string().trim().min(5).max(3000).optional(),
+  category: z.string().trim().min(2).max(120).optional(),
+  productType: z.string().trim().min(2).max(120).optional(),
+  countryOfOrigin: z.string().trim().max(100).optional().nullable(),
+  containsControlledSubstance: z.boolean().optional(),
+});
+
+const complianceDecisionSchema = z.object({
+  requestedStatus: z.enum([
+    'PENDING',
+    'IN_PROGRESS',
+    'NEEDS_INFORMATION',
+    'APPROVED',
+    'REJECTED',
+    'BLOCKED',
+  ]),
+  ingredientsVerified: z.boolean(),
+  supplierVerified: z.boolean(),
+  documentationVerified: z.boolean(),
+  allergenInformationVerified: z.boolean(),
+  legalClassificationVerified: z.boolean(),
+  regulatoryBasisReference: z.string().trim().max(500).default(''),
+  reviewNotes: z.string().trim().min(10).max(3000),
+  explicitConfirmation: z.boolean().default(false),
+});
+
+const uploadDocumentSchema = z.object({
+  productId: z.string().uuid().optional().nullable(),
+  supplierId: z.string().uuid().optional().nullable(),
+  documentType: z.enum([
+    'CERTIFICATE_OF_ANALYSIS',
+    'INGREDIENT_SPECIFICATION',
+    'ALLERGEN_DECLARATION',
+    'NUTRITION_REPORT',
+    'SUPPLIER_VERIFICATION',
+    'REGULATORY_DOCUMENT',
+    'OTHER',
+  ]),
+  documentReference: z.string().trim().min(2).max(160),
+  issuingOrganisation: z.string().trim().min(2).max(200),
+  issueDate: z.string().datetime().optional().nullable(),
+  expiryDate: z.string().datetime().optional().nullable(),
+  originalFilename: z.string().trim().min(1).max(255),
+  mimeType: z.enum(['application/pdf', 'image/png', 'image/jpeg']),
+  base64Content: z.string().min(8).max(15_000_000),
+});
+
+const updateDocumentStatusSchema = z.object({
+  documentStatus: z.enum([
+    'PENDING_VERIFICATION',
+    'VERIFIED',
+    'REJECTED',
+    'EXPIRED',
+  ]),
+});
+
+const createAdminUserSchema = z.object({
+  fullName: z.string().trim().min(2).max(160),
+  email: z.string().email().max(255),
+  password: z.string().min(12).max(200),
+  role: z.enum(ADMIN_ROLES),
+});
+
+const updateAdminRoleSchema = z.object({
+  role: z.enum(ADMIN_ROLES),
+  accountStatus: z.enum(['ACTIVE', 'SUSPENDED']).optional(),
+});
+
+// Public admin infrastructure status check (reveals zero secrets)
+adminRouter.get('/status', async (_req, res) => {
+  const env = getServerEnv();
+  const dbCheck = await verifyDatabaseConnectivity();
+
+  let bootstrapRequired = false;
+  if (dbCheck.connected) {
+    try {
+      const userCount = await countAdminUsers();
+      bootstrapRequired = userCount === 0;
+    } catch {
+      bootstrapRequired = false;
+    }
+  }
+
+  res.json({
+    databaseConfigured: dbCheck.configured,
+    databaseConnected: dbCheck.connected,
+    previewMode: env.previewMode,
+    bootstrapRequired,
+    bootstrapSecretConfigured: env.adminBootstrapSecret !== null,
+  });
+});
+
+// Controlled one-time SUPER_ADMIN bootstrap (requires DB + server ADMIN_BOOTSTRAP_SECRET + 0 existing users)
+adminRouter.post('/auth/bootstrap', requireDatabaseReady, async (req, res, next) => {
+  try {
+    const env = getServerEnv();
+    if (!env.adminBootstrapSecret) {
+      res.status(403).json({
+        error:
+          'Interactive bootstrap is disabled until ADMIN_BOOTSTRAP_SECRET is configured on the server.',
+        code: 'BOOTSTRAP_DISABLED',
+      });
+      return;
+    }
+
+    const parsed = bootstrapSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Invalid bootstrap payload.' });
+      return;
+    }
+
+    const providedHash = Buffer.from(hashToken(parsed.data.bootstrapSecret), 'hex');
+    const expectedHash = Buffer.from(hashToken(env.adminBootstrapSecret), 'hex');
+    if (
+      providedHash.length !== expectedHash.length ||
+      !crypto.timingSafeEqual(providedHash, expectedHash)
+    ) {
+      res.status(403).json({ error: 'Invalid bootstrap secret.' });
+      return;
+    }
+
+    const user = await bootstrapFirstSuperAdmin({
+      fullName: parsed.data.fullName,
+      email: parsed.data.email,
+      password: parsed.data.password,
+      ipAddress: getClientIp(req),
+    });
+
+    res.status(201).json({ user });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Admin Login
+adminRouter.post('/auth/login', requireDatabaseReady, async (req, res, next) => {
+  try {
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Valid email and password are required.' });
+      return;
+    }
+
+    const ip = getClientIp(req);
+    const normalizedEmail = parsed.data.email.trim().toLowerCase();
+    const rateKey = `${ip}:${normalizedEmail}`;
+
+    const rateStatus = await checkLoginRateLimit(rateKey);
+    if (!rateStatus.allowed) {
+      res.setHeader('Retry-After', String(rateStatus.retryAfterSeconds ?? 900));
+      res.status(429).json({
+        error: 'Too many failed login attempts. Please try again later.',
+        code: 'RATE_LIMITED',
+      });
+      return;
+    }
+
+    const userRow = await findAdminUserByEmail(normalizedEmail);
+    if (
+      !userRow ||
+      userRow.accountStatus !== 'ACTIVE' ||
+      !verifyPassword(parsed.data.password, userRow.passwordHash)
+    ) {
+      await recordLoginFailure(rateKey);
+      await requireDbSafeAudit({
+        actorUserId: userRow?.id ?? null,
+        actorEmail: normalizedEmail,
+        action: 'ADMIN_LOGIN_FAILED',
+        targetType: 'admin_session',
+        details: { reason: userRow ? 'INVALID_CREDENTIALS_OR_STATUS' : 'UNKNOWN_EMAIL' },
+        ipAddress: ip,
+      });
+
+      res.status(401).json({
+        error: 'Invalid email address or password.',
+        code: 'INVALID_CREDENTIALS',
+      });
+      return;
+    }
+
+    await clearLoginFailures(rateKey);
+
+    const session = await createAdminSession({
+      adminUserId: userRow.id,
+      email: userRow.email,
+      ipAddress: ip,
+    });
+
+    const securityEmail = buildAdminLoginSecurityEmail({
+      adminName: userRow.fullName,
+      adminEmail: userRow.email,
+      occurredAtIso: new Date().toISOString(),
+      contextNote: 'Administration Centre login',
+    });
+    void emailService
+      .sendTransactionalEmail({
+        to: userRow.email,
+        templateName: 'admin_login_security',
+        idempotencyKey: `admin-login:${hashToken(session.rawSessionToken).slice(0, 24)}`,
+        subject: securityEmail.subject,
+        html: securityEmail.html,
+        text: securityEmail.text,
+      })
+      .catch(() => undefined);
+
+    setSessionCookie(req, res, session.rawSessionToken);
+
+    res.json({
+      user: {
+        id: userRow.id,
+        fullName: userRow.fullName,
+        email: userRow.email,
+        role: userRow.role,
+        permissions: getPermissionsForRole(userRow.role),
+      },
+      csrfToken: session.rawCsrfToken,
+      expiresAt: session.expiresAt.toISOString(),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Admin Session Introspection + CSRF token refresh
+adminRouter.get(
+  '/auth/me',
+  requireDatabaseReady,
+  requireAdminSession,
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const user = req.adminUser!;
+      const csrfToken = await rotateSessionCsrfToken(req.adminSession!.id);
+      res.json({
+        user: {
+          ...user,
+          permissions: getPermissionsForRole(user.role),
+        },
+        csrfToken,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Protected logout
+adminRouter.post(
+  '/auth/logout',
+  requireDatabaseReady,
+  requireAdminSession,
+  requireCsrf,
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      await invalidateSession({
+        sessionId: req.adminSession!.id,
+        adminUserId: req.adminUser!.id,
+        email: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      clearSessionCookie(req, res);
+      res.json({ loggedOut: true });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Protect all downstream /api/admin/* endpoints
+adminRouter.use(requireDatabaseReady, requireAdminSession, requireCsrf);
+
+// Dashboard Metrics
+adminRouter.get(
+  '/dashboard',
+  requirePermission('dashboard:read'),
+  async (_req, res, next) => {
+    try {
+      const metrics = await getAdminDashboardMetrics();
+      res.json({ metrics });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Products
+adminRouter.get(
+  '/products',
+  requirePermission('products:read'),
+  async (req, res, next) => {
+    try {
+      const query = typeof req.query.q === 'string' ? req.query.q : undefined;
+      const productStatus =
+        typeof req.query.productStatus === 'string'
+          ? req.query.productStatus
+          : undefined;
+      const complianceStatus =
+        typeof req.query.complianceStatus === 'string'
+          ? req.query.complianceStatus
+          : undefined;
+      const page = Number.parseInt(String(req.query.page ?? '1'), 10) || 1;
+      const pageSize =
+        Number.parseInt(String(req.query.pageSize ?? '15'), 10) || 15;
+
+      const result = await listAdminProducts({
+        query,
+        productStatus,
+        complianceStatus,
+        page,
+        pageSize,
+      });
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/products',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const parsed = createProductSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'Invalid product payload.',
+          issues: parsed.error.issues.map((i) => i.message),
+        });
+        return;
+      }
+
+      const product = await createAdminProduct({
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.status(201).json({ product });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  '/products/:id',
+  requirePermission('products:read'),
+  async (req, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid product ID format.' });
+        return;
+      }
+
+      const detail = await getAdminProductDetail(idCheck.data);
+      if (!detail) {
+        res.status(404).json({ error: 'Product not found.' });
+        return;
+      }
+      res.json(detail);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  '/products/:id',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid product ID format.' });
+        return;
+      }
+
+      const parsed = updateProductSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid product update payload.' });
+        return;
+      }
+
+      const product = await updateAdminProduct({
+        productId: idCheck.data,
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.json({ product });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Suppliers
+adminRouter.get(
+  '/suppliers',
+  requirePermission('suppliers:read'),
+  async (_req, res, next) => {
+    try {
+      const items = await listSuppliers();
+      res.json({ items });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  '/suppliers/:id',
+  requirePermission('suppliers:read'),
+  async (req, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid supplier ID format.' });
+        return;
+      }
+      const detail = await getSupplierDetail(idCheck.data);
+      if (!detail) {
+        res.status(404).json({ error: 'Supplier not found.' });
+        return;
+      }
+      res.json(detail);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/suppliers',
+  requirePermission('suppliers:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const parsed = createSupplierSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid supplier payload.' });
+        return;
+      }
+
+      const supplier = await createSupplier({
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.status(201).json({ supplier });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  '/suppliers/:id',
+  requirePermission('suppliers:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid supplier ID format.' });
+        return;
+      }
+      const parsed = updateSupplierSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid supplier update payload.' });
+        return;
+      }
+
+      const supplier = await updateSupplier({
+        supplierId: idCheck.data,
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.json({ supplier });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Compliance Review Queue & Decisions
+adminRouter.get(
+  '/compliance',
+  requirePermission('compliance:read'),
+  async (_req, res, next) => {
+    try {
+      const items = await listComplianceQueue();
+      res.json({ items });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  '/compliance/:id',
+  requirePermission('compliance:read'),
+  async (req, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid product ID format.' });
+        return;
+      }
+      const dossier = await getComplianceDossier(idCheck.data);
+      if (!dossier) {
+        res.status(404).json({ error: 'Compliance dossier not found.' });
+        return;
+      }
+      res.json(dossier);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/compliance/:id/decision',
+  requirePermission('compliance:review'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid product ID format.' });
+        return;
+      }
+
+      const parsed = complianceDecisionSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'Invalid compliance decision payload.',
+          issues: parsed.error.issues.map((i) => i.message),
+        });
+        return;
+      }
+
+      const result = await submitComplianceDecision({
+        productId: idCheck.data,
+        reviewerId: req.adminUser!.id,
+        reviewerEmail: req.adminUser!.email,
+        ...parsed.data,
+        ipAddress: getClientIp(req),
+      });
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Private Document Management
+adminRouter.get(
+  '/documents',
+  requirePermission('documents:read'),
+  async (_req, res, next) => {
+    try {
+      const items = await listAdminDocuments();
+      res.json({ items });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/documents',
+  requirePermission('documents:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const parsed = uploadDocumentSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'Invalid document upload payload.',
+          issues: parsed.error.issues.map((i) => i.message),
+        });
+        return;
+      }
+
+      const document = await uploadPrivateProductDocument({
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.status(201).json({ document });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  '/documents/:id/download',
+  requirePermission('documents:read'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid document ID format.' });
+        return;
+      }
+
+      const artifact = await getPrivateDocumentForDownload({
+        documentId: idCheck.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+
+      const safeDownloadName = artifact.originalFilename.replace(/[^a-zA-Z0-9._-]/g, '_');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Type', artifact.mimeType);
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${safeDownloadName}"`
+      );
+      res.setHeader('Content-Length', String(artifact.byteSize));
+      res.status(200).send(artifact.buffer);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  '/documents/:id',
+  requirePermission('compliance:review'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid document ID format.' });
+        return;
+      }
+      const parsed = updateDocumentStatusSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid document status.' });
+        return;
+      }
+
+      const document = await updateDocumentVerificationStatus({
+        documentId: idCheck.data,
+        documentStatus: parsed.data.documentStatus,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.json({ document });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Audit Logs (read-only)
+adminRouter.get(
+  '/audit-logs',
+  requirePermission('audit:read'),
+  async (req, res, next) => {
+    try {
+      const page = Number.parseInt(String(req.query.page ?? '1'), 10) || 1;
+      const pageSize =
+        Number.parseInt(String(req.query.pageSize ?? '25'), 10) || 25;
+      const action =
+        typeof req.query.action === 'string' && req.query.action.trim()
+          ? req.query.action.trim()
+          : undefined;
+      const result = await listAuditLogs({ page, pageSize, action });
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Admin User & Role Management (SUPER_ADMIN only)
+adminRouter.get(
+  '/users',
+  requirePermission('users:manage'),
+  async (_req, res, next) => {
+    try {
+      const items = await listAdminUsers();
+      res.json({ items });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/users',
+  requirePermission('users:manage'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const parsed = createAdminUserSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid administrator account payload.' });
+        return;
+      }
+
+      const user = await createAdminUserAccount({
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.status(201).json({ user });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.patch(
+  '/users/:id',
+  requirePermission('users:manage'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid administrator ID format.' });
+        return;
+      }
+      const parsed = updateAdminRoleSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid role update payload.' });
+        return;
+      }
+
+      const user = await updateAdminUserRole({
+        targetUserId: idCheck.data,
+        newRole: parsed.data.role,
+        accountStatus: parsed.data.accountStatus,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.json({ user });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Safe read-only server configuration overview
+adminRouter.get(
+  '/settings',
+  requirePermission('settings:read'),
+  async (_req, res) => {
+    const env = getServerEnv();
+    const [dbStatus, migrationStatus] = await Promise.all([
+      verifyDatabaseConnectivity(),
+      getMigrationStatus(),
+    ]);
+
+    res.json({
+      storeName: env.storeName,
+      storeDomain: env.storeDomain,
+      businessEmail: env.businessEmail,
+      previewMode: env.previewMode,
+      liveCheckoutEnabled: env.liveCheckoutEnabled,
+      databaseConfigured: dbStatus.configured,
+      databaseConnected: dbStatus.connected,
+      databaseSsl: env.databaseSsl,
+      databasePoolSize: env.databasePoolSize,
+      appliedMigrations: migrationStatus.appliedCount,
+      emailNotificationsEnabled: env.emailNotificationsEnabled,
+      resendConfigured: env.resendApiKey !== null,
+      resendWebhookConfigured: env.resendWebhookSecret !== null,
+      blobStorageConfigured: env.blobReadWriteToken !== null,
+      vercelRuntime: env.isVercel,
+    });
+  }
+);

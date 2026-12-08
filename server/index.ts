@@ -1,0 +1,46 @@
+import express from 'express';
+import { noStoreCacheMiddleware } from './middleware/adminAuth.ts';
+import { apiErrorHandler, securityHeadersMiddleware } from './middleware/security.ts';
+import { adminRouter } from './routes/admin.ts';
+import { catalogueRouter } from './routes/catalogue.ts';
+import { contactRouter } from './routes/contact.ts';
+import { seoRouter } from './routes/seo.ts';
+import { storeRouter } from './routes/store.ts';
+import { webhooksRouter } from './routes/webhooks.ts';
+
+export function createApiApp(): express.Express {
+  const app = express();
+
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+  app.use(securityHeadersMiddleware);
+
+  // Mount Resend webhooks BEFORE global express.json() so exact raw UTF-8 body is preserved for HMAC signature verification
+  app.use(
+    '/api/webhooks',
+    noStoreCacheMiddleware,
+    express.raw({ type: 'application/json', limit: '256kb' }),
+    webhooksRouter
+  );
+
+  // Admin endpoints must never be cached by browser, CDN, or Vercel edge
+  app.use('/api/admin', noStoreCacheMiddleware);
+
+  // Allow up to 15mb JSON for base64 document uploads on admin endpoints; public endpoints remain strictly bounded
+  app.use('/api/admin/documents', express.json({ limit: '15mb' }));
+  app.use(express.json({ limit: '256kb' }));
+
+  app.use('/api/admin', adminRouter);
+  app.use('/api', storeRouter);
+  app.use('/api', catalogueRouter);
+  app.use('/api', contactRouter);
+  app.use('/', seoRouter);
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'API route not found.' });
+  });
+
+  app.use(apiErrorHandler);
+
+  return app;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Silly Farms UK",
+  "description": "Production-grade UK e-commerce storefront foundation for Silly Farms UK operating in controlled preview mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

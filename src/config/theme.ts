@@ -1,0 +1,35 @@
+export const THEME_TOKENS = {
+  colors: {
+    canvas: '#FAF9F6',
+    surface: '#FFFFFF',
+    subtleSurface: '#F2F0EA',
+    warmStone: '#EAE6DC',
+    darkSurface: '#16211B',
+    textPrimary: '#16211B',
+    textSecondary: '#435048',
+    textMuted: '#637068',
+    borderHairline: '#E2DFD6',
+    borderStrong: '#C8C4B8',
+    accentPrimary: '#1E5631',
+    accentPrimaryHover: '#164225',
+    accentWarm: '#C77424',
+    accentBerry: '#A84234',
+    accentSage: '#DCE5DC',
+  },
+  typography: {
+    displayFont: 'Fraunces, Georgia, serif',
+    bodyFont: 'Plus Jakarta Sans, system-ui, sans-serif',
+    monoFont: 'JetBrains Mono, ui-monospace, monospace',
+  },
+  radii: {
+    sm: '0.375rem',
+    md: '0.5rem',
+    lg: '0.875rem',
+  },
+  breakpoints: {
+    sm: '640px',
+    md: '768px',
+    lg: '1024px',
+    xl: '1280px',
+  },
+} as const;

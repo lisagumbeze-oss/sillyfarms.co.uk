@@ -1,0 +1,128 @@
+import dotenv from 'dotenv';
+
+dotenv.config({ quiet: true });
+
+export interface ServerEnvironmentConfig {
+  readonly nodeEnv: string;
+  readonly isProduction: boolean;
+  readonly isVercel: boolean;
+  readonly vercelEnv: string | null;
+  readonly port: number;
+  readonly appUrl: string;
+  readonly previewMode: boolean;
+  readonly liveCheckoutEnabled: boolean;
+  readonly storeName: string;
+  readonly storeDomain: string;
+  readonly businessEmail: string;
+  readonly databaseUrl: string | null;
+  readonly databaseMigrationUrl: string | null;
+  readonly databasePoolSize: number;
+  readonly databaseSsl: 'disable' | 'prefer' | 'require';
+  readonly adminBootstrapSecret: string | null;
+  readonly resendApiKey: string | null;
+  readonly resendWebhookSecret: string | null;
+  readonly emailFrom: string;
+  readonly emailReplyTo: string;
+  readonly emailNotificationsEnabled: boolean;
+  readonly blobReadWriteToken: string | null;
+}
+
+function parsePort(rawPort: string | undefined): number {
+  const parsed = Number.parseInt(rawPort ?? '3000', 10);
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > 65535) {
+    return 3000;
+  }
+  return parsed;
+}
+
+function parsePoolSize(rawSize: string | undefined, defaultMax: number): number {
+  const parsed = Number.parseInt(rawSize ?? String(defaultMax), 10);
+  if (!Number.isFinite(parsed) || parsed < 1 || parsed > 50) {
+    return defaultMax;
+  }
+  return parsed;
+}
+
+function parseSslMode(
+  rawSsl: string | undefined,
+  fallback: 'disable' | 'prefer' | 'require'
+): 'disable' | 'prefer' | 'require' {
+  if (!rawSsl) return fallback;
+  const normalized = rawSsl.trim().toLowerCase();
+  if (normalized === 'disable' || normalized === 'false') return 'disable';
+  if (normalized === 'require' || normalized === 'true') return 'require';
+  if (normalized === 'prefer') return 'prefer';
+  return fallback;
+}
+
+function normaliseAppUrl(rawUrl: string | undefined): string {
+  const fallback = 'https://www.sillyfarms.co.uk';
+  if (!rawUrl) return fallback;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return fallback;
+    }
+    return parsed.origin;
+  } catch {
+    return fallback;
+  }
+}
+
+export function getServerEnv(): ServerEnvironmentConfig {
+  const nodeEnv = process.env.NODE_ENV ?? 'development';
+  const isVercel = process.env.VERCEL === '1';
+  const vercelEnv = process.env.VERCEL_ENV?.trim() || null;
+  const isProduction = nodeEnv === 'production' || vercelEnv === 'production';
+
+  const previewExplicitlyDisabled = process.env.PREVIEW_MODE === 'false';
+  const liveCommerceAllowed = process.env.ALLOW_LIVE_COMMERCE === 'true';
+  const previewMode = !(previewExplicitlyDisabled && liveCommerceAllowed);
+
+  const rawDbUrl =
+    process.env.DATABASE_URL?.trim() ||
+    process.env.POSTGRES_URL?.trim();
+  const rawMigrationUrl =
+    process.env.DATABASE_MIGRATION_URL?.trim() ||
+    process.env.DATABASE_URL_UNPOOLED?.trim() ||
+    process.env.POSTGRES_URL_NON_POOLING?.trim();
+  const rawBootstrapSecret = process.env.ADMIN_BOOTSTRAP_SECRET?.trim();
+  const rawResendKey = process.env.RESEND_API_KEY?.trim();
+  const rawResendWebhookSecret = process.env.RESEND_WEBHOOK_SECRET?.trim();
+  const rawBlobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+
+  const defaultPoolSize = isVercel ? 3 : 10;
+  const defaultSsl = isVercel || isProduction ? 'require' : 'prefer';
+
+  return {
+    nodeEnv,
+    isProduction,
+    isVercel,
+    vercelEnv,
+    port: parsePort(process.env.PORT),
+    appUrl: normaliseAppUrl(process.env.APP_URL),
+    previewMode,
+    liveCheckoutEnabled: false,
+    storeName: 'Silly Farms UK',
+    storeDomain: 'sillyfarms.co.uk',
+    businessEmail: 'info@sillyfarms.co.uk',
+    databaseUrl: rawDbUrl && rawDbUrl.length > 0 ? rawDbUrl : null,
+    databaseMigrationUrl:
+      rawMigrationUrl && rawMigrationUrl.length > 0 ? rawMigrationUrl : null,
+    databasePoolSize: parsePoolSize(process.env.DATABASE_POOL_SIZE, defaultPoolSize),
+    databaseSsl: parseSslMode(process.env.DATABASE_SSL, defaultSsl),
+    adminBootstrapSecret:
+      rawBootstrapSecret && rawBootstrapSecret.length >= 12 ? rawBootstrapSecret : null,
+    resendApiKey: rawResendKey && rawResendKey.length > 0 ? rawResendKey : null,
+    resendWebhookSecret:
+      rawResendWebhookSecret && rawResendWebhookSecret.length > 0
+        ? rawResendWebhookSecret
+        : null,
+    emailFrom:
+      process.env.EMAIL_FROM?.trim() || 'Silly Farms UK <info@sillyfarms.co.uk>',
+    emailReplyTo: process.env.EMAIL_REPLY_TO?.trim() || 'info@sillyfarms.co.uk',
+    emailNotificationsEnabled: process.env.EMAIL_NOTIFICATIONS_ENABLED === 'true',
+    blobReadWriteToken:
+      rawBlobToken && rawBlobToken.length > 0 ? rawBlobToken : null,
+  };
+}
