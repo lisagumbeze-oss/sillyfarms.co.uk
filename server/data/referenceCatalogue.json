@@ -1,0 +1,1069 @@
+{
+  "generatedAt": "2026-12-14T21:42:52.913Z",
+  "collections": [
+    {
+      "slug": "silly-bars",
+      "title": "Mushroom Chocolate Bars",
+      "subtitle": "11 Signature Flavours",
+      "description": "Handcrafted chocolate bars infused with our proprietary nootropic mushroom extract blend. Classic bars contain 15 pieces; Dubai Chocolate features 3 artisan pieces.",
+      "sortOrder": 1,
+      "imageUrl": "/images/collections/silly-bars.jpg"
+    },
+    {
+      "slug": "gummies",
+      "title": "Mushroom Gummies",
+      "subtitle": "9 Bold Fruit Flavours",
+      "description": "Soft, pectin-based fruit gummies formulated with Lion’s Mane, Chaga, Reishi, Cordyceps, and Rhodiola Rosea.",
+      "sortOrder": 2,
+      "imageUrl": "/images/collections/gummies.png"
+    },
+    {
+      "slug": "silly-tabs",
+      "title": "Silly Tabs",
+      "subtitle": "5 Clean Nootropic Packs",
+      "description": "Fast-dissolving chewable tablets in crisp mint and bright citrus-berry profiles. Sold in convenient 3-tab packs.",
+      "sortOrder": 3,
+      "imageUrl": "/images/collections/silly-tabs.png"
+    },
+    {
+      "slug": "clothing",
+      "title": "Clothing",
+      "subtitle": "Limited Graphic Tees",
+      "description": "Official Silly Farms heavyweight graphic t-shirts in sizes S to XL.",
+      "sortOrder": 4,
+      "imageUrl": "/images/collections/clothing.webp"
+    }
+  ],
+  "products": [
+    {
+      "slug": "buttercup",
+      "name": "Buttercup",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-BUTTERCUP",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "Rich chocolate, creamy peanut butter and crunchy bits of peanut butter cup.",
+      "description": "Rich chocolate, creamy peanut butter and crunchy bits of peanut butter cup.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), OH! Nuts Mini Non-Dairy Crunchy Peanut Butter Cups (Partially Defatted Peanut Flour, Peanuts, Citric Acid, Cocoa), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Peanuts",
+        "Milk"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Wheat, Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ffbd35",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115409-buttercup-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-BUTTERCUP-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/buttercup.png"
+    },
+    {
+      "slug": "caramel-crunch",
+      "name": "Caramel Crunch",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-CARAMELCRUNCH",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "Crisp wafer and caramel flavor layered in chocolate.",
+      "description": "Crisp wafer and caramel flavor layered in chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Caramel Chocolate Topping (Artificial Flavor), Sugar, Enriched Wheat Flour (Wheat Flour, Niacin, Folic Acid), Palm Oil, Corn Syrup, Skim Milk.), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk",
+        "Wheat"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ffc059",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115405-caramel-crunch-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-CARAMELCRUNC-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/caramel-crunch.webp"
+    },
+    {
+      "slug": "cinnamagic",
+      "name": "Cinnamagic",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-CINNAMAGIC",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "White chocolate with the crunch of cinnamon toast cereal.",
+      "description": "White chocolate with the crunch of cinnamon toast cereal.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, White Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Titanium Dioxide Color), Coconut Sugar (100% Organic Coconut Palm Sugar), Cascadian Farms Cinnamon Toast Crunch Cereal (Whole Grain Wheat, Rice Flour, Cinnamon, Caramel Color, Folic Acid), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk",
+        "Wheat"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ff9e5a",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115402-cinnamagic-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-CINNAMAGIC-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/cinnamagic.png"
+    },
+    {
+      "slug": "cookies-and-magic",
+      "name": "Cookies and Magic",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-COOKIESANDMAGI",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "A cookies-and-cream bar with a dark cookie crunch.",
+      "description": "A cookies-and-cream bar with a dark cookie crunch.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Oreo Blend (Unbleached Enriched Flour, Niacin, Riboflavin, Baking Soda and/or Calcium Phosphate, Natural Flavor), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk",
+        "Wheat"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#a8aafc",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115403-cookies-and-magic-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-COOKIESANDMA-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/cookies-and-magic.png"
+    },
+    {
+      "slug": "fruity-tunes",
+      "name": "Fruity Tunes",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-FRUITYTUNES",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "White chocolate packed with colorful, fruity cereal crunch.",
+      "description": "White chocolate packed with colorful, fruity cereal crunch.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, White Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Titanium Dioxide Color), Coconut Sugar (100% Organic Coconut Palm Sugar), Nature’s Path Cheetah Chomps Cereal Blend (Rice, Coconut Oil, Yellow 6, Turmeric Oleoresin), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Cordyceps, Chaga, Reishi)",
+      "containsAllergens": [
+        "Milk"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Wheat, Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ff88b3",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115408-fruity-tunes-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-FRUITYTUNES-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/fruity-tunes.png"
+    },
+    {
+      "slug": "matcha-heaven",
+      "name": "Matcha Heaven",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-MATCHAHEAVEN",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "White chocolate and organic matcha powder in one creamy bar.",
+      "description": "White chocolate and organic matcha powder in one creamy bar.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, White Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Titanium Dioxide Color), Coconut Sugar (100% Organic Coconut Palm Sugar), Organic Matcha Powder (Matcha Leaf Powder, L-Theanine, Caffeine), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Wheat, Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#bad768",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115410-matcha-heaven-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-MATCHAHEAVEN-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/matcha-heaven.png"
+    },
+    {
+      "slug": "milk-chocolate",
+      "name": "Milk Chocolate",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-MILKCHOCOLATE",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "The original Silly Farms bar, made with smooth milk chocolate.",
+      "description": "The original Silly Farms bar, made with smooth milk chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Wheat, Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#76cae9",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115401-milk-chocolate-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-MILKCHOCOLAT-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/milk-chocolate.png"
+    },
+    {
+      "slug": "smores",
+      "name": "Smores",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-SMORES",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "Graham cracker crumbs, marshmallow pieces and chocolate.",
+      "description": "Graham cracker crumbs, marshmallow pieces and chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Graham Cracker Crumbs (Folic Acid, Graham Flour, Molasses, Honey) Dehydrated Marshmallow (Cornstarch, Gelatin, FD&C Blue 1), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk",
+        "Wheat"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ebae65",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115406-smores-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-SMORES-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/smores.webp"
+    },
+    {
+      "slug": "strawberry-milkshake",
+      "name": "Strawberry Milkshake",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-STRAWBERRYMILK",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "Creamy chocolate with freeze-dried strawberries and strawberry powder.",
+      "description": "Creamy chocolate with freeze-dried strawberries and strawberry powder.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Freeze Dried Strawberries, Organic Freeze Dried Strawberry Powder, Proprietary Nootropic Mushroom Blend (Lion’s Mane, Reishi, Cordyceps, Chaga, Rhodiola Rosea)",
+      "containsAllergens": [
+        "Milk"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), Wheat, Soy, and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#ff90a6",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115407-strawberry-milkshake-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-STRAWBERRYMI-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/strawberry-milkshake.png"
+    },
+    {
+      "slug": "wavy-wafer",
+      "name": "Wavy Wafer",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-WAVYWAFER",
+      "priceMinorUnits": 2999,
+      "packageUnit": "15 pieces per bar",
+      "shortSummary": "A chocolate bar filled with crisp chocolate wafer pieces.",
+      "description": "A chocolate bar filled with crisp chocolate wafer pieces.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 GRAMS MUSHROOM EXTRACT Cocoa Butter, Cocoa Blend (Sugar, Palm Kernel Oil, Whey, Nonfat Milk Powder, Sunflower Lecithin, Vanilla Powder, Vanilla Extract (Ground Vanilla Beans), Coconut Sugar (100% Organic Coconut Palm Sugar), Bauducco Chocolate Wafers (Cane Sugar, Vegetable Oil, Cornstarch, Natural Flavor, Baking Soda, Wheat Flour, Soy Lecithin), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Cordyceps, Chaga, Reishi)",
+      "containsAllergens": [
+        "Milk",
+        "Wheat",
+        "Soy"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Pistachio, Pecans), and Sesame.",
+      "warningsText": "Read the label before use. Do not drive or operate machinery after use.",
+      "chipColor": "#e6a28b",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115404-wavy-wafer-silly-farms.pdf?v=1751130991",
+      "variants": [
+        {
+          "variantName": "15 pieces per bar",
+          "sku": "SF-BAR-WAVYWAFER-1",
+          "size": "15 pieces per bar",
+          "packaging": "15 pieces per bar",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/wavy-wafer.png"
+    },
+    {
+      "slug": "skittle-gummies",
+      "name": "Skittleburst",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-SKITTLEGUMMIES",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Strawberry, orange, lemon, grape and apple in a soft, fruity chew.",
+      "description": "Strawberry, orange, lemon, grape and apple in a soft, fruity chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavors (Strawberry, Orange, Lemon, Grape, and Apple Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#46d5bb",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Skittle_Burst_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-SKITTLEGUMMI-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/skittle-gummies.jpg"
+    },
+    {
+      "slug": "peach-gummies",
+      "name": "Peachy Euphoria",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-PEACHGUMMIES",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "A soft chew with the mellow sweetness of ripe peaches.",
+      "description": "A soft chew with the mellow sweetness of ripe peaches.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Peach Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#ff9465",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Peachy_Euphoria_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-PEACHGUMMIES-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/peach-gummies.jpg"
+    },
+    {
+      "slug": "mixed-berries-gummies",
+      "name": "Berry Wonderland",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-MIXEDBERRIESGU",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Blueberry, raspberry and strawberry bring a sweet, tart finish.",
+      "description": "Blueberry, raspberry and strawberry bring a sweet, tart finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Blueberry, Raspberry, and Strawberry Juices), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#b197ff",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Berry_Wondrland_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-MIXEDBERRIES-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/mixed-berries-gummies.jpg"
+    },
+    {
+      "slug": "paradise-punch-gummies",
+      "name": "Paradise Punch",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-PARADISEPUNCHG",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Pineapple and passion fruit meet orange, guava and papaya.",
+      "description": "Pineapple and passion fruit meet orange, guava and papaya.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Orange, Pineapple, Passionfruit, Guava, and Papaya Juices), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#64c5ff",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Paradise_Punch_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-PARADISEPUNC-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/paradise-punch-gummies.jpg"
+    },
+    {
+      "slug": "strawberry-gummies",
+      "name": "Strawberry Symphony",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-STRAWBERRYGUMM",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "The familiar sweetness of ripe strawberries in a soft chew.",
+      "description": "The familiar sweetness of ripe strawberries in a soft chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Strawberry Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#ff89a2",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Strawberry_Symphony_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-STRAWBERRYGU-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/strawberry-gummies.jpg"
+    },
+    {
+      "slug": "dragon-bloom-1",
+      "name": "Dragon Bloom",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-DRAGONBLOOM1",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Bright dragon fruit flavor with a delicate floral finish.",
+      "description": "Bright dragon fruit flavor with a delicate floral finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Dragon Fruit Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#fa79bf",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Dragon_Bloom_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-DRAGONBLOOM1-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/dragon-bloom-1.jpg"
+    },
+    {
+      "slug": "pineapple-ghost-pepper-gummies",
+      "name": "Summer Crush",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-PINEAPPLEGHOST",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Sweet orange with a bright citrus finish.",
+      "description": "Sweet orange with a bright citrus finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Orange Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#ff984e",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Summer_Crush_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-PINEAPPLEGHO-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/pineapple-ghost-pepper-gummies.jpg"
+    },
+    {
+      "slug": "melon-magic-gummies",
+      "name": "Melon Magic",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-MELONMAGICGUMM",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Light, juicy watermelon flavor in a soft chew.",
+      "description": "Light, juicy watermelon flavor in a soft chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Watermelon Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#96da82",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Melon_Magic_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-MELONMAGICGU-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/melon-magic-gummies.jpg"
+    },
+    {
+      "slug": "guava-groove",
+      "name": "Guava Groove",
+      "category": "Gummies",
+      "productType": "Gummies",
+      "collectionSlug": "gummies",
+      "sku": "SF-GUM-GUAVAGROOVE",
+      "priceMinorUnits": 2999,
+      "packageUnit": "1 bag",
+      "shortSummary": "Sweet pink guava with a tropical finish.",
+      "description": "Sweet pink guava with a tropical finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "7 Grams Per Bag Cane Sugar, Tapioca Syrup, Distilled Water, Pectin, Natural Flavor (Guava Juice), Citric Acid, Malic Acid, Sodium Citrate, Coconut Oil, Natural Colors, Sunflower Oil, Proprietary Mushroom Blend (Lion’s Mane, Chaga, Reishi, Cordyceps, Rhodiola Rosea).",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#ff9c9c",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Guava_Groove_PSY_COA.pdf?v=1790022604",
+      "variants": [
+        {
+          "variantName": "1 bag",
+          "sku": "SF-GUM-GUAVAGROOVE-1",
+          "size": "1 bag",
+          "packaging": "1 bag",
+          "priceMinorUnits": 2999
+        }
+      ],
+      "imageUrl": "/images/products/guava-groove.jpg"
+    },
+    {
+      "slug": "sunburst-tabs",
+      "name": "Sunburst",
+      "category": "Silly Tabs",
+      "productType": "Silly Tabs",
+      "collectionSlug": "silly-tabs",
+      "sku": "SF-TAB-SUNBURSTTABS",
+      "priceMinorUnits": 1999,
+      "packageUnit": "3 tabs per pack",
+      "shortSummary": "A bright burst of mint with a clean, cool finish.",
+      "description": "A bright burst of mint with a clean, cool finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "333MG Per Serving Natural Binders & Fillers, Proprietary Mushroom & Nootropic blend.",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#a599ff",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Sunburst_PSY_COA.pdf?v=1764905117",
+      "variants": [
+        {
+          "variantName": "3 tabs per pack",
+          "sku": "SF-TAB-SUNBURSTTABS-1",
+          "size": "3 tabs per pack",
+          "packaging": "3 tabs per pack",
+          "priceMinorUnits": 1999
+        }
+      ],
+      "imageUrl": "/images/products/sunburst-tabs.webp"
+    },
+    {
+      "slug": "blue-mintini",
+      "name": "Blue Mintini",
+      "category": "Silly Tabs",
+      "productType": "Silly Tabs",
+      "collectionSlug": "silly-tabs",
+      "sku": "SF-TAB-BLUEMINTINI",
+      "priceMinorUnits": 1999,
+      "packageUnit": "3 tabs per pack",
+      "shortSummary": "A cool mint flavor with a crisp finish.",
+      "description": "A cool mint flavor with a crisp finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "333MG Per Serving Natural Binders & Fillers, Proprietary Mushroom & Nootropic blend.",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#6dbef8",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Silly_Tab_-_Blue_Mintini.pdf?v=1756862768",
+      "variants": [
+        {
+          "variantName": "3 tabs per pack",
+          "sku": "SF-TAB-BLUEMINTINI-1",
+          "size": "3 tabs per pack",
+          "packaging": "3 tabs per pack",
+          "priceMinorUnits": 1999
+        }
+      ],
+      "imageUrl": "/images/products/blue-mintini.webp"
+    },
+    {
+      "slug": "bloomin-cherry",
+      "name": "Bloomin Cherry",
+      "category": "Silly Tabs",
+      "productType": "Silly Tabs",
+      "collectionSlug": "silly-tabs",
+      "sku": "SF-TAB-BLOOMINCHERRY",
+      "priceMinorUnits": 1999,
+      "packageUnit": "3 tabs per pack",
+      "shortSummary": "Sweet cherry flavor with a hint of tartness.",
+      "description": "Sweet cherry flavor with a hint of tartness.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "333MG Per Serving Natural Binders & Fillers, Proprietary Mushroom & Nootropic blend.",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#ff788e",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Bloomin_Cherry_COA.pdf?v=1764905117",
+      "variants": [
+        {
+          "variantName": "3 tabs per pack",
+          "sku": "SF-TAB-BLOOMINCHERR-1",
+          "size": "3 tabs per pack",
+          "packaging": "3 tabs per pack",
+          "priceMinorUnits": 1999
+        }
+      ],
+      "imageUrl": "/images/products/bloomin-cherry.webp"
+    },
+    {
+      "slug": "lemon-zesty",
+      "name": "Lemon Zesty",
+      "category": "Silly Tabs",
+      "productType": "Silly Tabs",
+      "collectionSlug": "silly-tabs",
+      "sku": "SF-TAB-LEMONZESTY",
+      "priceMinorUnits": 1999,
+      "packageUnit": "3 tabs per pack",
+      "shortSummary": "A punch of lemon with a tangy citrus finish.",
+      "description": "A punch of lemon with a tangy citrus finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "333MG Per Serving Natural Binders & Fillers, Proprietary Mushroom & Nootropic blend.",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#cddd50",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Lemon_Zesty_PSY_COA.pdf?v=1764905117",
+      "variants": [
+        {
+          "variantName": "3 tabs per pack",
+          "sku": "SF-TAB-LEMONZESTY-1",
+          "size": "3 tabs per pack",
+          "packaging": "3 tabs per pack",
+          "priceMinorUnits": 1999
+        }
+      ],
+      "imageUrl": "/images/products/lemon-zesty.webp"
+    },
+    {
+      "slug": "popmint",
+      "name": "Popmint",
+      "category": "Silly Tabs",
+      "productType": "Silly Tabs",
+      "collectionSlug": "silly-tabs",
+      "sku": "SF-TAB-POPMINT",
+      "priceMinorUnits": 1999,
+      "packageUnit": "3 tabs per pack",
+      "shortSummary": "A bold pop of mint that finishes cool and fresh.",
+      "description": "A bold pop of mint that finishes cool and fresh.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
+      "ingredientsText": "333MG Per Serving Natural Binders & Fillers, Proprietary Mushroom & Nootropic blend.",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRI's or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#6fdabf",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Popmint_PSY_COA.pdf?v=1764905117",
+      "variants": [
+        {
+          "variantName": "3 tabs per pack",
+          "sku": "SF-TAB-POPMINT-1",
+          "size": "3 tabs per pack",
+          "packaging": "3 tabs per pack",
+          "priceMinorUnits": 1999
+        }
+      ],
+      "imageUrl": "/images/products/popmint.webp"
+    },
+    {
+      "slug": "dubai-chocolate",
+      "name": "Dubai Chocolate",
+      "category": "Chocolate",
+      "productType": "Chocolate",
+      "collectionSlug": "silly-bars",
+      "sku": "SF-BAR-DUBAI",
+      "priceMinorUnits": 3499,
+      "packageUnit": "3 pieces per bar",
+      "shortSummary": "Rich milk chocolate layered with crisp roasted kadayif pastry and creamy pistachio filling.",
+      "description": "Rich milk chocolate layered with crisp roasted kadayif pastry and creamy pistachio filling.\n\nPack size: 3 pieces per bar. Lab-tested botanical & nootropic formulation.",
+      "ingredientsText": "10 GRAMS MUSHROOM EXTRACT Sugar, Cocoa Butter, Whole Milk Powder, Chocolate Liquor, Whey Powder, Vanilla Powder, Vanilla Extract (Finely Ground Vanilla Beans) Emulsifiers, Filling (Pistachio, Sugar, Vegetable Fat, Roasted Kadayif, Wheat Flour, Water), Proprietary Nootropic Mushroom Blend (Lion’s Mane, Cordyceps, Chaga, Reishi)",
+      "containsAllergens": [
+        "Milk",
+        "Tree Nuts (Pistachio)",
+        "Wheat"
+      ],
+      "facilityAllergensText": "This product is processed in a facility that also processes Peanuts, Tree Nuts (Hazelnut, Almond, Walnut, Coconut, Pecans), and Sesame.",
+      "warningsText": "Do not operate a vehicle or heavy machinery while taking this product. Do not take this product if you are pregnant, lactating, or taking medications. Individuals who have taken or are currently taking SSRIs or any other serotonin modifiers may experience a significant reduction in the effects.",
+      "chipColor": "#b6e4bc",
+      "coaPdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/3986165540683785581.pdf?v=1758662071",
+      "variants": [
+        {
+          "variantName": "3 pieces per bar",
+          "sku": "SF-BAR-DUBAI-1",
+          "size": "3 pieces per bar",
+          "packaging": "Single Bar (3 pieces)",
+          "priceMinorUnits": 3499
+        }
+      ],
+      "imageUrl": "/images/products/dubai-chocolate.png"
+    },
+    {
+      "slug": "silly-shirt",
+      "name": "Silly Lover - T-Shirt",
+      "category": "Clothing",
+      "productType": "Clothing",
+      "collectionSlug": "clothing",
+      "sku": "SF-APP-LOVER",
+      "priceMinorUnits": 6000,
+      "packageUnit": "Unisex Heavyweight Tee",
+      "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Farms Lover artwork.",
+      "description": "Heavyweight cotton graphic tee featuring original Silly Farms Lover artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
+      "ingredientsText": "100% Combed Ring-Spun Cotton",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Machine wash cold inside out. Tumble dry low.",
+      "chipColor": "#f5b8c8",
+      "coaPdfUrl": null,
+      "variants": [
+        {
+          "variantName": "Size S",
+          "sku": "SF-APP-LOVER-S",
+          "size": "S",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size M",
+          "sku": "SF-APP-LOVER-M",
+          "size": "M",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size L",
+          "sku": "SF-APP-LOVER-L",
+          "size": "L",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size XL",
+          "sku": "SF-APP-LOVER-XL",
+          "size": "XL",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        }
+      ],
+      "imageUrl": "/images/products/silly-shirt.webp"
+    },
+    {
+      "slug": "silly-smoke",
+      "name": "Silly Smoke - T-Shirt",
+      "category": "Clothing",
+      "productType": "Clothing",
+      "collectionSlug": "clothing",
+      "sku": "SF-APP-SMOKE",
+      "priceMinorUnits": 6000,
+      "packageUnit": "Unisex Heavyweight Tee",
+      "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Smoke artwork.",
+      "description": "Heavyweight cotton graphic tee featuring original Silly Smoke artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
+      "ingredientsText": "100% Combed Ring-Spun Cotton",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Machine wash cold inside out. Tumble dry low.",
+      "chipColor": "#c9d1cb",
+      "coaPdfUrl": null,
+      "variants": [
+        {
+          "variantName": "Size S",
+          "sku": "SF-APP-SMOKE-S",
+          "size": "S",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size M",
+          "sku": "SF-APP-SMOKE-M",
+          "size": "M",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size L",
+          "sku": "SF-APP-SMOKE-L",
+          "size": "L",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size XL",
+          "sku": "SF-APP-SMOKE-XL",
+          "size": "XL",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        }
+      ],
+      "imageUrl": "/images/products/silly-smoke.webp"
+    },
+    {
+      "slug": "silly-stars",
+      "name": "Silly Stars - T-Shirt",
+      "category": "Clothing",
+      "productType": "Clothing",
+      "collectionSlug": "clothing",
+      "sku": "SF-APP-STARS",
+      "priceMinorUnits": 6000,
+      "packageUnit": "Unisex Heavyweight Tee",
+      "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Stars artwork.",
+      "description": "Heavyweight cotton graphic tee featuring original Silly Stars artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
+      "ingredientsText": "100% Combed Ring-Spun Cotton",
+      "containsAllergens": [],
+      "facilityAllergensText": null,
+      "warningsText": "Machine wash cold inside out. Tumble dry low.",
+      "chipColor": "#ffd875",
+      "coaPdfUrl": null,
+      "variants": [
+        {
+          "variantName": "Size S",
+          "sku": "SF-APP-STARS-S",
+          "size": "S",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size M",
+          "sku": "SF-APP-STARS-M",
+          "size": "M",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size L",
+          "sku": "SF-APP-STARS-L",
+          "size": "L",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        },
+        {
+          "variantName": "Size XL",
+          "sku": "SF-APP-STARS-XL",
+          "size": "XL",
+          "packaging": "Apparel",
+          "priceMinorUnits": 6000
+        }
+      ],
+      "imageUrl": "/images/products/silly-stars.webp"
+    }
+  ],
+  "coas": [
+    {
+      "title": "BUTTERCUP",
+      "category": "Chocolates",
+      "productSlug": "buttercup",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115409-buttercup-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "CARAMEL CRUNCH",
+      "category": "Chocolates",
+      "productSlug": "caramel-crunch",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115405-caramel-crunch-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "CINNAMAGIC",
+      "category": "Chocolates",
+      "productSlug": "cinnamagic",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115402-cinnamagic-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "COOKIES AND MAGIC",
+      "category": "Chocolates",
+      "productSlug": "cookies-and-magic",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115403-cookies-and-magic-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "FRUITY TUNES",
+      "category": "Chocolates",
+      "productSlug": "fruity-tunes",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115408-fruity-tunes-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "MATCHA HEAVEN",
+      "category": "Chocolates",
+      "productSlug": "matcha-heaven",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115410-matcha-heaven-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "MILK CHOCOLATE",
+      "category": "Chocolates",
+      "productSlug": "milk-chocolate",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115401-milk-chocolate-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "SMORES",
+      "category": "Chocolates",
+      "productSlug": "smores",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115406-smores-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "STRAWBERRY MILKSHAKE",
+      "category": "Chocolates",
+      "productSlug": "strawberry-milkshake",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115407-strawberry-milkshake-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "WAVY WAFER",
+      "category": "Chocolates",
+      "productSlug": "wavy-wafer",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/115404-wavy-wafer-silly-farms.pdf?v=1751130991"
+    },
+    {
+      "title": "Dubai Chocolate",
+      "category": "Chocolates",
+      "productSlug": "dubai-chocolate",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/3986165540683785581.pdf?v=1758662071"
+    },
+    {
+      "title": "Bloomin Cherry",
+      "category": "Tablets",
+      "productSlug": "bloomin-cherry",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Bloomin_Cherry_COA.pdf?v=1764905117"
+    },
+    {
+      "title": "Blue Mintini",
+      "category": "Tablets",
+      "productSlug": "blue-mintini",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Silly_Tab_-_Blue_Mintini.pdf?v=1756862768"
+    },
+    {
+      "title": "Lemon Zesty",
+      "category": "Tablets",
+      "productSlug": "lemon-zesty",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Lemon_Zesty_PSY_COA.pdf?v=1764905117"
+    },
+    {
+      "title": "Popmint",
+      "category": "Tablets",
+      "productSlug": "popmint",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Popmint_PSY_COA.pdf?v=1764905117"
+    },
+    {
+      "title": "Sunburst",
+      "category": "Tablets",
+      "productSlug": "sunburst-tabs",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/SILLY_TAB_Sunburst_PSY_COA.pdf?v=1764905117"
+    },
+    {
+      "title": "Berry Wonderland",
+      "category": "Gummies",
+      "productSlug": "mixed-berries-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Berry_Wondrland_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Melon Magic",
+      "category": "Gummies",
+      "productSlug": "melon-magic-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Melon_Magic_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Paradise Punch",
+      "category": "Gummies",
+      "productSlug": "paradise-punch-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Paradise_Punch_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Peachy Euphoria",
+      "category": "Gummies",
+      "productSlug": "peach-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Peachy_Euphoria_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Summer Crush",
+      "category": "Gummies",
+      "productSlug": "pineapple-ghost-pepper-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Summer_Crush_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Skittleburst",
+      "category": "Gummies",
+      "productSlug": "skittle-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Skittle_Burst_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Strawberry Symphony",
+      "category": "Gummies",
+      "productSlug": "strawberry-gummies",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Strawberry_Symphony_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Dragon Bloom",
+      "category": "Gummies",
+      "productSlug": "dragon-bloom-1",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Dragon_Bloom_PSY_COA.pdf?v=1790022604"
+    },
+    {
+      "title": "Guava Groove",
+      "category": "Gummies",
+      "productSlug": "guava-groove",
+      "pdfUrl": "https://cdn.shopify.com/s/files/1/0678/7665/1262/files/Guava_Groove_PSY_COA.pdf?v=1790022604"
+    }
+  ]
+}
