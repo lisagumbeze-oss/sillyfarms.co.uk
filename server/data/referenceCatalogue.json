@@ -42,7 +42,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-BUTTERCUP",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "Rich chocolate, creamy peanut butter and crunchy bits of peanut butter cup.",
       "description": "Rich chocolate, creamy peanut butter and crunchy bits of peanut butter cup.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -61,7 +61,7 @@
           "sku": "SF-BAR-BUTTERCUP-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/buttercup.png"
@@ -73,7 +73,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-CARAMELCRUNCH",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "Crisp wafer and caramel flavor layered in chocolate.",
       "description": "Crisp wafer and caramel flavor layered in chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -92,7 +92,7 @@
           "sku": "SF-BAR-CARAMELCRUNC-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/caramel-crunch.webp"
@@ -104,7 +104,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-CINNAMAGIC",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "White chocolate with the crunch of cinnamon toast cereal.",
       "description": "White chocolate with the crunch of cinnamon toast cereal.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -123,7 +123,7 @@
           "sku": "SF-BAR-CINNAMAGIC-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/cinnamagic.png"
@@ -135,7 +135,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-COOKIESANDMAGI",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "A cookies-and-cream bar with a dark cookie crunch.",
       "description": "A cookies-and-cream bar with a dark cookie crunch.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -154,7 +154,7 @@
           "sku": "SF-BAR-COOKIESANDMA-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/cookies-and-magic.png"
@@ -166,7 +166,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-FRUITYTUNES",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "White chocolate packed with colorful, fruity cereal crunch.",
       "description": "White chocolate packed with colorful, fruity cereal crunch.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -184,7 +184,7 @@
           "sku": "SF-BAR-FRUITYTUNES-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/fruity-tunes.png"
@@ -196,7 +196,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-MATCHAHEAVEN",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "White chocolate and organic matcha powder in one creamy bar.",
       "description": "White chocolate and organic matcha powder in one creamy bar.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -214,7 +214,7 @@
           "sku": "SF-BAR-MATCHAHEAVEN-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/matcha-heaven.png"
@@ -226,7 +226,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-MILKCHOCOLATE",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "The original Silly Farms bar, made with smooth milk chocolate.",
       "description": "The original Silly Farms bar, made with smooth milk chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -244,7 +244,7 @@
           "sku": "SF-BAR-MILKCHOCOLAT-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/milk-chocolate.png"
@@ -256,7 +256,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-SMORES",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "Graham cracker crumbs, marshmallow pieces and chocolate.",
       "description": "Graham cracker crumbs, marshmallow pieces and chocolate.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -275,7 +275,7 @@
           "sku": "SF-BAR-SMORES-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/smores.webp"
@@ -287,7 +287,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-STRAWBERRYMILK",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "Creamy chocolate with freeze-dried strawberries and strawberry powder.",
       "description": "Creamy chocolate with freeze-dried strawberries and strawberry powder.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -305,7 +305,7 @@
           "sku": "SF-BAR-STRAWBERRYMI-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/strawberry-milkshake.png"
@@ -317,7 +317,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-WAVYWAFER",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "15 pieces per bar",
       "shortSummary": "A chocolate bar filled with crisp chocolate wafer pieces.",
       "description": "A chocolate bar filled with crisp chocolate wafer pieces.\n\nPack size: 15 pieces per bar. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -337,7 +337,7 @@
           "sku": "SF-BAR-WAVYWAFER-1",
           "size": "15 pieces per bar",
           "packaging": "15 pieces per bar",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/wavy-wafer.png"
@@ -349,7 +349,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-SKITTLEGUMMIES",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Strawberry, orange, lemon, grape and apple in a soft, fruity chew.",
       "description": "Strawberry, orange, lemon, grape and apple in a soft, fruity chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -365,7 +365,7 @@
           "sku": "SF-GUM-SKITTLEGUMMI-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/skittle-gummies.jpg"
@@ -377,7 +377,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-PEACHGUMMIES",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "A soft chew with the mellow sweetness of ripe peaches.",
       "description": "A soft chew with the mellow sweetness of ripe peaches.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -393,7 +393,7 @@
           "sku": "SF-GUM-PEACHGUMMIES-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/peach-gummies.jpg"
@@ -405,7 +405,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-MIXEDBERRIESGU",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Blueberry, raspberry and strawberry bring a sweet, tart finish.",
       "description": "Blueberry, raspberry and strawberry bring a sweet, tart finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -421,7 +421,7 @@
           "sku": "SF-GUM-MIXEDBERRIES-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/mixed-berries-gummies.jpg"
@@ -433,7 +433,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-PARADISEPUNCHG",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Pineapple and passion fruit meet orange, guava and papaya.",
       "description": "Pineapple and passion fruit meet orange, guava and papaya.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -449,7 +449,7 @@
           "sku": "SF-GUM-PARADISEPUNC-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/paradise-punch-gummies.jpg"
@@ -461,7 +461,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-STRAWBERRYGUMM",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "The familiar sweetness of ripe strawberries in a soft chew.",
       "description": "The familiar sweetness of ripe strawberries in a soft chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -477,7 +477,7 @@
           "sku": "SF-GUM-STRAWBERRYGU-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/strawberry-gummies.jpg"
@@ -489,7 +489,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-DRAGONBLOOM1",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Bright dragon fruit flavor with a delicate floral finish.",
       "description": "Bright dragon fruit flavor with a delicate floral finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -505,7 +505,7 @@
           "sku": "SF-GUM-DRAGONBLOOM1-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/dragon-bloom-1.jpg"
@@ -517,7 +517,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-PINEAPPLEGHOST",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Sweet orange with a bright citrus finish.",
       "description": "Sweet orange with a bright citrus finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -533,7 +533,7 @@
           "sku": "SF-GUM-PINEAPPLEGHO-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/pineapple-ghost-pepper-gummies.jpg"
@@ -545,7 +545,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-MELONMAGICGUMM",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Light, juicy watermelon flavor in a soft chew.",
       "description": "Light, juicy watermelon flavor in a soft chew.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -561,7 +561,7 @@
           "sku": "SF-GUM-MELONMAGICGU-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/melon-magic-gummies.jpg"
@@ -573,7 +573,7 @@
       "productType": "Gummies",
       "collectionSlug": "gummies",
       "sku": "SF-GUM-GUAVAGROOVE",
-      "priceMinorUnits": 2999,
+      "priceMinorUnits": 2339,
       "packageUnit": "1 bag",
       "shortSummary": "Sweet pink guava with a tropical finish.",
       "description": "Sweet pink guava with a tropical finish.\n\nPack size: 1 bag. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -589,7 +589,7 @@
           "sku": "SF-GUM-GUAVAGROOVE-1",
           "size": "1 bag",
           "packaging": "1 bag",
-          "priceMinorUnits": 2999
+          "priceMinorUnits": 2339
         }
       ],
       "imageUrl": "/images/products/guava-groove.jpg"
@@ -601,7 +601,7 @@
       "productType": "Silly Tabs",
       "collectionSlug": "silly-tabs",
       "sku": "SF-TAB-SUNBURSTTABS",
-      "priceMinorUnits": 1999,
+      "priceMinorUnits": 1559,
       "packageUnit": "3 tabs per pack",
       "shortSummary": "A bright burst of mint with a clean, cool finish.",
       "description": "A bright burst of mint with a clean, cool finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -617,7 +617,7 @@
           "sku": "SF-TAB-SUNBURSTTABS-1",
           "size": "3 tabs per pack",
           "packaging": "3 tabs per pack",
-          "priceMinorUnits": 1999
+          "priceMinorUnits": 1559
         }
       ],
       "imageUrl": "/images/products/sunburst-tabs.webp"
@@ -629,7 +629,7 @@
       "productType": "Silly Tabs",
       "collectionSlug": "silly-tabs",
       "sku": "SF-TAB-BLUEMINTINI",
-      "priceMinorUnits": 1999,
+      "priceMinorUnits": 1559,
       "packageUnit": "3 tabs per pack",
       "shortSummary": "A cool mint flavor with a crisp finish.",
       "description": "A cool mint flavor with a crisp finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -645,7 +645,7 @@
           "sku": "SF-TAB-BLUEMINTINI-1",
           "size": "3 tabs per pack",
           "packaging": "3 tabs per pack",
-          "priceMinorUnits": 1999
+          "priceMinorUnits": 1559
         }
       ],
       "imageUrl": "/images/products/blue-mintini.webp"
@@ -657,7 +657,7 @@
       "productType": "Silly Tabs",
       "collectionSlug": "silly-tabs",
       "sku": "SF-TAB-BLOOMINCHERRY",
-      "priceMinorUnits": 1999,
+      "priceMinorUnits": 1559,
       "packageUnit": "3 tabs per pack",
       "shortSummary": "Sweet cherry flavor with a hint of tartness.",
       "description": "Sweet cherry flavor with a hint of tartness.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -673,7 +673,7 @@
           "sku": "SF-TAB-BLOOMINCHERR-1",
           "size": "3 tabs per pack",
           "packaging": "3 tabs per pack",
-          "priceMinorUnits": 1999
+          "priceMinorUnits": 1559
         }
       ],
       "imageUrl": "/images/products/bloomin-cherry.webp"
@@ -685,7 +685,7 @@
       "productType": "Silly Tabs",
       "collectionSlug": "silly-tabs",
       "sku": "SF-TAB-LEMONZESTY",
-      "priceMinorUnits": 1999,
+      "priceMinorUnits": 1559,
       "packageUnit": "3 tabs per pack",
       "shortSummary": "A punch of lemon with a tangy citrus finish.",
       "description": "A punch of lemon with a tangy citrus finish.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -701,7 +701,7 @@
           "sku": "SF-TAB-LEMONZESTY-1",
           "size": "3 tabs per pack",
           "packaging": "3 tabs per pack",
-          "priceMinorUnits": 1999
+          "priceMinorUnits": 1559
         }
       ],
       "imageUrl": "/images/products/lemon-zesty.webp"
@@ -713,7 +713,7 @@
       "productType": "Silly Tabs",
       "collectionSlug": "silly-tabs",
       "sku": "SF-TAB-POPMINT",
-      "priceMinorUnits": 1999,
+      "priceMinorUnits": 1559,
       "packageUnit": "3 tabs per pack",
       "shortSummary": "A bold pop of mint that finishes cool and fresh.",
       "description": "A bold pop of mint that finishes cool and fresh.\n\nPack size: 3 tabs per pack. Lab-tested botanical & nootropic formulation. Must be 18+ in the UK.",
@@ -729,7 +729,7 @@
           "sku": "SF-TAB-POPMINT-1",
           "size": "3 tabs per pack",
           "packaging": "3 tabs per pack",
-          "priceMinorUnits": 1999
+          "priceMinorUnits": 1559
         }
       ],
       "imageUrl": "/images/products/popmint.webp"
@@ -741,7 +741,7 @@
       "productType": "Chocolate",
       "collectionSlug": "silly-bars",
       "sku": "SF-BAR-DUBAI",
-      "priceMinorUnits": 3499,
+      "priceMinorUnits": 2729,
       "packageUnit": "3 pieces per bar",
       "shortSummary": "Rich milk chocolate layered with crisp roasted kadayif pastry and creamy pistachio filling.",
       "description": "Rich milk chocolate layered with crisp roasted kadayif pastry and creamy pistachio filling.\n\nPack size: 3 pieces per bar. Lab-tested botanical & nootropic formulation.",
@@ -761,7 +761,7 @@
           "sku": "SF-BAR-DUBAI-1",
           "size": "3 pieces per bar",
           "packaging": "Single Bar (3 pieces)",
-          "priceMinorUnits": 3499
+          "priceMinorUnits": 2729
         }
       ],
       "imageUrl": "/images/products/dubai-chocolate.png"
@@ -773,7 +773,7 @@
       "productType": "Clothing",
       "collectionSlug": "clothing",
       "sku": "SF-APP-LOVER",
-      "priceMinorUnits": 6000,
+      "priceMinorUnits": 4680,
       "packageUnit": "Unisex Heavyweight Tee",
       "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Farms Lover artwork.",
       "description": "Heavyweight cotton graphic tee featuring original Silly Farms Lover artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
@@ -789,28 +789,28 @@
           "sku": "SF-APP-LOVER-S",
           "size": "S",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size M",
           "sku": "SF-APP-LOVER-M",
           "size": "M",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size L",
           "sku": "SF-APP-LOVER-L",
           "size": "L",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size XL",
           "sku": "SF-APP-LOVER-XL",
           "size": "XL",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         }
       ],
       "imageUrl": "/images/products/silly-shirt.webp"
@@ -822,7 +822,7 @@
       "productType": "Clothing",
       "collectionSlug": "clothing",
       "sku": "SF-APP-SMOKE",
-      "priceMinorUnits": 6000,
+      "priceMinorUnits": 4680,
       "packageUnit": "Unisex Heavyweight Tee",
       "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Smoke artwork.",
       "description": "Heavyweight cotton graphic tee featuring original Silly Smoke artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
@@ -838,28 +838,28 @@
           "sku": "SF-APP-SMOKE-S",
           "size": "S",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size M",
           "sku": "SF-APP-SMOKE-M",
           "size": "M",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size L",
           "sku": "SF-APP-SMOKE-L",
           "size": "L",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size XL",
           "sku": "SF-APP-SMOKE-XL",
           "size": "XL",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         }
       ],
       "imageUrl": "/images/products/silly-smoke.webp"
@@ -871,7 +871,7 @@
       "productType": "Clothing",
       "collectionSlug": "clothing",
       "sku": "SF-APP-STARS",
-      "priceMinorUnits": 6000,
+      "priceMinorUnits": 4680,
       "packageUnit": "Unisex Heavyweight Tee",
       "shortSummary": "Heavyweight cotton graphic tee featuring original Silly Stars artwork.",
       "description": "Heavyweight cotton graphic tee featuring original Silly Stars artwork.\n\n100% combed cotton apparel from the official Silly Farms capsule collection.",
@@ -887,28 +887,28 @@
           "sku": "SF-APP-STARS-S",
           "size": "S",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size M",
           "sku": "SF-APP-STARS-M",
           "size": "M",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size L",
           "sku": "SF-APP-STARS-L",
           "size": "L",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         },
         {
           "variantName": "Size XL",
           "sku": "SF-APP-STARS-XL",
           "size": "XL",
           "packaging": "Apparel",
-          "priceMinorUnits": 6000
+          "priceMinorUnits": 4680
         }
       ],
       "imageUrl": "/images/products/silly-stars.webp"

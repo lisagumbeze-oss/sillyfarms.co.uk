@@ -45,7 +45,7 @@ export function FlavorPickerSection({
   const chipColor = meta?.chipColor ?? '#ffd875';
   const primaryImg =
     activeProduct.images.find((i) => i.isPrimary) ?? activeProduct.images[0];
-  const unitPriceMinor = activeVariant?.priceMinorUnits ?? 2999;
+  const unitPriceMinor = activeVariant?.priceMinorUnits ?? 2339;
 
   const handleSelectFlavor = (idx: number) => {
     setActiveIndex(idx);

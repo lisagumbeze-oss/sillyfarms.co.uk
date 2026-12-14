@@ -501,7 +501,7 @@ export function HomePage() {
             {bundlePool.map((prod) => {
               const qty = bundleCounts[prod.slug] ?? 0;
               const img = prod.images[0];
-              const priceMinor = prod.variants[0]?.priceMinorUnits ?? 2999;
+              const priceMinor = prod.variants[0]?.priceMinorUnits ?? 2339;
               return (
                 <div
                   key={prod.id}
