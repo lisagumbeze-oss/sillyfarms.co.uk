@@ -130,6 +130,8 @@ export function AppRouter() {
       <ScrollToTopOnNavigate />
       <Suspense fallback={<div className="min-h-screen bg-[#faf9f6]" />}>
         <Routes>
+          <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="/admin/" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
           <Route path="/admin/orders" element={<AdminOrdersPage />} />
@@ -149,6 +151,7 @@ export function AppRouter() {
           <Route path="/admin/catalogue/import/duplicates" element={<AdminImportDuplicatesPage />} />
           <Route path="/admin/catalogue/import/mapping" element={<AdminImportMappingPage />} />
           <Route path="/admin/catalogue/import/history" element={<AdminImportHistoryPage />} />
+          <Route path="/admin/*" element={<Navigate to="/admin/dashboard" replace />} />
           <Route path="/*" element={<StorefrontRoutes />} />
         </Routes>
       </Suspense>
