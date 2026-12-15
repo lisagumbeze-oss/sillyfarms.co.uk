@@ -101,9 +101,7 @@ export function getServerEnv(): ServerEnvironmentConfig {
   const vercelEnv = process.env.VERCEL_ENV?.trim() || null;
   const isProduction = nodeEnv === 'production' || vercelEnv === 'production';
 
-  const previewExplicitlyDisabled = process.env.PREVIEW_MODE === 'false';
-  const liveCommerceAllowed = process.env.ALLOW_LIVE_COMMERCE === 'true';
-  const previewMode = !(previewExplicitlyDisabled && liveCommerceAllowed);
+  const previewMode = process.env.PREVIEW_MODE === 'true';
 
   const rawDbUrl =
     process.env.DATABASE_URL?.trim() ||
@@ -128,7 +126,7 @@ export function getServerEnv(): ServerEnvironmentConfig {
     port: parsePort(process.env.PORT),
     appUrl: normaliseAppUrl(process.env.APP_URL),
     previewMode,
-    liveCheckoutEnabled: false,
+    liveCheckoutEnabled: !previewMode,
     storeName: 'Silly Farms UK',
     storeDomain: 'sillyfarms.co.uk',
     businessEmail: 'info@sillyfarms.co.uk',

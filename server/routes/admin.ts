@@ -28,6 +28,12 @@ import {
   updateAdminUserRole,
 } from '../db/repositories/adminRepository.ts';
 import {
+  getPaymentSettings,
+  listAdminOrders,
+  updateAdminOrderStatus,
+  updatePaymentSettings,
+} from '../db/repositories/orderRepository.ts';
+import {
   getComplianceDossier,
   getPrivateDocumentForDownload,
   listAdminDocuments,
@@ -1349,5 +1355,116 @@ adminRouter.get(
       blobStorageConfigured: env.blobReadWriteToken !== null,
       vercelRuntime: env.isVercel,
     });
+  }
+);
+
+// Manual Orders Management
+adminRouter.get(
+  '/orders',
+  requirePermission('products:read'),
+  async (_req, res, next) => {
+    try {
+      const items = await listAdminOrders(150);
+      res.json({ items });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const updateOrderStatusSchema = z.object({
+  status: z.enum([
+    'AWAITING_PAYMENT',
+    'PAYMENT_SUBMITTED',
+    'PAID',
+    'DISPATCHED',
+    'CANCELLED',
+  ]),
+});
+
+adminRouter.patch(
+  '/orders/:id/status',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const parsed = updateOrderStatusSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid order status payload.' });
+        return;
+      }
+
+      const order = await updateAdminOrderStatus({
+        orderId: idCheck.data,
+        status: parsed.data.status,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      if (!order) {
+        res.status(404).json({ error: 'Order not found.' });
+        return;
+      }
+      res.json({ order });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.get(
+  '/payment-settings',
+  requirePermission('settings:read'),
+  async (_req, res, next) => {
+    try {
+      const paymentSettings = await getPaymentSettings();
+      res.json({ paymentSettings });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const updatePaymentSettingsSchema = z.object({
+  bankTransferEnabled: z.boolean().optional(),
+  bankMinOrderMinorUnits: z.number().int().min(0).max(500000).optional(),
+  bankAccountName: z.string().trim().max(160).optional(),
+  bankSortCode: z.string().trim().max(32).optional(),
+  bankAccountNumber: z.string().trim().max(40).optional(),
+  bankIban: z.string().trim().max(64).optional(),
+  bankInstructions: z.string().trim().max(1000).optional(),
+  cryptoEnabled: z.boolean().optional(),
+  cryptoDiscountPercent: z.number().int().min(0).max(50).optional(),
+  cryptoBtcAddress: z.string().trim().max(180).optional(),
+  cryptoEthAddress: z.string().trim().max(180).optional(),
+  cryptoUsdtAddress: z.string().trim().max(180).optional(),
+  cryptoUsdcAddress: z.string().trim().max(180).optional(),
+  cryptoInstructions: z.string().trim().max(1000).optional(),
+});
+
+adminRouter.patch(
+  '/payment-settings',
+  requirePermission('users:manage'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const parsed = updatePaymentSettingsSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid payment settings payload.' });
+        return;
+      }
+      const paymentSettings = await updatePaymentSettings({
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      res.json({ paymentSettings });
+    } catch (err) {
+      next(err);
+    }
   }
 );

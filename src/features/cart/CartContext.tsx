@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { commerceProvider } from '../../services/commerce/index.ts';
 import type { CartItem, CartSummary, PurchaseEligibilityResult } from '../../types/order.ts';
@@ -19,14 +19,34 @@ interface CartContextValue {
   verifyServerCheckoutGuard: () => Promise<void>;
 }
 
+const BAG_STORAGE_KEY = 'sf_uk_bag_v1';
 const CartContext = createContext<CartContextValue | null>(null);
+
+function loadStoredItems(): CartItem[] {
+  try {
+    const raw = window.localStorage.getItem(BAG_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [items, setItems] = useState<readonly CartItem[]>([]);
+  const [items, setItems] = useState<readonly CartItem[]>(() => loadStoredItems());
   const [lastGuardResult, setLastGuardResult] =
     useState<PurchaseEligibilityResult | null>(null);
   const [isCheckingGuard, setIsCheckingGuard] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [items]);
 
   const openDrawer = useCallback(() => setIsOpen(true), []);
   const closeDrawer = useCallback(() => setIsOpen(false), []);

@@ -340,8 +340,10 @@ test('HTTP routes enforce Preview Mode, private cache headers, contact rate limi
   assert.ok(eligibility.reasons.includes('COMPLIANCE_NOT_APPROVED'));
 
   const prevWebhookSecret = process.env.RESEND_WEBHOOK_SECRET;
+  const prevPreviewMode = process.env.PREVIEW_MODE;
   const testWebhookSecret = `whsec_${Buffer.from('silly-farms-http-webhook-secret1').toString('base64')}`;
   process.env.RESEND_WEBHOOK_SECRET = testWebhookSecret;
+  process.env.PREVIEW_MODE = 'true';
 
   const app = createApiApp();
   const server = http.createServer(app);
@@ -465,6 +467,11 @@ test('HTTP routes enforce Preview Mode, private cache headers, contact rate limi
       delete process.env.RESEND_WEBHOOK_SECRET;
     } else {
       process.env.RESEND_WEBHOOK_SECRET = prevWebhookSecret;
+    }
+    if (prevPreviewMode === undefined) {
+      delete process.env.PREVIEW_MODE;
+    } else {
+      process.env.PREVIEW_MODE = prevPreviewMode;
     }
     await new Promise<void>((resolve, reject) =>
       server.close((err) => (err ? reject(err) : resolve()))

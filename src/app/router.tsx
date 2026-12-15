@@ -6,6 +6,7 @@ import { Footer } from '../components/layout/Footer.tsx';
 import { Header } from '../components/layout/Header.tsx';
 import { CartDrawer } from '../features/cart/CartDrawer.tsx';
 import { AboutPage } from '../pages/AboutPage.tsx';
+import { CheckoutPage } from '../pages/CheckoutPage.tsx';
 import { CoasPage } from '../pages/CoasPage.tsx';
 import { CollectionPage } from '../pages/CollectionPage.tsx';
 import { ContactPage } from '../pages/ContactPage.tsx';
@@ -27,6 +28,7 @@ import { AdminImportHistoryPage } from '../pages/admin/AdminImportHistoryPage.ts
 import { AdminImportMappingPage } from '../pages/admin/AdminImportMappingPage.tsx';
 import { AdminImportReviewPage } from '../pages/admin/AdminImportReviewPage.tsx';
 import { AdminLoginPage } from '../pages/admin/AdminLoginPage.tsx';
+import { AdminOrdersPage } from '../pages/admin/AdminOrdersPage.tsx';
 import { AdminProductCreatePage } from '../pages/admin/AdminProductCreatePage.tsx';
 import { AdminProductDetailPage } from '../pages/admin/AdminProductDetailPage.tsx';
 import { AdminProductsPage } from '../pages/admin/AdminProductsPage.tsx';
@@ -75,6 +77,7 @@ function StorefrontRoutes() {
           <Route path="/pages/contact" element={<ContactPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/search" element={<SearchPage />} />
           <Route
             path="/policies/shipping-policy"
@@ -112,6 +115,7 @@ export function AppRouter() {
       <Routes>
         <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+        <Route path="/admin/orders" element={<AdminOrdersPage />} />
         <Route path="/admin/products" element={<AdminProductsPage />} />
         <Route path="/admin/products/new" element={<AdminProductCreatePage />} />
         <Route path="/admin/products/:id" element={<AdminProductDetailPage />} />

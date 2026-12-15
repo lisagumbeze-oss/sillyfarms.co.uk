@@ -13,6 +13,7 @@ import {
   Package,
   Settings,
   ShieldCheck,
+  ShoppingBag,
   X,
 } from 'lucide-react';
 import { Link, Navigate, NavLink } from 'react-router-dom';
@@ -27,6 +28,7 @@ interface AdminLayoutProps {
 
 const ADMIN_NAV_ITEMS = [
   { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard, perm: 'dashboard:read' },
+  { label: 'Orders', to: '/admin/orders', icon: ShoppingBag, perm: 'products:read' },
   { label: 'Products', to: '/admin/products', icon: Package, perm: 'products:read' },
   { label: 'Collections', to: '/admin/collections', icon: FolderKanban, perm: 'products:read' },
   { label: 'Catalogue Import', to: '/admin/catalogue/import', icon: FileInput, perm: 'products:read' },

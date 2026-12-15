@@ -24,6 +24,23 @@ interface AdminSettingsResponse {
   readonly vercelRuntime?: boolean;
 }
 
+interface PaymentSettingsDto {
+  bankTransferEnabled: boolean;
+  bankMinOrderMinorUnits: number;
+  bankAccountName: string;
+  bankSortCode: string;
+  bankAccountNumber: string;
+  bankIban: string;
+  bankInstructions: string;
+  cryptoEnabled: boolean;
+  cryptoDiscountPercent: number;
+  cryptoBtcAddress: string;
+  cryptoEthAddress: string;
+  cryptoUsdtAddress: string;
+  cryptoUsdcAddress: string;
+  cryptoInstructions: string;
+}
+
 interface AdminUserRow {
   readonly id: string;
   readonly fullName: string;
@@ -35,8 +52,12 @@ interface AdminUserRow {
 export function AdminSettingsPage() {
   const { csrfToken, hasPermission } = useAdminAuth();
   const [settings, setSettings] = useState<AdminSettingsResponse | null>(null);
-  const [users, setUsers] = useState<readonly AdminUserRow[]>([]);
+  const [paymentForm, setPaymentForm] = useState<PaymentSettingsDto | null>(null);
+  const [paymentSavedMsg, setPaymentSavedMsg] = useState<string | null>(null);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [savingPayment, setSavingPayment] = useState(false);
 
+  const [users, setUsers] = useState<readonly AdminUserRow[]>([]);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,13 +66,17 @@ export function AdminSettingsPage() {
 
   useDocumentMeta({
     title: 'Admin Settings | Silly Farms UK',
-    description: 'Server environment posture and administrator role management.',
+    description: 'Server environment posture, manual payment details, and administrator RBAC.',
     canonicalPath: '/admin/settings',
   });
 
   const loadSettings = useCallback(async () => {
-    const res = await adminFetch<AdminSettingsResponse>('/api/admin/settings');
+    const [res, payRes] = await Promise.all([
+      adminFetch<AdminSettingsResponse>('/api/admin/settings'),
+      adminFetch<{ paymentSettings: PaymentSettingsDto }>('/api/admin/payment-settings'),
+    ]);
     setSettings(res);
+    setPaymentForm(payRes.paymentSettings);
     if (hasPermission('users:manage')) {
       const usersRes = await adminFetch<{ items: AdminUserRow[] }>('/api/admin/users');
       setUsers(usersRes.items);
@@ -61,6 +86,32 @@ export function AdminSettingsPage() {
   useEffect(() => {
     loadSettings();
   }, [loadSettings]);
+
+  const handleSavePaymentSettings = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!paymentForm) return;
+    setSavingPayment(true);
+    setPaymentSavedMsg(null);
+    setPaymentError(null);
+    try {
+      const updated = await adminFetch<{ paymentSettings: PaymentSettingsDto }>(
+        '/api/admin/payment-settings',
+        {
+          method: 'PATCH',
+          csrfToken,
+          body: JSON.stringify(paymentForm),
+        }
+      );
+      setPaymentForm(updated.paymentSettings);
+      setPaymentSavedMsg('Manual bank transfer & crypto wallet details saved.');
+    } catch (err) {
+      setPaymentError(
+        err instanceof AdminApiError ? err.message : 'Unable to save payment settings.'
+      );
+    } finally {
+      setSavingPayment(false);
+    }
+  };
 
   const handleCreateUser = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -85,10 +136,10 @@ export function AdminSettingsPage() {
       <div className="space-y-8">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--sf-text-primary)]">
-            System Posture &amp; Role Access
+            System Posture, Payments &amp; Role Access
           </h1>
           <p className="text-sm text-[var(--sf-text-secondary)]">
-            Read-only runtime flags and administrator RBAC provisioning.
+            Runtime posture, manual payment destinations, and administrator RBAC provisioning.
           </p>
         </div>
 
@@ -104,9 +155,7 @@ export function AdminSettingsPage() {
               </div>
               <div>
                 <dt className="text-[var(--sf-text-muted)]">Preview Mode</dt>
-                <dd className="mt-1 font-mono font-semibold">
-                  {String(settings.previewMode)}
-                </dd>
+                <dd className="mt-1 font-mono font-semibold">{String(settings.previewMode)}</dd>
               </div>
               <div>
                 <dt className="text-[var(--sf-text-muted)]">Live Checkout</dt>
@@ -132,26 +181,158 @@ export function AdminSettingsPage() {
                   {settings.appliedMigrations ?? 0}
                 </dd>
               </div>
-              <div>
-                <dt className="text-[var(--sf-text-muted)]">Email Notifications Enabled</dt>
-                <dd className="mt-1 font-mono font-semibold">
-                  {String(Boolean(settings.emailNotificationsEnabled))}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--sf-text-muted)]">Resend SDK / Webhook Configured</dt>
-                <dd className="mt-1 font-mono">
-                  {String(Boolean(settings.resendConfigured))} / {String(Boolean(settings.resendWebhookConfigured))}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--sf-text-muted)]">Vercel Private Blob Configured</dt>
-                <dd className="mt-1 font-mono font-semibold">
-                  {String(Boolean(settings.blobStorageConfigured))}
-                </dd>
-              </div>
             </dl>
           </div>
+        ) : null}
+
+        {paymentForm && hasPermission('users:manage') ? (
+          <form
+            onSubmit={handleSavePaymentSettings}
+            className="rounded-[var(--sf-radius-lg)] border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-surface)] p-6 space-y-5"
+          >
+            <div>
+              <h2 className="text-base font-semibold">
+                Manual Payment Methods (Bank Transfer £100+ &amp; Crypto 5% Discount)
+              </h2>
+              <p className="text-xs text-[var(--sf-text-muted)]">
+                Configure the UK bank account details and cryptocurrency wallet addresses shown to customers after placing an order.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+              <div className="space-y-1">
+                <label className="block font-semibold">Bank Account Name</label>
+                <input
+                  value={paymentForm.bankAccountName}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, bankAccountName: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">UK Sort Code</label>
+                <input
+                  placeholder="00-00-00"
+                  value={paymentForm.bankSortCode}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, bankSortCode: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">UK Account Number</label>
+                <input
+                  placeholder="12345678"
+                  value={paymentForm.bankAccountNumber}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, bankAccountNumber: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">IBAN (Optional)</label>
+                <input
+                  value={paymentForm.bankIban}
+                  onChange={(e) => setPaymentForm({ ...paymentForm, bankIban: e.target.value })}
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">Bank Minimum (Pence · 10000 = £100)</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={paymentForm.bankMinOrderMinorUnits}
+                  onChange={(e) =>
+                    setPaymentForm({
+                      ...paymentForm,
+                      bankMinOrderMinorUnits: Number(e.target.value) || 0,
+                    })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">Crypto Discount (%)</label>
+                <input
+                  type="number"
+                  min={0}
+                  max={50}
+                  value={paymentForm.cryptoDiscountPercent}
+                  onChange={(e) =>
+                    setPaymentForm({
+                      ...paymentForm,
+                      cryptoDiscountPercent: Number(e.target.value) || 0,
+                    })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
+              <div className="space-y-1">
+                <label className="block font-semibold">BTC Wallet Address</label>
+                <input
+                  placeholder="bc1..."
+                  value={paymentForm.cryptoBtcAddress}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, cryptoBtcAddress: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">ETH Wallet Address</label>
+                <input
+                  placeholder="0x..."
+                  value={paymentForm.cryptoEthAddress}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, cryptoEthAddress: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">USDT Wallet Address</label>
+                <input
+                  value={paymentForm.cryptoUsdtAddress}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, cryptoUsdtAddress: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="block font-semibold">USDC Wallet Address</label>
+                <input
+                  value={paymentForm.cryptoUsdcAddress}
+                  onChange={(e) =>
+                    setPaymentForm({ ...paymentForm, cryptoUsdcAddress: e.target.value })
+                  }
+                  className="min-h-[40px] w-full rounded-[var(--sf-radius-md)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-3 font-mono"
+                />
+              </div>
+            </div>
+
+            {paymentError ? (
+              <p role="alert" className="text-xs text-[var(--sf-status-blocked)]">
+                {paymentError}
+              </p>
+            ) : null}
+            {paymentSavedMsg ? (
+              <p role="status" className="text-xs text-[var(--sf-status-approved)]">
+                {paymentSavedMsg}
+              </p>
+            ) : null}
+
+            <Button type="submit" variant="primary" size="sm" disabled={savingPayment}>
+              {savingPayment ? 'Saving...' : 'Save Payment Settings'}
+            </Button>
+          </form>
         ) : null}
 
         {hasPermission('users:manage') ? (

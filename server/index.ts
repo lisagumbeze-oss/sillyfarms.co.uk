@@ -4,6 +4,7 @@ import { apiErrorHandler, securityHeadersMiddleware } from './middleware/securit
 import { adminRouter } from './routes/admin.ts';
 import { catalogueRouter } from './routes/catalogue.ts';
 import { catalogueImportRouter } from './routes/catalogueImport.ts';
+import { checkoutRouter } from './routes/checkout.ts';
 import { contactRouter } from './routes/contact.ts';
 import { mediaRouter } from './routes/media.ts';
 import { seoRouter } from './routes/seo.ts';
@@ -37,6 +38,7 @@ export function createApiApp(): express.Express {
   app.use('/api/admin/catalogue-import', catalogueImportRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api/media', mediaRouter);
+  app.use('/api/checkout', checkoutRouter);
   app.use('/api', storeRouter);
   app.use('/api', catalogueRouter);
   app.use('/api', contactRouter);

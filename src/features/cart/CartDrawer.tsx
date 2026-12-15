@@ -1,22 +1,19 @@
 import { useEffect } from 'react';
-import { Lock, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { Button } from '../../components/ui/Button.tsx';
+import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
 import { formatGBP } from '../../utils/currency.ts';
 import { useCart } from './CartContext.tsx';
 
 export function CartDrawer() {
+  const navigate = useNavigate();
   const {
     isOpen,
     closeDrawer,
     summary,
-    lastGuardResult,
-    isCheckingGuard,
     updatePreviewQuantity,
     removePreviewItem,
     clearPreviewBasket,
-    verifyServerCheckoutGuard,
   } = useCart();
 
   useEffect(() => {
@@ -41,6 +38,12 @@ export function CartDrawer() {
 
   const freeShippingThreshold = 60;
   const remainingForFreeShipping = Math.max(0, freeShippingThreshold - summary.subtotal);
+  const bankTransferThreshold = 100;
+
+  const handleProceedToCheckout = () => {
+    closeDrawer();
+    navigate('/checkout');
+  };
 
   return (
     <div
@@ -190,6 +193,13 @@ export function CartDrawer() {
                   </li>
                 ))}
               </ul>
+
+              <div className="rounded-xl border border-[#ffd875]/25 bg-[#ffd875]/10 p-3.5 text-xs leading-relaxed text-[#ffd875]">
+                <p className="font-semibold">Save 5% when you pay with Crypto</p>
+                <p className="mt-1 text-white/75">
+                  Crypto is accepted on all orders with an instant 5% discount. UK Bank Transfer is available on orders of {formatGBP(bankTransferThreshold)}+ only.
+                </p>
+              </div>
             </div>
           )}
         </div>
@@ -203,33 +213,15 @@ export function CartDrawer() {
             </span>
           </div>
 
-          <Button
-            variant="primary"
-            className="w-full rounded-full"
-            onClick={verifyServerCheckoutGuard}
-            disabled={isCheckingGuard || summary.items.length === 0}
+          <button
+            type="button"
+            disabled={summary.items.length === 0}
+            onClick={handleProceedToCheckout}
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
-            <Lock className="h-4 w-4" aria-hidden="true" />
-            {isCheckingGuard ? 'Checking Checkout Status...' : 'Proceed to Checkout'}
-          </Button>
-
-          {lastGuardResult ? (
-            <div
-              role="status"
-              className="rounded-xl border border-[#ffd875]/30 bg-[#ffd875]/10 p-3.5 text-xs leading-relaxed text-[#ffd875]"
-            >
-              <p className="font-semibold">
-                Storefront Preview Mode Active
-              </p>
-              <p className="mt-1 text-white/80">
-                Online card payments are currently paused in Preview Mode. To place an order or wholesale enquiry, email{' '}
-                <a href="mailto:info@sillyfarms.co.uk" className="underline text-[#ffd875]">
-                  info@sillyfarms.co.uk
-                </a>
-                .
-              </p>
-            </div>
-          ) : null}
+            <span>Proceed to Checkout</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </aside>
     </div>
