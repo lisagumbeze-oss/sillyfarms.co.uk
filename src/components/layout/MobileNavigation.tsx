@@ -18,7 +18,6 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -28,7 +27,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
@@ -51,7 +50,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
       aria-label="Mobile navigation menu"
     >
       <div
-        className="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-black/80 transition-opacity duration-200"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -60,7 +59,7 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
         <div className="flex items-center justify-between border-b border-white/12 px-5 py-4">
           <Link to="/" onClick={onClose} className="inline-flex items-center gap-2.5">
             <img
-              src="/images/brand/logo.png"
+              src="/images/brand/logo.webp"
               alt={STORE_CONFIG.name}
               className="h-9 w-auto object-contain"
             />

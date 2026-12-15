@@ -28,11 +28,13 @@ export class PostgresCommerceProvider implements CommerceProvider {
 
   private cachedConfig: PublicStoreRuntimeConfig | null = null;
   private relatedCache = new Map<string, readonly Product[]>();
+  private collectionsCache: { data: readonly CollectionWithCount[]; expiresAt: number } | null = null;
+  private productsCache = new Map<string, { data: PaginatedProductsResult; expiresAt: number }>();
 
   private async fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
     let response: Response;
     try {
-      response = await fetch(url, { cache: 'no-store', ...init });
+      response = await fetch(url, { ...init });
     } catch {
       throw new CatalogueUnavailableError(
         'Unable to reach the Silly Farms UK catalogue API.'
@@ -78,9 +80,16 @@ export class PostgresCommerceProvider implements CommerceProvider {
   }
 
   public async listCollections(): Promise<readonly CollectionWithCount[]> {
+    if (this.collectionsCache && this.collectionsCache.expiresAt > Date.now()) {
+      return this.collectionsCache.data;
+    }
     const data = await this.fetchJson<{ collections: CollectionWithCount[] }>(
       '/api/catalogue/collections'
     );
+    this.collectionsCache = {
+      data: data.collections,
+      expiresAt: Date.now() + 60_000,
+    };
     return data.collections;
   }
 
@@ -149,7 +158,14 @@ export class PostgresCommerceProvider implements CommerceProvider {
         : '/api/catalogue/products';
 
     const qs = params.toString();
-    return this.fetchJson<PaginatedProductsResult>(qs ? `${endpoint}?${qs}` : endpoint);
+    const cacheKey = qs || '__default__';
+    const cached = this.productsCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.data;
+    }
+    const result = await this.fetchJson<PaginatedProductsResult>(qs ? `${endpoint}?${qs}` : endpoint);
+    this.productsCache.set(cacheKey, { data: result, expiresAt: Date.now() + 60_000 });
+    return result;
   }
 
   public async getProductBySlug(slug: string): Promise<Product | null> {

@@ -19,7 +19,6 @@ export function CartDrawer() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -29,7 +28,7 @@ export function CartDrawer() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [isOpen, closeDrawer]);
@@ -53,7 +52,7 @@ export function CartDrawer() {
       aria-labelledby="preview-basket-heading"
     >
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity duration-200"
+        className="fixed inset-0 bg-black/75 transition-opacity duration-200"
         onClick={closeDrawer}
         aria-hidden="true"
       />

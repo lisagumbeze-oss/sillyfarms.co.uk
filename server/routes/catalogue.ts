@@ -39,8 +39,8 @@ const ALLOWED_SORTS = new Set<ProductSortOption>([
 
 function setPublicSafeCatalogueCacheHeader(res: Response): void {
   // Short conservative edge/browser cache ONLY for approved public 200 responses
-  // so compliance withdrawals/rejections take effect promptly.
-  res.setHeader('Cache-Control', 'public, max-age=15, stale-while-revalidate=30');
+  // so compliance withdrawals/rejections take effect promptly while Vercel CDN serves repeat requests fast.
+  res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=600');
 }
 
 function setNoStoreHeader(res: Response): void {

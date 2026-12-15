@@ -1,22 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { STORE_CONFIG } from '../../config/store.ts';
 
 const AGE_STORAGE_KEY = 'sf_uk_age_verified_v1';
 
-export function AgeGateModal() {
-  const [verified, setVerified] = useState<boolean>(true);
-  const [denied, setDenied] = useState(false);
+function isInitiallyVerified(): boolean {
+  try {
+    return window.localStorage.getItem(AGE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
 
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(AGE_STORAGE_KEY);
-      if (stored !== 'true') {
-        setVerified(false);
-      }
-    } catch {
-      setVerified(false);
-    }
-  }, []);
+export function AgeGateModal() {
+  const [verified, setVerified] = useState<boolean>(isInitiallyVerified);
+  const [denied, setDenied] = useState(false);
 
   if (verified) {
     return null;
@@ -36,13 +33,15 @@ export function AgeGateModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-heading"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-4"
     >
       <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#101010] p-7 text-center text-white shadow-2xl space-y-5">
         <div className="flex justify-center">
           <img
-            src="/images/brand/mushroom-mark.png"
+            src="/images/brand/mushroom-mark.webp"
             alt={STORE_CONFIG.name}
+            width={56}
+            height={56}
             className="h-14 w-14 object-contain"
           />
         </div>

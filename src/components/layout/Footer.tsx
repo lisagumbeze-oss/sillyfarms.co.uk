@@ -13,8 +13,10 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-flex items-center gap-3">
               <img
-                src="/images/brand/logo.png"
+                src="/images/brand/logo.webp"
                 alt={STORE_CONFIG.name}
+                width={165}
+                height={44}
                 className="h-11 w-auto object-contain"
               />
             </Link>
@@ -73,9 +75,11 @@ export function Footer() {
                   <span>Adults 18+ · UK</span>
                 </div>
                 <img
-                  src="/images/brand/mushroom-mark.png"
+                  src="/images/brand/mushroom-mark.webp"
                   alt=""
                   aria-hidden="true"
+                  width={28}
+                  height={28}
                   className="h-7 w-7 object-contain opacity-90"
                 />
               </div>

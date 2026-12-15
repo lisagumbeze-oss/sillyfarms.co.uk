@@ -43,8 +43,10 @@ export function ProductCard({ product, compactMobile = false }: ProductCardProps
         className="relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd875]"
       >
         <div
-          className="pointer-events-none absolute inset-x-6 top-4 h-32 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-45"
-          style={{ backgroundColor: chipColor }}
+          className="pointer-events-none absolute inset-x-4 top-2 h-36 rounded-full opacity-25 transition-opacity duration-200 group-hover:opacity-45"
+          style={{
+            background: `radial-gradient(circle, ${chipColor} 0%, transparent 72%)`,
+          }}
           aria-hidden="true"
         />
         <MediaFrame

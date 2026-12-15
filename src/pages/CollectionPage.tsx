@@ -66,7 +66,6 @@ export function CollectionPage() {
 
   useEffect(() => {
     if (!mobileFiltersOpen) return;
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -76,7 +75,7 @@ export function CollectionPage() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileFiltersOpen]);

@@ -149,13 +149,15 @@ export function HomePage() {
   return (
     <div className="bg-black text-white">
       {/* 1. Full-Bleed Hero Banner */}
-      <section className="relative overflow-hidden border-b border-white/12 bg-black">
+      <section className="relative overflow-x-clip border-b border-white/12 bg-black">
         <div className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
           <picture className="pointer-events-none absolute inset-0 h-full w-full">
-            <source media="(max-width: 767px)" srcSet="/images/brand/hero-mobile.jpg" />
+            <source media="(max-width: 767px)" srcSet="/images/brand/hero-mobile.webp" />
             <img
-              src="/images/brand/hero-desktop.jpg"
+              src="/images/brand/hero-desktop.webp"
               alt="Silly Farms mushroom chocolate bars, gummies, and Silly Tabs"
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover object-center opacity-70"
             />
           </picture>
@@ -194,7 +196,7 @@ export function HomePage() {
                 </a>
                 <Link
                   to="/collections/all"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/35 bg-black/60 px-7 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors backdrop-blur-xs"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/35 bg-black/75 px-7 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
                 >
                   Shop singles
                 </Link>
@@ -372,6 +374,7 @@ export function HomePage() {
                       alt={col.title}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="p-5 space-y-1.5">
@@ -518,6 +521,7 @@ export function HomePage() {
                         alt={prod.name}
                         className="h-full w-full object-contain"
                         loading="lazy"
+                        decoding="async"
                       />
                     ) : null}
                   </div>

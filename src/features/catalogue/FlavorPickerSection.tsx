@@ -61,12 +61,14 @@ export function FlavorPickerSection({
   return (
     <section
       id={id}
-      className="relative overflow-hidden border-b border-white/12 bg-black py-14 lg:py-20"
+      className="relative overflow-x-clip border-b border-white/12 bg-black py-14 lg:py-20"
     >
-      {/* Dynamic flavor glow */}
+      {/* Dynamic flavor glow (zero-blur radial gradient for smooth 60fps scroll) */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[460px] w-[460px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[120px] transition-colors duration-500"
-        style={{ backgroundColor: chipColor }}
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 transition-colors duration-300"
+        style={{
+          background: `radial-gradient(circle, ${chipColor} 0%, transparent 70%)`,
+        }}
         aria-hidden="true"
       />
 
@@ -120,6 +122,7 @@ export function FlavorPickerSection({
                       alt=""
                       className="h-6 w-6 object-contain"
                       loading="lazy"
+                      decoding="async"
                     />
                   ) : null}
                 </span>
@@ -303,16 +306,19 @@ export function FlavorPickerSection({
                 className="relative flex aspect-square w-full max-w-[420px] items-center justify-center rounded-3xl p-6 transition-transform duration-300 hover:scale-[1.03]"
               >
                 <div
-                  className="absolute inset-8 rounded-full opacity-35 blur-3xl transition-colors duration-500"
-                  style={{ backgroundColor: chipColor }}
+                  className="absolute inset-4 rounded-full opacity-30 transition-colors duration-300"
+                  style={{
+                    background: `radial-gradient(circle, ${chipColor} 0%, transparent 68%)`,
+                  }}
                   aria-hidden="true"
                 />
                 {primaryImg ? (
                   <img
                     src={primaryImg.url}
                     alt={activeProduct.name}
-                    className="relative z-10 max-h-[360px] w-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.75)]"
+                    className="relative z-10 max-h-[360px] w-auto object-contain"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </Link>

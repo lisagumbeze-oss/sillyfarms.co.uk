@@ -7,7 +7,7 @@
       "subtitle": "11 Signature Flavours",
       "description": "Handcrafted chocolate bars infused with our proprietary nootropic mushroom extract blend. Classic bars contain 15 pieces; Dubai Chocolate features 3 artisan pieces.",
       "sortOrder": 1,
-      "imageUrl": "/images/collections/silly-bars.jpg"
+      "imageUrl": "/images/collections/silly-bars.webp"
     },
     {
       "slug": "gummies",
@@ -15,7 +15,7 @@
       "subtitle": "9 Bold Fruit Flavours",
       "description": "Soft, pectin-based fruit gummies formulated with Lion’s Mane, Chaga, Reishi, Cordyceps, and Rhodiola Rosea.",
       "sortOrder": 2,
-      "imageUrl": "/images/collections/gummies.png"
+      "imageUrl": "/images/collections/gummies.webp"
     },
     {
       "slug": "silly-tabs",
@@ -23,7 +23,7 @@
       "subtitle": "5 Clean Nootropic Packs",
       "description": "Fast-dissolving chewable tablets in crisp mint and bright citrus-berry profiles. Sold in convenient 3-tab packs.",
       "sortOrder": 3,
-      "imageUrl": "/images/collections/silly-tabs.png"
+      "imageUrl": "/images/collections/silly-tabs.webp"
     },
     {
       "slug": "clothing",
@@ -64,7 +64,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/buttercup.png"
+      "imageUrl": "/images/products/buttercup.webp"
     },
     {
       "slug": "caramel-crunch",
@@ -126,7 +126,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/cinnamagic.png"
+      "imageUrl": "/images/products/cinnamagic.webp"
     },
     {
       "slug": "cookies-and-magic",
@@ -157,7 +157,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/cookies-and-magic.png"
+      "imageUrl": "/images/products/cookies-and-magic.webp"
     },
     {
       "slug": "fruity-tunes",
@@ -187,7 +187,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/fruity-tunes.png"
+      "imageUrl": "/images/products/fruity-tunes.webp"
     },
     {
       "slug": "matcha-heaven",
@@ -217,7 +217,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/matcha-heaven.png"
+      "imageUrl": "/images/products/matcha-heaven.webp"
     },
     {
       "slug": "milk-chocolate",
@@ -247,7 +247,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/milk-chocolate.png"
+      "imageUrl": "/images/products/milk-chocolate.webp"
     },
     {
       "slug": "smores",
@@ -308,7 +308,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/strawberry-milkshake.png"
+      "imageUrl": "/images/products/strawberry-milkshake.webp"
     },
     {
       "slug": "wavy-wafer",
@@ -340,7 +340,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/wavy-wafer.png"
+      "imageUrl": "/images/products/wavy-wafer.webp"
     },
     {
       "slug": "skittle-gummies",
@@ -368,7 +368,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/skittle-gummies.jpg"
+      "imageUrl": "/images/products/skittle-gummies.webp"
     },
     {
       "slug": "peach-gummies",
@@ -396,7 +396,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/peach-gummies.jpg"
+      "imageUrl": "/images/products/peach-gummies.webp"
     },
     {
       "slug": "mixed-berries-gummies",
@@ -424,7 +424,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/mixed-berries-gummies.jpg"
+      "imageUrl": "/images/products/mixed-berries-gummies.webp"
     },
     {
       "slug": "paradise-punch-gummies",
@@ -452,7 +452,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/paradise-punch-gummies.jpg"
+      "imageUrl": "/images/products/paradise-punch-gummies.webp"
     },
     {
       "slug": "strawberry-gummies",
@@ -480,7 +480,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/strawberry-gummies.jpg"
+      "imageUrl": "/images/products/strawberry-gummies.webp"
     },
     {
       "slug": "dragon-bloom-1",
@@ -508,7 +508,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/dragon-bloom-1.jpg"
+      "imageUrl": "/images/products/dragon-bloom-1.webp"
     },
     {
       "slug": "pineapple-ghost-pepper-gummies",
@@ -536,7 +536,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/pineapple-ghost-pepper-gummies.jpg"
+      "imageUrl": "/images/products/pineapple-ghost-pepper-gummies.webp"
     },
     {
       "slug": "melon-magic-gummies",
@@ -564,7 +564,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/melon-magic-gummies.jpg"
+      "imageUrl": "/images/products/melon-magic-gummies.webp"
     },
     {
       "slug": "guava-groove",
@@ -592,7 +592,7 @@
           "priceMinorUnits": 2339
         }
       ],
-      "imageUrl": "/images/products/guava-groove.jpg"
+      "imageUrl": "/images/products/guava-groove.webp"
     },
     {
       "slug": "sunburst-tabs",
@@ -764,7 +764,7 @@
           "priceMinorUnits": 2729
         }
       ],
-      "imageUrl": "/images/products/dubai-chocolate.png"
+      "imageUrl": "/images/products/dubai-chocolate.webp"
     },
     {
       "slug": "silly-shirt",

@@ -33,6 +33,7 @@ export function MediaFrame({
           src={src}
           alt={alt}
           loading={loading}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setHasError(true)}
           className={`h-full w-full object-cover ${imgClassName}`}

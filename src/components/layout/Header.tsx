@@ -41,7 +41,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/12 bg-black/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/12 bg-black">
         <div className="mx-auto grid h-16 max-w-7xl grid-cols-[1fr_auto] md:grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Mobile Menu + Silly Farms Logo */}
           <div className="flex items-center gap-3 justify-self-start min-w-0">
@@ -60,8 +60,10 @@ export function Header() {
               aria-label={STORE_CONFIG.name}
             >
               <img
-                src="/images/brand/logo.png"
+                src="/images/brand/logo.webp"
                 alt={STORE_CONFIG.name}
+                width={150}
+                height={40}
                 className="h-10 w-auto object-contain"
               />
             </Link>

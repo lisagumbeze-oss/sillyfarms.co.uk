@@ -1,6 +1,5 @@
 import { Globe, Layers, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import conservatoryCraftImg from '../assets/images/brand_conservatory_craft_1796660941356.jpg';
 import { Container } from '../components/ui/Container.tsx';
 import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -50,8 +49,8 @@ export function AboutPage() {
 
           <div className="lg:col-span-6 overflow-hidden rounded-[var(--sf-radius-lg)] border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-surface)]">
             <MediaFrame
-              src={conservatoryCraftImg}
-              alt="Sunlit British countryside glasshouse interior with wooden propagation benches"
+              src="/images/brand/hero-desktop.webp"
+              alt="Silly Farms UK mushroom chocolate bars, gummies, and Silly Tabs"
               aspectClassName="aspect-[4/3]"
             />
           </div>
