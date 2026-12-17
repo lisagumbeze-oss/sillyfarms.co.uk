@@ -4,6 +4,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MORE_MENU_GROUPS, PRIMARY_NAV_LINKS } from '../../config/navigation.ts';
 import { STORE_CONFIG } from '../../config/store.ts';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon.tsx';
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -150,10 +151,23 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
           </div>
         </nav>
 
-        <div className="border-t border-white/12 bg-black px-5 py-4 text-xs text-white/60 space-y-1">
-          <p className="font-semibold text-white">United Kingdom · GBP (£)</p>
-          <p>https://{STORE_CONFIG.domain}</p>
-          <p>{STORE_CONFIG.email}</p>
+        <div className="border-t border-white/12 bg-black px-5 py-4 text-xs text-white/60 space-y-2">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="font-semibold text-white">United Kingdom · GBP (£)</p>
+              <p>https://{STORE_CONFIG.domain}</p>
+              <p>{STORE_CONFIG.email}</p>
+            </div>
+            <a
+              href={STORE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#25D366] hover:bg-white/15"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </div>

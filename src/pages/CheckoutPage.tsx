@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container.tsx';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
+import { STORE_CONFIG } from '../config/store.ts';
 import { useCart } from '../features/cart/CartContext.tsx';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 import { formatMinorGBP } from '../utils/currency.ts';
@@ -399,7 +401,16 @@ export function CheckoutPage() {
             </form>
           </div>
 
-          <div className="text-center">
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <a
+              href={STORE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#25D366] hover:underline"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Need help? Chat on WhatsApp</span>
+            </a>
             <Link
               to="/collections/all"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#ffd875] hover:underline"

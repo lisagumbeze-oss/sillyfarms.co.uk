@@ -6,6 +6,7 @@ import { STORE_CONFIG } from '../../config/store.ts';
 import { useCart } from '../../features/cart/CartContext.tsx';
 import { DesktopNavigation } from './DesktopNavigation.tsx';
 import { MobileNavigation } from './MobileNavigation.tsx';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon.tsx';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -72,8 +73,19 @@ export function Header() {
           {/* Center: Desktop Primary Navigation */}
           <DesktopNavigation />
 
-          {/* Right: Search & Cart Drawer */}
+          {/* Right: Search, WhatsApp & Cart Drawer */}
           <div className="flex items-center justify-self-end gap-2.5 shrink-0">
+            <a
+              href={STORE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with us on WhatsApp"
+              title="WhatsApp"
+              className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#25D366] hover:bg-white/15 transition-colors"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+            </a>
+
             <button
               type="button"
               onClick={() => setSearchOpen((prev) => !prev)}

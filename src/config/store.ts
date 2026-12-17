@@ -4,6 +4,7 @@ export const STORE_CONFIG = {
   domain: 'sillyfarms.co.uk',
   baseUrl: 'https://sillyfarms.co.uk',
   email: 'info@sillyfarms.co.uk',
+  whatsappUrl: 'https://wa.me/447456046099',
   locale: 'en-GB' as const,
   ogLocale: 'en_GB' as const,
   currency: 'GBP' as const,

@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Globe, Mail, MapPin } from 'lucide-react';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
+import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 
@@ -150,6 +151,23 @@ export function ContactPage() {
                   <p className="mt-0.5 text-sm font-semibold text-[var(--sf-text-primary)]">
                     United Kingdom (GBP £)
                   </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5 p-5">
+                <WhatsAppIcon className="mt-0.5 h-5 w-5 text-[#25D366] shrink-0" />
+                <div>
+                  <p className="text-xs font-medium text-[var(--sf-text-muted)]">
+                    WhatsApp Support
+                  </p>
+                  <a
+                    href={STORE_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 inline-block text-sm font-semibold text-[#25D366] hover:underline underline-offset-4"
+                  >
+                    Chat with us on WhatsApp →
+                  </a>
                 </div>
               </div>
             </div>
