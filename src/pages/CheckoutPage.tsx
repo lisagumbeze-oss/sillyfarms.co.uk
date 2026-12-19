@@ -35,6 +35,8 @@ interface CheckoutQuote {
   readonly shippingMinorUnits: number;
   readonly totalMinorUnits: number;
   readonly preCryptoTotalMinorUnits: number;
+  readonly minimumOrderMinorUnits: number;
+  readonly meetsMinimumOrder: boolean;
   readonly bankTransferMinOrderMinorUnits: number;
   readonly bankTransferEligible: boolean;
   readonly cryptoDiscountPercent: number;
@@ -424,6 +426,11 @@ export function CheckoutPage() {
     );
   }
 
+  const minimumOrderMinor = quote?.minimumOrderMinorUnits ?? 10000;
+  const meetsMinimumOrder = quote?.meetsMinimumOrder ?? false;
+  const shortfallToMinimum = quote
+    ? Math.max(0, minimumOrderMinor - quote.preCryptoTotalMinorUnits)
+    : minimumOrderMinor;
   const bankMinMinor = quote?.bankTransferMinOrderMinorUnits ?? 10000;
   const bankEligible = quote?.bankTransferEligible ?? false;
   const shortfallToBank = quote
@@ -603,7 +610,7 @@ export function CheckoutPage() {
                       <Coins className="mt-0.5 h-5 w-5 text-[#ffd875] shrink-0" />
                       <div>
                         <p className="text-sm font-bold text-white">
-                          Cryptocurrency (All Order Amounts)
+                          Cryptocurrency (5% Instant Discount)
                         </p>
                         <p className="mt-0.5 text-xs text-white/65">
                           Pay with BTC, ETH, USDT, or USDC and receive an automatic 5% discount.
@@ -685,6 +692,23 @@ export function CheckoutPage() {
                   </span>
                 </label>
 
+                {quote && !meetsMinimumOrder ? (
+                  <div
+                    role="alert"
+                    className="rounded-xl border border-[#ffd875]/40 bg-[#ffd875]/10 p-4 text-xs leading-relaxed text-[#ffd875]"
+                  >
+                    <p className="font-bold">
+                      Minimum order is {formatMinorGBP(minimumOrderMinor)}
+                    </p>
+                    <p className="mt-1 text-white/80">
+                      Please add {formatMinorGBP(shortfallToMinimum)} more to your bag to place an order.{' '}
+                      <Link to="/collections/all" className="underline text-[#ffd875] font-semibold">
+                        Browse products →
+                      </Link>
+                    </p>
+                  </div>
+                ) : null}
+
                 {submitError ? (
                   <p
                     role="alert"
@@ -696,13 +720,15 @@ export function CheckoutPage() {
 
                 <button
                   type="submit"
-                  disabled={submitting || quoteLoading}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-50 cursor-pointer"
+                  disabled={submitting || quoteLoading || !meetsMinimumOrder}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {submitting
                       ? 'Creating Order...'
+                      : quote && !meetsMinimumOrder
+                      ? `Minimum Order ${formatMinorGBP(minimumOrderMinor)} (${formatMinorGBP(shortfallToMinimum)} needed)`
                       : `Place Order · ${
                           quote ? formatMinorGBP(quote.totalMinorUnits) : 'Calculating...'
                         }`}

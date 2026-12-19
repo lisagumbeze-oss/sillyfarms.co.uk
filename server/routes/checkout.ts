@@ -6,6 +6,7 @@ import {
   createManualOrder,
   FREE_UK_SHIPPING_THRESHOLD_MINOR,
   getPaymentSettings,
+  MINIMUM_ORDER_MINOR_UNITS,
   STANDARD_UK_SHIPPING_MINOR,
   submitOrderPaymentProof,
 } from '../db/repositories/orderRepository.ts';
@@ -59,6 +60,7 @@ checkoutRouter.get('/config', async (_req, res, next) => {
     res.json({
       liveCheckoutEnabled: env.liveCheckoutEnabled,
       currency: 'GBP',
+      minimumOrderMinorUnits: MINIMUM_ORDER_MINOR_UNITS,
       bankTransferEnabled: settings.bankTransferEnabled,
       bankMinOrderMinorUnits: settings.bankMinOrderMinorUnits,
       cryptoEnabled: settings.cryptoEnabled,

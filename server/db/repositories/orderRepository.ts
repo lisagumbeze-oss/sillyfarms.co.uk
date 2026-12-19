@@ -23,6 +23,7 @@ export type OrderStatus =
   | 'CANCELLED';
 
 export const FREE_UK_SHIPPING_THRESHOLD_MINOR = 6000; // £60.00
+export const MINIMUM_ORDER_MINOR_UNITS = 10000; // £100.00
 export const STANDARD_UK_SHIPPING_MINOR = 499; // £4.99
 const BUNDLE_COLLECTION_SLUGS = new Set(['silly-bars', 'gummies', 'silly-tabs']);
 
@@ -40,6 +41,8 @@ export interface CheckoutQuoteResult {
   readonly shippingMinorUnits: number;
   readonly totalMinorUnits: number;
   readonly preCryptoTotalMinorUnits: number;
+  readonly minimumOrderMinorUnits: number;
+  readonly meetsMinimumOrder: boolean;
   readonly bankTransferMinOrderMinorUnits: number;
   readonly bankTransferEligible: boolean;
   readonly cryptoDiscountPercent: number;
@@ -315,8 +318,11 @@ export async function calculateManualCheckoutQuote(
       : 0;
 
   const totalMinorUnits = Math.max(0, preCryptoTotalMinorUnits - cryptoDiscountMinorUnits);
+  const meetsMinimumOrder = preCryptoTotalMinorUnits >= MINIMUM_ORDER_MINOR_UNITS;
   const bankTransferEligible =
-    settings.bankTransferEnabled && preCryptoTotalMinorUnits >= settings.bankMinOrderMinorUnits;
+    settings.bankTransferEnabled &&
+    meetsMinimumOrder &&
+    preCryptoTotalMinorUnits >= settings.bankMinOrderMinorUnits;
 
   return {
     items,
@@ -326,6 +332,8 @@ export async function calculateManualCheckoutQuote(
     shippingMinorUnits,
     totalMinorUnits,
     preCryptoTotalMinorUnits,
+    minimumOrderMinorUnits: MINIMUM_ORDER_MINOR_UNITS,
+    meetsMinimumOrder,
     bankTransferMinOrderMinorUnits: settings.bankMinOrderMinorUnits,
     bankTransferEligible,
     cryptoDiscountPercent: settings.cryptoDiscountPercent,
@@ -436,6 +444,15 @@ export async function createManualOrder(input: {
   }
 
   const quote = await calculateManualCheckoutQuote(input.items, input.paymentMethod);
+
+  if (!quote.meetsMinimumOrder) {
+    const shortfall = ((MINIMUM_ORDER_MINOR_UNITS - quote.preCryptoTotalMinorUnits) / 100).toFixed(2);
+    const err = new Error(
+      `Minimum order is £100.00. Please add £${shortfall} more to your bag before placing an order.`
+    ) as Error & { status?: number };
+    err.status = 400;
+    throw err;
+  }
 
   if (input.paymentMethod === 'BANK_TRANSFER' && !quote.bankTransferEligible) {
     const minPounds = (settings.bankMinOrderMinorUnits / 100).toFixed(2);

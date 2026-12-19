@@ -35,9 +35,9 @@ export function CartDrawer() {
 
   if (!isOpen) return null;
 
-  const freeShippingThreshold = 60;
-  const remainingForFreeShipping = Math.max(0, freeShippingThreshold - summary.subtotal);
-  const bankTransferThreshold = 100;
+  const minimumOrderAmount = 100;
+  const remainingForMinimumOrder = Math.max(0, minimumOrderAmount - summary.subtotal);
+  const meetsMinimumOrder = summary.subtotal >= minimumOrderAmount;
 
   const handleProceedToCheckout = () => {
     closeDrawer();
@@ -73,9 +73,11 @@ export function CartDrawer() {
                 Your Bag ({summary.totalQuantity})
               </h2>
               <p className="mt-1 text-[11px] font-medium text-white/55">
-                {remainingForFreeShipping === 0 && summary.subtotal > 0
-                  ? 'Unlocked: Free UK Shipping (£60+)'
-                  : `Add ${formatGBP(remainingForFreeShipping)} more for free UK shipping`}
+                {summary.subtotal === 0
+                  ? 'Minimum order: £100.00'
+                  : meetsMinimumOrder
+                  ? '£100.00 minimum met · Free UK Shipping unlocked'
+                  : `Add ${formatGBP(remainingForMinimumOrder)} more to reach the £100.00 minimum order`}
               </p>
             </div>
           </div>
@@ -194,9 +196,13 @@ export function CartDrawer() {
               </ul>
 
               <div className="rounded-xl border border-[#ffd875]/25 bg-[#ffd875]/10 p-3.5 text-xs leading-relaxed text-[#ffd875]">
-                <p className="font-semibold">Save 5% when you pay with Crypto</p>
+                <p className="font-semibold">
+                  {meetsMinimumOrder
+                    ? 'Minimum order met · Save 5% with Crypto'
+                    : `Minimum order is £100.00 (add ${formatGBP(remainingForMinimumOrder)} more)`}
+                </p>
                 <p className="mt-1 text-white/75">
-                  Crypto is accepted on all orders with an instant 5% discount. UK Bank Transfer is available on orders of {formatGBP(bankTransferThreshold)}+ only.
+                  Orders from £100.00+ qualify for free UK delivery. Pay with Crypto for an instant 5% discount, or pay via UK Bank Transfer.
                 </p>
               </div>
             </div>
@@ -214,11 +220,17 @@ export function CartDrawer() {
 
           <button
             type="button"
-            disabled={summary.items.length === 0}
+            disabled={summary.items.length === 0 || !meetsMinimumOrder}
             onClick={handleProceedToCheckout}
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
           >
-            <span>Proceed to Checkout</span>
+            <span>
+              {summary.items.length === 0
+                ? 'Proceed to Checkout'
+                : meetsMinimumOrder
+                ? 'Proceed to Checkout'
+                : `Add ${formatGBP(remainingForMinimumOrder)} more (£100 min)`}
+            </span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
