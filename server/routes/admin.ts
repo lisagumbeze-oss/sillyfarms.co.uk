@@ -28,9 +28,11 @@ import {
   updateAdminUserRole,
 } from '../db/repositories/adminRepository.ts';
 import {
+  deleteAdminOrder,
   getPaymentSettings,
   listAdminOrders,
   resendCustomerOrderEmail,
+  updateAdminOrderDetails,
   updateAdminOrderStatus,
   updatePaymentSettings,
 } from '../db/repositories/orderRepository.ts';
@@ -1451,6 +1453,91 @@ adminRouter.post(
         return;
       }
       res.json({ result });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const editOrderSchema = z.object({
+  customerName: z.string().trim().min(2).max(160).optional(),
+  customerEmail: z.string().trim().email().max(255).optional(),
+  customerPhone: z.string().trim().min(3).max(40).optional(),
+  shippingAddressLine1: z.string().trim().min(3).max(255).optional(),
+  shippingAddressLine2: z.string().trim().max(255).nullable().optional(),
+  shippingCity: z.string().trim().min(2).max(120).optional(),
+  shippingPostcode: z.string().trim().min(2).max(32).optional(),
+  shippingCountry: z.string().trim().min(2).max(64).optional(),
+  paymentReference: z.string().trim().max(180).nullable().optional(),
+  orderNotes: z.string().trim().max(1000).nullable().optional(),
+  status: z
+    .enum([
+      'AWAITING_PAYMENT',
+      'PAYMENT_SUBMITTED',
+      'PAID',
+      'PROCESSING',
+      'DISPATCHED',
+      'DELIVERED',
+      'CANCELLED',
+      'REFUNDED',
+    ])
+    .optional(),
+});
+
+adminRouter.patch(
+  '/orders/:id',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const parsed = editOrderSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid order edit payload.' });
+        return;
+      }
+      const order = await updateAdminOrderDetails({
+        orderId: idCheck.data,
+        ...parsed.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      if (!order) {
+        res.status(404).json({ error: 'Order not found.' });
+        return;
+      }
+      res.json({ order });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.delete(
+  '/orders/:id',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const deleted = await deleteAdminOrder({
+        orderId: idCheck.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      if (!deleted) {
+        res.status(404).json({ error: 'Order not found.' });
+        return;
+      }
+      res.json({ deletedId: deleted.id, orderNumber: deleted.orderNumber });
     } catch (err) {
       next(err);
     }

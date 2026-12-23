@@ -807,3 +807,95 @@ export async function resendCustomerOrderEmail(input: {
 
   return result;
 }
+
+export async function updateAdminOrderDetails(input: {
+  orderId: string;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  shippingAddressLine1?: string;
+  shippingAddressLine2?: string | null;
+  shippingCity?: string;
+  shippingPostcode?: string;
+  shippingCountry?: string;
+  paymentReference?: string | null;
+  orderNotes?: string | null;
+  status?: OrderStatus;
+  actorUserId: string;
+  actorEmail: string;
+  ipAddress?: string | null;
+}): Promise<OrderRow | null> {
+  const db = requireDb();
+  const [existing] = await db.select().from(orders).where(eq(orders.id, input.orderId)).limit(1);
+  if (!existing) return null;
+
+  const [updated] = await db
+    .update(orders)
+    .set({
+      customerName: input.customerName?.trim() ?? existing.customerName,
+      customerEmail: input.customerEmail?.trim().toLowerCase() ?? existing.customerEmail,
+      customerPhone: input.customerPhone?.trim() ?? existing.customerPhone,
+      shippingAddressLine1: input.shippingAddressLine1?.trim() ?? existing.shippingAddressLine1,
+      shippingAddressLine2:
+        input.shippingAddressLine2 !== undefined
+          ? input.shippingAddressLine2?.trim() || null
+          : existing.shippingAddressLine2,
+      shippingCity: input.shippingCity?.trim() ?? existing.shippingCity,
+      shippingPostcode:
+        input.shippingPostcode?.trim().toUpperCase() ?? existing.shippingPostcode,
+      shippingCountry: input.shippingCountry?.trim() ?? existing.shippingCountry,
+      paymentReference:
+        input.paymentReference !== undefined
+          ? input.paymentReference?.trim() || null
+          : existing.paymentReference,
+      orderNotes:
+        input.orderNotes !== undefined
+          ? input.orderNotes?.trim() || null
+          : existing.orderNotes,
+      status: input.status ?? existing.status,
+      updatedAt: new Date(),
+    })
+    .where(eq(orders.id, input.orderId))
+    .returning();
+
+  if (!updated) return null;
+
+  await appendAuditLog(db, {
+    actorUserId: input.actorUserId,
+    actorEmail: input.actorEmail,
+    action: 'ORDER_EDITED',
+    targetType: 'order',
+    targetId: updated.id,
+    details: { orderNumber: updated.orderNumber, status: updated.status },
+    ipAddress: input.ipAddress ?? null,
+  });
+
+  return updated;
+}
+
+export async function deleteAdminOrder(input: {
+  orderId: string;
+  actorUserId: string;
+  actorEmail: string;
+  ipAddress?: string | null;
+}): Promise<OrderRow | null> {
+  const db = requireDb();
+  const [deleted] = await db
+    .delete(orders)
+    .where(eq(orders.id, input.orderId))
+    .returning();
+
+  if (!deleted) return null;
+
+  await appendAuditLog(db, {
+    actorUserId: input.actorUserId,
+    actorEmail: input.actorEmail,
+    action: 'ORDER_DELETED',
+    targetType: 'order',
+    targetId: deleted.id,
+    details: { orderNumber: deleted.orderNumber, customerEmail: deleted.customerEmail },
+    ipAddress: input.ipAddress ?? null,
+  });
+
+  return deleted;
+}
