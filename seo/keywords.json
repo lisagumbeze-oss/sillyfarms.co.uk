@@ -4,7 +4,7 @@
   "keywords": [
     {
       "keyword": "silly farms",
-      "variants": ["silly farms mushrooms", "magic chocolate mushrooms", "silly farms magic mushroom chocolate"],
+      "variants": ["silly farms mushrooms", "magic chocolate mushrooms", "silly farms magic mushroom chocolate", "magic mushroom chocolate", "sillycybin"],
       "priority": 1,
       "intent": "navigational",
       "target": "/",
@@ -13,7 +13,7 @@
     },
     {
       "keyword": "silly farms mushroom chocolate",
-      "variants": ["magic mushroom chocolates", "shroom chocolate bar", "silly farms chocolate bar"],
+      "variants": ["magic mushroom chocolates", "shroom chocolate bar", "silly farms chocolate bar", "mushroom chocolate", "mushroom chocolate bar", "mushroom bar", "dark chocolate shroom bar"],
       "priority": 1,
       "intent": "commercial",
       "target": "/collections/silly-bars",
@@ -31,7 +31,7 @@
     },
     {
       "keyword": "silly farms mushroom gummies",
-      "variants": ["vegan mushroom gummies", "mushroom gummies", "silly farms gummies"],
+      "variants": ["vegan mushroom gummies", "mushroom gummies", "silly farms gummies", "magical mushroom gummies"],
       "priority": 1,
       "intent": "commercial",
       "target": "/collections/gummies",

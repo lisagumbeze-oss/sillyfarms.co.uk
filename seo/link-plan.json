@@ -1,5 +1,5 @@
 {
-  "registryHash": "370e4db70f087e61",
+  "registryHash": "ff7d3d126b0ac374",
   "generatedAt": "2026-12-23T04:10:00Z",
   "mode": "provided",
   "pages": {
@@ -72,7 +72,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms mushroom gummies",
+          "anchor": "magical mushroom gummies",
           "type": "related"
         },
         {
@@ -115,7 +115,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms mushroom gummies",
+          "anchor": "magical mushroom gummies",
           "type": "related"
         },
         {
@@ -158,7 +158,7 @@
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "silly farms mushroom chocolate",
+          "anchor": "mushroom chocolate",
           "type": "related"
         },
         {
@@ -201,12 +201,12 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms",
+          "anchor": "magic mushroom chocolate",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "mushroom chocolate bar",
           "type": "related"
         },
         {
@@ -216,7 +216,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms gummies",
+          "anchor": "mushroom gummies",
           "type": "related"
         },
         {
@@ -249,12 +249,12 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms mushrooms",
+          "anchor": "sillycybin",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "shroom chocolate bar",
+          "anchor": "mushroom bar",
           "type": "related"
         },
         {
@@ -264,7 +264,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms mushroom gummies",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
@@ -297,17 +297,17 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "magic chocolate mushrooms",
+          "anchor": "silly farms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "silly farms chocolate bar",
+          "anchor": "dark chocolate shroom bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms mushroom gummies",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
@@ -345,7 +345,7 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms magic mushroom chocolate",
+          "anchor": "silly farms mushrooms",
           "type": "core"
         },
         {
@@ -360,7 +360,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
+          "anchor": "silly farms mushroom gummies",
           "type": "related"
         },
         {
@@ -393,7 +393,7 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms",
+          "anchor": "magic chocolate mushrooms",
           "type": "core"
         },
         {
@@ -408,7 +408,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms gummies",
+          "anchor": "vegan mushroom gummies",
           "type": "related"
         },
         {
@@ -441,7 +441,7 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms mushrooms",
+          "anchor": "silly farms magic mushroom chocolate",
           "type": "core"
         },
         {
@@ -456,7 +456,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms mushroom gummies",
+          "anchor": "mushroom gummies",
           "type": "related"
         },
         {
@@ -489,7 +489,7 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "magic chocolate mushrooms",
+          "anchor": "magic mushroom chocolate",
           "type": "core"
         },
         {
@@ -504,7 +504,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "vegan mushroom gummies",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
@@ -537,12 +537,12 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "silly farms magic mushroom chocolate",
+          "anchor": "sillycybin",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "silly farms mushroom chocolate",
+          "anchor": "mushroom chocolate",
           "type": "related"
         },
         {
@@ -552,7 +552,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
+          "anchor": "magical mushroom gummies",
           "type": "related"
         },
         {
@@ -590,7 +590,7 @@
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "mushroom chocolate bar",
           "type": "related"
         },
         {
@@ -600,7 +600,7 @@
         },
         {
           "target": "/collections/gummies",
-          "anchor": "silly farms gummies",
+          "anchor": "silly farms mushroom gummies",
           "type": "related"
         },
         {
