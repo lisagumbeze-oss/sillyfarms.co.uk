@@ -23,6 +23,9 @@ export interface ServerEnvironmentConfig {
   readonly resendWebhookSecret: string | null;
   readonly emailFrom: string;
   readonly emailReplyTo: string;
+  readonly adminOrderEmails: readonly string[];
+  readonly emailTestRecipient: string | null;
+  readonly newOrderAdminTrigger: 'created' | 'paid';
   readonly emailNotificationsEnabled: boolean;
   readonly blobReadWriteToken: string | null;
   readonly catalogueProvider: 'postgres' | 'mock';
@@ -145,6 +148,15 @@ export function getServerEnv(): ServerEnvironmentConfig {
     emailFrom:
       process.env.EMAIL_FROM?.trim() || 'Silly Farms UK <info@sillyfarms.co.uk>',
     emailReplyTo: process.env.EMAIL_REPLY_TO?.trim() || 'info@sillyfarms.co.uk',
+    adminOrderEmails: (process.env.ADMIN_ORDER_EMAILS?.trim() || 'info@sillyfarms.co.uk')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+    emailTestRecipient: process.env.EMAIL_TEST_RECIPIENT?.trim().toLowerCase() || null,
+    newOrderAdminTrigger:
+      process.env.NEW_ORDER_ADMIN_TRIGGER?.trim().toLowerCase() === 'paid'
+        ? 'paid'
+        : 'created',
     emailNotificationsEnabled: process.env.EMAIL_NOTIFICATIONS_ENABLED === 'true',
     blobReadWriteToken:
       rawBlobToken && rawBlobToken.length > 0 ? rawBlobToken : null,

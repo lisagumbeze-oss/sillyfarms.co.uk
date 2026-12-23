@@ -30,6 +30,7 @@ import {
 import {
   getPaymentSettings,
   listAdminOrders,
+  resendCustomerOrderEmail,
   updateAdminOrderStatus,
   updatePaymentSettings,
 } from '../db/repositories/orderRepository.ts';
@@ -1383,9 +1384,14 @@ const updateOrderStatusSchema = z.object({
     'AWAITING_PAYMENT',
     'PAYMENT_SUBMITTED',
     'PAID',
+    'PROCESSING',
     'DISPATCHED',
+    'DELIVERED',
     'CANCELLED',
+    'REFUNDED',
   ]),
+  reason: z.string().trim().max(300).optional(),
+  trackingNumber: z.string().trim().max(120).optional(),
 });
 
 adminRouter.patch(
@@ -1410,12 +1416,41 @@ adminRouter.patch(
         actorUserId: req.adminUser!.id,
         actorEmail: req.adminUser!.email,
         ipAddress: getClientIp(req),
+        reason: parsed.data.reason,
+        trackingNumber: parsed.data.trackingNumber,
       });
       if (!order) {
         res.status(404).json({ error: 'Order not found.' });
         return;
       }
       res.json({ order });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+adminRouter.post(
+  '/orders/:id/resend-email',
+  requirePermission('products:write'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const result = await resendCustomerOrderEmail({
+        orderId: idCheck.data,
+        actorUserId: req.adminUser!.id,
+        actorEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+      });
+      if (!result) {
+        res.status(404).json({ error: 'Order or email template not found.' });
+        return;
+      }
+      res.json({ result });
     } catch (err) {
       next(err);
     }

@@ -20,8 +20,13 @@ export type ActiveEmailTemplateName =
 
 export type FutureOrderTemplateName =
   | 'order_confirmation'
+  | 'admin_new_order'
   | 'payment_confirmation'
+  | 'order_processing'
   | 'dispatch_notification'
+  | 'order_delivered'
+  | 'order_cancelled'
+  | 'order_refunded'
   | 'shipping_update';
 
 export type EmailTemplateName = ActiveEmailTemplateName | FutureOrderTemplateName;

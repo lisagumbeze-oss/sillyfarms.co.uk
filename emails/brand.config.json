@@ -1,0 +1,29 @@
+{
+  "brandName": "Silly Farms UK",
+  "domain": "sillyfarms.co.uk",
+  "websiteUrl": "https://sillyfarms.co.uk",
+  "supportEmail": "info@sillyfarms.co.uk",
+  "whatsappUrl": "https://wa.me/447456046099",
+  "currency": "GBP",
+  "currencySymbol": "£",
+  "timezone": "Europe/London",
+  "logos": {
+    "primary": "https://sillyfarms.co.uk/images/brand/logo.webp",
+    "mark": "https://sillyfarms.co.uk/images/brand/mushroom-mark.webp"
+  },
+  "colors": {
+    "canvasBg": "#000000",
+    "surfaceBg": "#0f0f0f",
+    "subtleBg": "#181818",
+    "accentGold": "#ffd875",
+    "accentText": "#000000",
+    "textPrimary": "#ffffff",
+    "textSecondary": "#c7c7c7",
+    "borderHairline": "#262626"
+  },
+  "fonts": {
+    "heading": "'Anton', Impact, Arial, sans-serif",
+    "body": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif"
+  },
+  "tone": "Transparent, warm, UK-focused, concise, zero hype."
+}

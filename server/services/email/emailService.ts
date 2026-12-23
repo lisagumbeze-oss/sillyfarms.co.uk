@@ -9,16 +9,8 @@ import {
 import type {
   EmailDispatchRequest,
   EmailSendResult,
-  EmailTemplateName,
 } from './emailTypes.ts';
 import { ResendEmailProvider } from './resendProvider.ts';
-
-const FUTURE_ORDER_TEMPLATES = new Set<EmailTemplateName>([
-  'order_confirmation',
-  'payment_confirmation',
-  'dispatch_notification',
-  'shipping_update',
-]);
 
 export function resolveEmailProvider(): EmailProvider {
   const env = getServerEnv();
@@ -45,18 +37,15 @@ export class EmailService {
   public async sendTransactionalEmail(
     request: EmailDispatchRequest
   ): Promise<EmailSendResult> {
-    if (FUTURE_ORDER_TEMPLATES.has(request.templateName)) {
-      return {
-        logId: null,
-        status: 'DISABLED',
-        provider: 'mock-disabled',
-        providerMessageId: null,
-        deduplicated: false,
-        errorCode: 'ORDER_EMAILS_INACTIVE_IN_PREVIEW',
-        message:
-          'Order emails cannot be sent while live ordering and Preview Mode restrictions are active.',
-      };
-    }
+    const env = getServerEnv();
+    const effectiveTo =
+      !env.isProduction && env.emailTestRecipient
+        ? env.emailTestRecipient
+        : request.to.trim().toLowerCase();
+    const effectiveRequest: EmailDispatchRequest = {
+      ...request,
+      to: effectiveTo,
+    };
 
     const db = getDb();
 
@@ -103,9 +92,9 @@ export class EmailService {
         .insert(emailDeliveryLogs)
         .values({
           provider: this.provider.providerName,
-          recipient: request.to.trim().toLowerCase(),
-          templateName: request.templateName,
-          idempotencyKey: request.idempotencyKey,
+          recipient: effectiveRequest.to,
+          templateName: effectiveRequest.templateName,
+          idempotencyKey: effectiveRequest.idempotencyKey,
           deliveryStatus: 'QUEUED',
         })
         .onConflictDoNothing({ target: emailDeliveryLogs.idempotencyKey })
@@ -115,7 +104,7 @@ export class EmailService {
         const [raced] = await db
           .select()
           .from(emailDeliveryLogs)
-          .where(eq(emailDeliveryLogs.idempotencyKey, request.idempotencyKey))
+          .where(eq(emailDeliveryLogs.idempotencyKey, effectiveRequest.idempotencyKey))
           .limit(1);
         if (raced) {
           return {
@@ -134,7 +123,7 @@ export class EmailService {
       }
     }
 
-    const sendResult = await this.provider.send(request);
+    const sendResult = await this.provider.send(effectiveRequest);
     const now = new Date();
 
     if (sendResult.outcome === 'PROVIDER_ACCEPTED') {

@@ -24,6 +24,13 @@ import {
   calculateSeasonalPromoDiscount,
   DEFAULT_SEASONAL_PROMO,
 } from '../../../src/config/seasonalPromo.ts';
+import { getServerEnv } from '../../config/env.ts';
+import { emailService } from '../../services/email/emailService.ts';
+import {
+  buildAdminNewOrderEmail,
+  buildCustomerOrderCreatedEmail,
+  buildCustomerOrderStatusEmail,
+} from '../../services/email/templates/orderTemplates.ts';
 import { appendAuditLog } from './adminRepository.ts';
 
 export type ManualPaymentMethod = 'BANK_TRANSFER' | 'CRYPTO';
@@ -32,8 +39,22 @@ export type OrderStatus =
   | 'AWAITING_PAYMENT'
   | 'PAYMENT_SUBMITTED'
   | 'PAID'
+  | 'PROCESSING'
   | 'DISPATCHED'
-  | 'CANCELLED';
+  | 'DELIVERED'
+  | 'CANCELLED'
+  | 'REFUNDED';
+
+const ALLOWED_ORDER_TRANSITIONS: Readonly<Record<OrderStatus, ReadonlySet<OrderStatus>>> = {
+  AWAITING_PAYMENT: new Set(['PAYMENT_SUBMITTED', 'PAID', 'CANCELLED']),
+  PAYMENT_SUBMITTED: new Set(['PAID', 'CANCELLED']),
+  PAID: new Set(['PROCESSING', 'DISPATCHED', 'DELIVERED', 'CANCELLED', 'REFUNDED']),
+  PROCESSING: new Set(['DISPATCHED', 'DELIVERED', 'CANCELLED', 'REFUNDED']),
+  DISPATCHED: new Set(['DELIVERED', 'REFUNDED']),
+  DELIVERED: new Set(['REFUNDED']),
+  CANCELLED: new Set([]),
+  REFUNDED: new Set([]),
+};
 
 export const FREE_UK_SHIPPING_THRESHOLD_MINOR = SHARED_FREE_UK_THRESHOLD; // £300.00
 export const MINIMUM_ORDER_MINOR_UNITS = 10000; // £100.00
@@ -557,9 +578,44 @@ export async function createManualOrder(input: {
     })
     .returning();
 
+  const paymentInstructions = buildPaymentInstructionsForOrder(created, settings);
+
+  // Non-blocking new-order emails: Customer + separate Admin send
+  try {
+    const env = getServerEnv();
+    const customerEmailContent = buildCustomerOrderCreatedEmail({
+      order: created,
+      paymentInstructions,
+    });
+    await emailService.sendTransactionalEmail({
+      to: created.customerEmail,
+      templateName: customerEmailContent.templateName,
+      idempotencyKey: `order:${created.id}:CREATED:customer`,
+      subject: customerEmailContent.subject,
+      html: customerEmailContent.html,
+      text: customerEmailContent.text,
+    });
+
+    if (env.newOrderAdminTrigger === 'created') {
+      const adminEmailContent = buildAdminNewOrderEmail(created);
+      for (const adminRecipient of env.adminOrderEmails) {
+        await emailService.sendTransactionalEmail({
+          to: adminRecipient,
+          templateName: adminEmailContent.templateName,
+          idempotencyKey: `order:${created.id}:CREATED:admin:${adminRecipient}`,
+          subject: adminEmailContent.subject,
+          html: adminEmailContent.html,
+          text: adminEmailContent.text,
+        });
+      }
+    }
+  } catch {
+    // Email failure must never block order creation
+  }
+
   return {
     order: created,
-    paymentInstructions: buildPaymentInstructionsForOrder(created, settings),
+    paymentInstructions,
   };
 }
 
@@ -618,8 +674,31 @@ export async function updateAdminOrderStatus(input: {
   actorUserId: string;
   actorEmail: string;
   ipAddress?: string | null;
+  reason?: string | null;
+  trackingNumber?: string | null;
 }): Promise<OrderRow | null> {
   const db = requireDb();
+
+  const [existing] = await db
+    .select()
+    .from(orders)
+    .where(eq(orders.id, input.orderId))
+    .limit(1);
+
+  if (!existing) return null;
+  if (existing.status === input.status) {
+    return existing;
+  }
+
+  const allowedNext = ALLOWED_ORDER_TRANSITIONS[existing.status as OrderStatus];
+  if (allowedNext && !allowedNext.has(input.status)) {
+    const err = new Error(
+      `Invalid order status transition from ${existing.status} to ${input.status}.`
+    ) as Error & { status?: number };
+    err.status = 400;
+    throw err;
+  }
+
   const [updated] = await db
     .update(orders)
     .set({
@@ -637,9 +716,94 @@ export async function updateAdminOrderStatus(input: {
     action: 'ORDER_STATUS_UPDATED',
     targetType: 'order',
     targetId: updated.id,
-    details: { orderNumber: updated.orderNumber, status: input.status },
+    details: {
+      orderNumber: updated.orderNumber,
+      previousStatus: existing.status,
+      status: input.status,
+      reason: input.reason ?? null,
+    },
     ipAddress: input.ipAddress ?? null,
   });
 
+  // Strict rule: status-change emails go to the CUSTOMER ONLY (never admin, never CC/BCC)
+  try {
+    const statusEmail = buildCustomerOrderStatusEmail({
+      order: updated,
+      newStatus: input.status,
+      trackingNumber: input.trackingNumber,
+      reason: input.reason,
+    });
+    if (statusEmail) {
+      await emailService.sendTransactionalEmail({
+        to: updated.customerEmail,
+        templateName: statusEmail.templateName,
+        idempotencyKey: `order:${updated.id}:${input.status}:customer`,
+        subject: statusEmail.subject,
+        html: statusEmail.html,
+        text: statusEmail.text,
+      });
+    }
+
+    const env = getServerEnv();
+    if (env.newOrderAdminTrigger === 'paid' && input.status === 'PAID') {
+      const adminEmailContent = buildAdminNewOrderEmail(updated);
+      for (const adminRecipient of env.adminOrderEmails) {
+        await emailService.sendTransactionalEmail({
+          to: adminRecipient,
+          templateName: adminEmailContent.templateName,
+          idempotencyKey: `order:${updated.id}:CREATED:admin:${adminRecipient}`,
+          subject: adminEmailContent.subject,
+          html: adminEmailContent.html,
+          text: adminEmailContent.text,
+        });
+      }
+    }
+  } catch {
+    // Email failure must never roll back status update
+  }
+
   return updated;
+}
+
+export async function resendCustomerOrderEmail(input: {
+  orderId: string;
+  actorUserId: string;
+  actorEmail: string;
+  ipAddress?: string | null;
+}) {
+  const db = requireDb();
+  const [order] = await db.select().from(orders).where(eq(orders.id, input.orderId)).limit(1);
+  if (!order) return null;
+
+  const settings = await getPaymentSettings();
+  const emailContent =
+    order.status === 'AWAITING_PAYMENT' || order.status === 'PAYMENT_SUBMITTED'
+      ? buildCustomerOrderCreatedEmail({
+          order,
+          paymentInstructions: buildPaymentInstructionsForOrder(order, settings),
+        })
+      : buildCustomerOrderStatusEmail({ order, newStatus: order.status });
+
+  if (!emailContent) return null;
+
+  const result = await emailService.sendTransactionalEmail({
+    to: order.customerEmail,
+    templateName: emailContent.templateName,
+    idempotencyKey: `order:${order.id}:${order.status}:customer:resend:${Date.now()}`,
+    subject: emailContent.subject,
+    html: emailContent.html,
+    text: emailContent.text,
+  });
+
+  await appendAuditLog(db, {
+    actorUserId: input.actorUserId,
+    actorEmail: input.actorEmail,
+    action: 'ORDER_EMAIL_RESENT',
+    targetType: 'order',
+    targetId: order.id,
+    details: { orderNumber: order.orderNumber, status: order.status, deliveryStatus: result.status },
+    ipAddress: input.ipAddress ?? null,
+  });
+
+  return result;
 }
