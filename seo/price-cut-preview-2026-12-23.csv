@@ -1,38 +1,38 @@
 productName,productSlug,sku,variantName,category,currency,oldPriceGBP,targetPercent,newPriceGBP,effectivePercent,status,flagReason
-"Buttercup",buttercup,SF-BAR-BUTTERCUP-1,"15 pieces per bar","Chocolate",GBP,23.39,10.5,20.99,10.26,CHANGED,ok
-"Caramel Crunch",caramel-crunch,SF-BAR-CARAMELCRUNC-1,"15 pieces per bar","Chocolate",GBP,23.39,12.5,19.99,14.54,CHANGED,ok
-"Cinnamagic",cinnamagic,SF-BAR-CINNAMAGIC-1,"15 pieces per bar","Chocolate",GBP,23.39,13.0,19.99,14.54,CHANGED,ok
-"Cookies and Magic",cookies-and-magic,SF-BAR-COOKIESANDMA-1,"15 pieces per bar","Chocolate",GBP,23.39,11.0,20.99,10.26,CHANGED,ok
-"Fruity Tunes",fruity-tunes,SF-BAR-FRUITYTUNES-1,"15 pieces per bar","Chocolate",GBP,23.39,11.0,20.99,10.26,CHANGED,ok
-"Matcha Heaven",matcha-heaven,SF-BAR-MATCHAHEAVEN-1,"15 pieces per bar","Chocolate",GBP,23.39,15.0,19.99,14.54,CHANGED,ok
-"Milk Chocolate",milk-chocolate,SF-BAR-MILKCHOCOLAT-1,"15 pieces per bar","Chocolate",GBP,23.39,14.5,19.99,14.54,CHANGED,ok
-"Smores",smores,SF-BAR-SMORES-1,"15 pieces per bar","Chocolate",GBP,23.39,11.5,20.99,10.26,CHANGED,ok
-"Strawberry Milkshake",strawberry-milkshake,SF-BAR-STRAWBERRYMI-1,"15 pieces per bar","Chocolate",GBP,23.39,14.0,19.99,14.54,CHANGED,ok
-"Wavy Wafer",wavy-wafer,SF-BAR-WAVYWAFER-1,"15 pieces per bar","Chocolate",GBP,23.39,11.5,20.99,10.26,CHANGED,ok
-"Skittleburst",skittle-gummies,SF-GUM-SKITTLEGUMMI-1,"1 bag","Gummies",GBP,23.39,10.0,20.99,10.26,CHANGED,ok
-"Peachy Euphoria",peach-gummies,SF-GUM-PEACHGUMMIES-1,"1 bag","Gummies",GBP,23.39,14.0,19.99,14.54,CHANGED,ok
-"Berry Wonderland",mixed-berries-gummies,SF-GUM-MIXEDBERRIES-1,"1 bag","Gummies",GBP,23.39,12.0,20.99,10.26,CHANGED,ok
-"Paradise Punch",paradise-punch-gummies,SF-GUM-PARADISEPUNC-1,"1 bag","Gummies",GBP,23.39,10.5,20.99,10.26,CHANGED,ok
-"Strawberry Symphony",strawberry-gummies,SF-GUM-STRAWBERRYGU-1,"1 bag","Gummies",GBP,23.39,11.0,20.99,10.26,CHANGED,ok
-"Dragon Bloom",dragon-bloom-1,SF-GUM-DRAGONBLOOM1-1,"1 bag","Gummies",GBP,23.39,13.0,19.99,14.54,CHANGED,ok
-"Summer Crush",pineapple-ghost-pepper-gummies,SF-GUM-PINEAPPLEGHO-1,"1 bag","Gummies",GBP,23.39,10.5,20.99,10.26,CHANGED,ok
-"Melon Magic",melon-magic-gummies,SF-GUM-MELONMAGICGU-1,"1 bag","Gummies",GBP,23.39,14.0,19.99,14.54,CHANGED,ok
-"Guava Groove",guava-groove,SF-GUM-GUAVAGROOVE-1,"1 bag","Gummies",GBP,23.39,14.5,19.99,14.54,CHANGED,ok
-"Sunburst",sunburst-tabs,SF-TAB-SUNBURSTTABS-1,"3 tabs per pack","Silly Tabs",GBP,15.59,14.5,13.99,10.26,CHANGED,ok
-"Blue Mintini",blue-mintini,SF-TAB-BLUEMINTINI-1,"3 tabs per pack","Silly Tabs",GBP,15.59,11.5,13.99,10.26,CHANGED,ok
-"Bloomin Cherry",bloomin-cherry,SF-TAB-BLOOMINCHERR-1,"3 tabs per pack","Silly Tabs",GBP,15.59,13.5,13.99,10.26,CHANGED,ok
-"Lemon Zesty",lemon-zesty,SF-TAB-LEMONZESTY-1,"3 tabs per pack","Silly Tabs",GBP,15.59,14.0,13.99,10.26,CHANGED,ok
-"Popmint",popmint,SF-TAB-POPMINT-1,"3 tabs per pack","Silly Tabs",GBP,15.59,14.0,13.99,10.26,CHANGED,ok
-"Dubai Chocolate",dubai-chocolate,SF-BAR-DUBAI-1,"3 pieces per bar","Chocolate",GBP,27.29,11.5,23.99,12.09,CHANGED,ok
-"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-S,"Size S","Clothing",GBP,46.80,13.5,39.99,14.55,CHANGED,ok
-"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-M,"Size M","Clothing",GBP,46.80,13.5,39.99,14.55,CHANGED,ok
-"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-L,"Size L","Clothing",GBP,46.80,13.5,39.99,14.55,CHANGED,ok
-"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-XL,"Size XL","Clothing",GBP,46.80,13.5,39.99,14.55,CHANGED,ok
-"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-S,"Size S","Clothing",GBP,46.80,14.5,39.99,14.55,CHANGED,ok
-"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-M,"Size M","Clothing",GBP,46.80,14.5,39.99,14.55,CHANGED,ok
-"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-L,"Size L","Clothing",GBP,46.80,14.5,39.99,14.55,CHANGED,ok
-"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-XL,"Size XL","Clothing",GBP,46.80,14.5,39.99,14.55,CHANGED,ok
-"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-S,"Size S","Clothing",GBP,46.80,13.0,40.99,12.41,CHANGED,ok
-"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-M,"Size M","Clothing",GBP,46.80,13.0,40.99,12.41,CHANGED,ok
-"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-L,"Size L","Clothing",GBP,46.80,13.0,40.99,12.41,CHANGED,ok
-"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-XL,"Size XL","Clothing",GBP,46.80,13.0,40.99,12.41,CHANGED,ok
+"Buttercup",buttercup,SF-BAR-BUTTERCUP-1,"15 pieces per bar","Chocolate",GBP,20.99,10.5,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Caramel Crunch",caramel-crunch,SF-BAR-CARAMELCRUNC-1,"15 pieces per bar","Chocolate",GBP,19.99,12.5,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Cinnamagic",cinnamagic,SF-BAR-CINNAMAGIC-1,"15 pieces per bar","Chocolate",GBP,19.99,13.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Cookies and Magic",cookies-and-magic,SF-BAR-COOKIESANDMA-1,"15 pieces per bar","Chocolate",GBP,20.99,11.0,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Fruity Tunes",fruity-tunes,SF-BAR-FRUITYTUNES-1,"15 pieces per bar","Chocolate",GBP,20.99,11.0,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Matcha Heaven",matcha-heaven,SF-BAR-MATCHAHEAVEN-1,"15 pieces per bar","Chocolate",GBP,19.99,15.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Milk Chocolate",milk-chocolate,SF-BAR-MILKCHOCOLAT-1,"15 pieces per bar","Chocolate",GBP,19.99,14.5,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Smores",smores,SF-BAR-SMORES-1,"15 pieces per bar","Chocolate",GBP,20.99,11.5,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Strawberry Milkshake",strawberry-milkshake,SF-BAR-STRAWBERRYMI-1,"15 pieces per bar","Chocolate",GBP,19.99,14.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Wavy Wafer",wavy-wafer,SF-BAR-WAVYWAFER-1,"15 pieces per bar","Chocolate",GBP,20.99,11.5,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Skittleburst",skittle-gummies,SF-GUM-SKITTLEGUMMI-1,"1 bag","Gummies",GBP,20.99,10.0,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Peachy Euphoria",peach-gummies,SF-GUM-PEACHGUMMIES-1,"1 bag","Gummies",GBP,19.99,14.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Berry Wonderland",mixed-berries-gummies,SF-GUM-MIXEDBERRIES-1,"1 bag","Gummies",GBP,20.99,12.0,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Paradise Punch",paradise-punch-gummies,SF-GUM-PARADISEPUNC-1,"1 bag","Gummies",GBP,20.99,10.5,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Strawberry Symphony",strawberry-gummies,SF-GUM-STRAWBERRYGU-1,"1 bag","Gummies",GBP,20.99,11.0,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Dragon Bloom",dragon-bloom-1,SF-GUM-DRAGONBLOOM1-1,"1 bag","Gummies",GBP,19.99,13.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Summer Crush",pineapple-ghost-pepper-gummies,SF-GUM-PINEAPPLEGHO-1,"1 bag","Gummies",GBP,20.99,10.5,20.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Melon Magic",melon-magic-gummies,SF-GUM-MELONMAGICGU-1,"1 bag","Gummies",GBP,19.99,14.0,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Guava Groove",guava-groove,SF-GUM-GUAVAGROOVE-1,"1 bag","Gummies",GBP,19.99,14.5,19.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Sunburst",sunburst-tabs,SF-TAB-SUNBURSTTABS-1,"3 tabs per pack","Silly Tabs",GBP,13.99,14.5,13.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Blue Mintini",blue-mintini,SF-TAB-BLUEMINTINI-1,"3 tabs per pack","Silly Tabs",GBP,13.99,11.5,13.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Bloomin Cherry",bloomin-cherry,SF-TAB-BLOOMINCHERR-1,"3 tabs per pack","Silly Tabs",GBP,13.99,13.5,13.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Lemon Zesty",lemon-zesty,SF-TAB-LEMONZESTY-1,"3 tabs per pack","Silly Tabs",GBP,13.99,14.0,13.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Popmint",popmint,SF-TAB-POPMINT-1,"3 tabs per pack","Silly Tabs",GBP,13.99,14.0,13.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Dubai Chocolate",dubai-chocolate,SF-BAR-DUBAI-1,"3 pieces per bar","Chocolate",GBP,23.99,11.5,23.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-S,"Size S","Clothing",GBP,39.99,13.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-M,"Size M","Clothing",GBP,39.99,13.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-L,"Size L","Clothing",GBP,39.99,13.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Lover - T-Shirt",silly-shirt,SF-APP-LOVER-XL,"Size XL","Clothing",GBP,39.99,13.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-S,"Size S","Clothing",GBP,39.99,14.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-M,"Size M","Clothing",GBP,39.99,14.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-L,"Size L","Clothing",GBP,39.99,14.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Smoke - T-Shirt",silly-smoke,SF-APP-SMOKE-XL,"Size XL","Clothing",GBP,39.99,14.5,39.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-S,"Size S","Clothing",GBP,40.99,13.0,40.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-M,"Size M","Clothing",GBP,40.99,13.0,40.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-L,"Size L","Clothing",GBP,40.99,13.0,40.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
+"Silly Stars - T-Shirt",silly-stars,SF-APP-STARS-XL,"Size XL","Clothing",GBP,40.99,13.0,40.99,0.00,SKIPPED_ALREADY_ADJUSTED,idempotent_already_adjusted
