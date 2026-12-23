@@ -1,6 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { Router } from 'express';
 import { getServerEnv } from '../config/env.ts';
 import { getPublicSitemapEntries } from '../services/catalogue/publicCatalogueService.ts';
+
+interface BlogSitemapPost {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  datePublished: string;
+  dateModified: string;
+}
+
+function readPublishedBlogPosts(): BlogSitemapPost[] {
+  try {
+    const filePath = path.join(process.cwd(), 'seo', 'blog-posts.json');
+    if (!fs.existsSync(filePath)) return [];
+    const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8')) as { posts?: BlogSitemapPost[] };
+    return parsed.posts ?? [];
+  } catch {
+    return [];
+  }
+}
 
 export const seoRouter = Router();
 
@@ -64,6 +85,7 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
     { path: '/deals', priority: '0.9', changefreq: 'weekly' },
     { path: '/wholesale', priority: '0.9', changefreq: 'weekly' },
     { path: '/how-to-pay-with-crypto', priority: '0.8', changefreq: 'monthly' },
+    { path: '/blog', priority: '0.8', changefreq: 'weekly' },
     { path: '/pages/coas', priority: '0.8', changefreq: 'weekly' },
     { path: '/about', priority: '0.7', changefreq: 'monthly' },
     { path: '/contact', priority: '0.6', changefreq: 'monthly' },
@@ -93,7 +115,13 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
   }
 
-  const allUrls = [...staticRoutes, ...collectionRoutes, ...productRoutes];
+  const blogRoutes = readPublishedBlogPosts().map((p) => ({
+    path: `/blog/${encodeURIComponent(p.slug)}`,
+    priority: '0.7',
+    changefreq: 'monthly',
+  }));
+
+  const allUrls = [...staticRoutes, ...collectionRoutes, ...productRoutes, ...blogRoutes];
 
   const xmlEntries = allUrls
     .map(
@@ -105,4 +133,35 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlEntries}\n</urlset>\n`;
 
   res.type('application/xml').send(xml);
+});
+
+seoRouter.get('/rss.xml', (_req, res) => {
+  const env = getServerEnv();
+  const baseUrl = env.appUrl;
+  const posts = readPublishedBlogPosts();
+
+  const itemsXml = posts
+    .map(
+      (p) => `    <item>
+      <title>${escapeXml(p.title)}</title>
+      <link>${escapeXml(`${baseUrl}/blog/${p.slug}`)}</link>
+      <guid>${escapeXml(`${baseUrl}/blog/${p.slug}`)}</guid>
+      <pubDate>${new Date(p.datePublished).toUTCString()}</pubDate>
+      <description>${escapeXml(p.metaDescription)}</description>
+    </item>`
+    )
+    .join('\n');
+
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Silly Farms UK Journal</title>
+    <link>${escapeXml(`${baseUrl}/blog`)}</link>
+    <description>UK mushroom chocolate, gummies, Silly Tabs, COA lab reports, and ordering guides.</description>
+    <language>en-gb</language>
+${itemsXml}
+  </channel>
+</rss>
+`;
+  res.type('application/rss+xml').send(rss);
 });

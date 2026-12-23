@@ -11,6 +11,8 @@ import { HomePage } from '../pages/HomePage.tsx';
 
 // Lazy-load secondary storefront pages so the initial landing bundle stays small & fast
 const AboutPage = lazy(() => import('../pages/AboutPage.tsx').then((m) => ({ default: m.AboutPage })));
+const BlogIndexPage = lazy(() => import('../pages/BlogIndexPage.tsx').then((m) => ({ default: m.BlogIndexPage })));
+const BlogPostPage = lazy(() => import('../pages/BlogPostPage.tsx').then((m) => ({ default: m.BlogPostPage })));
 const CheckoutPage = lazy(() => import('../pages/CheckoutPage.tsx').then((m) => ({ default: m.CheckoutPage })));
 const CoasPage = lazy(() => import('../pages/CoasPage.tsx').then((m) => ({ default: m.CoasPage })));
 const CollectionPage = lazy(() => import('../pages/CollectionPage.tsx').then((m) => ({ default: m.CollectionPage })));
@@ -25,6 +27,7 @@ const WholesalePage = lazy(() => import('../pages/WholesalePage.tsx').then((m) =
 
 // Lazy-load all Admin pages so shoppers never download the Admin bundle
 const AdminAuditLogsPage = lazy(() => import('../pages/admin/AdminAuditLogsPage.tsx').then((m) => ({ default: m.AdminAuditLogsPage })));
+const AdminBlogPage = lazy(() => import('../pages/admin/AdminBlogPage.tsx').then((m) => ({ default: m.AdminBlogPage })));
 const AdminCatalogueImportDashboardPage = lazy(() => import('../pages/admin/AdminCatalogueImportDashboardPage.tsx').then((m) => ({ default: m.AdminCatalogueImportDashboardPage })));
 const AdminCollectionsPage = lazy(() => import('../pages/admin/AdminCollectionsPage.tsx').then((m) => ({ default: m.AdminCollectionsPage })));
 const AdminComplianceQueuePage = lazy(() => import('../pages/admin/AdminComplianceQueuePage.tsx').then((m) => ({ default: m.AdminComplianceQueuePage })));
@@ -100,6 +103,8 @@ function StorefrontRoutes() {
             <Route path="/pages/contact" element={<ContactPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/about" element={<AboutPage />} />
+            <Route path="/blog" element={<BlogIndexPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/how-to-pay-with-crypto" element={<HowToPayCryptoPage />} />
             <Route path="/how-to-pay-with-moonpay" element={<HowToPayCryptoPage />} />
             <Route path="/buy-crypto" element={<HowToPayCryptoPage />} />
@@ -161,6 +166,7 @@ export function AppRouter() {
           <Route path="/admin/compliance/:id" element={<AdminComplianceReviewPage />} />
           <Route path="/admin/documents" element={<AdminDocumentsPage />} />
           <Route path="/admin/audit-logs" element={<AdminAuditLogsPage />} />
+          <Route path="/admin/blog" element={<AdminBlogPage />} />
           <Route path="/admin/settings" element={<AdminSettingsPage />} />
           <Route path="/admin/catalogue/import" element={<AdminCatalogueImportDashboardPage />} />
           <Route path="/admin/catalogue/import/batches" element={<AdminImportBatchesPage />} />

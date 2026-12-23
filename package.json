@@ -23,6 +23,11 @@
     "questions:check": "tsx server/scripts/questionEngine.ts check",
     "quickanswers:build": "tsx server/scripts/quickAnswerEngine.ts build",
     "quickanswers:check": "tsx server/scripts/quickAnswerEngine.ts check",
+    "blog:plan": "tsx server/scripts/blogEngine.ts plan",
+    "blog:generate": "tsx server/scripts/blogEngine.ts generate",
+    "blog:publish": "tsx server/scripts/blogEngine.ts publish",
+    "blog:check": "tsx server/scripts/blogEngine.ts check",
+    "blog:unpublish": "tsx server/scripts/blogEngine.ts unpublish",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

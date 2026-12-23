@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   Activity,
+  BookOpen,
   Building2,
   FileCheck2,
   FileInput,
@@ -36,6 +37,7 @@ const ADMIN_NAV_ITEMS = [
   { label: 'Compliance', to: '/admin/compliance', icon: ShieldCheck, perm: 'compliance:read' },
   { label: 'Documents', to: '/admin/documents', icon: FolderLock, perm: 'documents:read' },
   { label: 'Audit Logs', to: '/admin/audit-logs', icon: Activity, perm: 'audit:read' },
+  { label: 'Auto Blog', to: '/admin/blog', icon: BookOpen, perm: 'dashboard:read' },
   { label: 'Settings', to: '/admin/settings', icon: Settings, perm: 'settings:read' },
 ] as const;
 

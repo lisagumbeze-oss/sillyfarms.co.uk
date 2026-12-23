@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/London",
+  "generateLeadDays": 2,
+  "requireApproval": false,
+  "minWords": 1200,
+  "maxWords": 2000,
+  "language": "en-GB",
+  "discloseAiAssistance": true,
+  "author": {
+    "name": "Silly Farms UK Editorial Team",
+    "role": "Product & Lab Transparency Desk",
+    "bio": "The Silly Farms UK Editorial Team publishes product guides, COA breakdowns, and ordering resources grounded in verified UK catalogue data.",
+    "url": "/about"
+  },
+  "llmProvider": "gemini",
+  "llmModel": "gemini-2.5-flash",
+  "imageProvider": "gemini",
+  "imageModel": "imagen-3.0-generate-002",
+  "searchProvider": "none",
+  "caps": {
+    "maxPostsPerRun": 3,
+    "weeklyTokenCap": 150000,
+    "weeklyImageCap": 9,
+    "refreshAgeMonths": 9
+  },
+  "weeklyMix": ["commercial", "informational", "guide"]
+}

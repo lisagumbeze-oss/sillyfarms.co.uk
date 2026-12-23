@@ -1,0 +1,726 @@
+{
+  "updatedAt": "2026-12-23T03:35:44.360Z",
+  "totalWeeks": 12,
+  "entries": [
+    {
+      "week": 1,
+      "publishAt": "2026-12-28T09:00:00Z",
+      "topicId": "topic-silly-farms-how-to-choose-order-in-the-u",
+      "title": "Silly Farms: How to Choose & Order in the UK",
+      "keyword": "silly farms",
+      "contentType": "buying-guide",
+      "targetPage": "/",
+      "status": "published",
+      "url": "/blog/silly-farms-how-to-choose-order-in-the-uk",
+      "wordCount": 592,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/collections/silly-bars.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /"
+      ]
+    },
+    {
+      "week": 1,
+      "publishAt": "2026-12-30T09:00:00Z",
+      "topicId": "topic-silly-farms-mushroom-chocolate-how-to-ch",
+      "title": "Silly Farms Mushroom Chocolate: How to Choose & Order in the UK",
+      "keyword": "silly farms mushroom chocolate",
+      "contentType": "buying-guide",
+      "targetPage": "/collections/silly-bars",
+      "status": "published",
+      "url": "/blog/silly-farms-mushroom-chocolate-how-to-choose-order-in-the-uk",
+      "wordCount": 602,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/collections/silly-bars.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/silly-bars"
+      ]
+    },
+    {
+      "week": 1,
+      "publishAt": "2027-01-01T09:00:00Z",
+      "topicId": "topic-silly-farms-dubai-chocolate-how-to-choos",
+      "title": "Silly Farms Dubai Chocolate: How to Choose & Order in the UK",
+      "keyword": "silly farms dubai chocolate",
+      "contentType": "buying-guide",
+      "targetPage": "/products/dubai-chocolate",
+      "status": "published",
+      "url": "/blog/silly-farms-dubai-chocolate-how-to-choose-order-in-the-uk",
+      "wordCount": 602,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/collections/silly-bars.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/dubai-chocolate"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2027-01-04T09:00:00Z",
+      "topicId": "topic-silly-farms-mushroom-gummies-how-to-choo",
+      "title": "Silly Farms Mushroom Gummies: How to Choose & Order in the UK",
+      "keyword": "silly farms mushroom gummies",
+      "contentType": "buying-guide",
+      "targetPage": "/collections/gummies",
+      "status": "queued",
+      "url": "/blog/silly-farms-mushroom-gummies-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/gummies"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2027-01-06T09:00:00Z",
+      "topicId": "topic-silly-tabs-how-to-choose-order-in-the-uk",
+      "title": "Silly Tabs: How to Choose & Order in the UK",
+      "keyword": "silly tabs",
+      "contentType": "buying-guide",
+      "targetPage": "/collections/silly-tabs",
+      "status": "queued",
+      "url": "/blog/silly-tabs-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/silly-tabs"
+      ]
+    },
+    {
+      "week": 2,
+      "publishAt": "2027-01-08T09:00:00Z",
+      "topicId": "topic-mushroom-gummy-side-effects-how-to-choos",
+      "title": "Mushroom Gummy Side Effects: How to Choose & Order in the UK",
+      "keyword": "mushroom gummy side effects",
+      "contentType": "buying-guide",
+      "targetPage": "/pages/coas",
+      "status": "queued",
+      "url": "/blog/mushroom-gummy-side-effects-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /pages/coas"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2027-01-11T09:00:00Z",
+      "topicId": "topic-popmint-how-to-choose-order-in-the-uk",
+      "title": "Popmint: How to Choose & Order in the UK",
+      "keyword": "popmint",
+      "contentType": "buying-guide",
+      "targetPage": "/products/popmint",
+      "status": "queued",
+      "url": "/blog/popmint-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/popmint"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2027-01-13T09:00:00Z",
+      "topicId": "topic-buttercup-cups-how-to-choose-order-in-th",
+      "title": "Buttercup Cups: How to Choose & Order in the UK",
+      "keyword": "buttercup cups",
+      "contentType": "buying-guide",
+      "targetPage": "/products/buttercup",
+      "status": "queued",
+      "url": "/blog/buttercup-cups-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/buttercup"
+      ]
+    },
+    {
+      "week": 3,
+      "publishAt": "2027-01-15T09:00:00Z",
+      "topicId": "topic-wholesale-mushroom-chocolate-how-to-choo",
+      "title": "Wholesale Mushroom Chocolate: How to Choose & Order in the UK",
+      "keyword": "wholesale mushroom chocolate",
+      "contentType": "buying-guide",
+      "targetPage": "/wholesale",
+      "status": "queued",
+      "url": "/blog/wholesale-mushroom-chocolate-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /wholesale"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-18T09:00:00Z",
+      "topicId": "topic-winter-mushroom-deals-how-to-choose-orde",
+      "title": "Winter Mushroom Deals: How to Choose & Order in the UK",
+      "keyword": "winter mushroom deals",
+      "contentType": "buying-guide",
+      "targetPage": "/deals",
+      "status": "queued",
+      "url": "/blog/winter-mushroom-deals-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /deals"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-20T09:00:00Z",
+      "topicId": "topic-buy-mushroom-chocolate-with-crypto-how-t",
+      "title": "Buy Mushroom Chocolate With Crypto: How to Choose & Order in the UK",
+      "keyword": "buy mushroom chocolate with crypto",
+      "contentType": "buying-guide",
+      "targetPage": "/how-to-pay-with-crypto",
+      "status": "queued",
+      "url": "/blog/buy-mushroom-chocolate-with-crypto-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /how-to-pay-with-crypto"
+      ]
+    },
+    {
+      "week": 4,
+      "publishAt": "2027-01-22T09:00:00Z",
+      "topicId": "topic-silly-farms-apparel-how-to-choose-order-",
+      "title": "Silly Farms Apparel: How to Choose & Order in the UK",
+      "keyword": "Silly Farms apparel",
+      "contentType": "buying-guide",
+      "targetPage": "/collections/clothing",
+      "status": "queued",
+      "url": "/blog/silly-farms-apparel-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/clothing"
+      ]
+    },
+    {
+      "week": 5,
+      "publishAt": "2027-01-25T09:00:00Z",
+      "topicId": "topic-functional-mushroom-chocolate-how-to-cho",
+      "title": "Functional Mushroom Chocolate: How to Choose & Order in the UK",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "buying-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/functional-mushroom-chocolate-how-to-choose-order-in-the-uk",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-24T09:00:00Z",
+      "topicId": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "title": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "keyword": "functional mushroom chocolate",
+      "contentType": "how-to-guide",
+      "targetPage": "/about",
+      "status": "queued",
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /about"
+      ]
+    },
+    {
+      "week": 9,
+      "publishAt": "2027-02-26T09:00:00Z",
+      "topicId": "topic-silly-farms-delivery-pricing-bundle-guid",
+      "title": "Silly Farms: Delivery, Pricing & Bundle Guide",
+      "keyword": "silly farms",
+      "contentType": "comparison-faq",
+      "targetPage": "/",
+      "status": "queued",
+      "url": "/blog/silly-farms-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-03-01T09:00:00Z",
+      "topicId": "topic-silly-farms-mushroom-chocolate-delivery-",
+      "title": "Silly Farms Mushroom Chocolate: Delivery, Pricing & Bundle Guide",
+      "keyword": "silly farms mushroom chocolate",
+      "contentType": "comparison-faq",
+      "targetPage": "/collections/silly-bars",
+      "status": "queued",
+      "url": "/blog/silly-farms-mushroom-chocolate-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/silly-bars"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-03-03T09:00:00Z",
+      "topicId": "topic-silly-farms-dubai-chocolate-delivery-pri",
+      "title": "Silly Farms Dubai Chocolate: Delivery, Pricing & Bundle Guide",
+      "keyword": "silly farms dubai chocolate",
+      "contentType": "comparison-faq",
+      "targetPage": "/products/dubai-chocolate",
+      "status": "queued",
+      "url": "/blog/silly-farms-dubai-chocolate-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/dubai-chocolate"
+      ]
+    },
+    {
+      "week": 10,
+      "publishAt": "2027-03-05T09:00:00Z",
+      "topicId": "topic-silly-farms-mushroom-gummies-delivery-pr",
+      "title": "Silly Farms Mushroom Gummies: Delivery, Pricing & Bundle Guide",
+      "keyword": "silly farms mushroom gummies",
+      "contentType": "comparison-faq",
+      "targetPage": "/collections/gummies",
+      "status": "queued",
+      "url": "/blog/silly-farms-mushroom-gummies-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/gummies"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-03-08T09:00:00Z",
+      "topicId": "topic-silly-tabs-delivery-pricing-bundle-guide",
+      "title": "Silly Tabs: Delivery, Pricing & Bundle Guide",
+      "keyword": "silly tabs",
+      "contentType": "comparison-faq",
+      "targetPage": "/collections/silly-tabs",
+      "status": "queued",
+      "url": "/blog/silly-tabs-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /collections/silly-tabs"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-03-10T09:00:00Z",
+      "topicId": "topic-mushroom-gummy-side-effects-delivery-pri",
+      "title": "Mushroom Gummy Side Effects: Delivery, Pricing & Bundle Guide",
+      "keyword": "mushroom gummy side effects",
+      "contentType": "comparison-faq",
+      "targetPage": "/pages/coas",
+      "status": "queued",
+      "url": "/blog/mushroom-gummy-side-effects-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /pages/coas"
+      ]
+    },
+    {
+      "week": 11,
+      "publishAt": "2027-03-12T09:00:00Z",
+      "topicId": "topic-popmint-delivery-pricing-bundle-guide",
+      "title": "Popmint: Delivery, Pricing & Bundle Guide",
+      "keyword": "popmint",
+      "contentType": "comparison-faq",
+      "targetPage": "/products/popmint",
+      "status": "queued",
+      "url": "/blog/popmint-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/popmint"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-15T09:00:00Z",
+      "topicId": "topic-buttercup-cups-delivery-pricing-bundle-g",
+      "title": "Buttercup Cups: Delivery, Pricing & Bundle Guide",
+      "keyword": "buttercup cups",
+      "contentType": "comparison-faq",
+      "targetPage": "/products/buttercup",
+      "status": "queued",
+      "url": "/blog/buttercup-cups-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /products/buttercup"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-17T09:00:00Z",
+      "topicId": "topic-wholesale-mushroom-chocolate-delivery-pr",
+      "title": "Wholesale Mushroom Chocolate: Delivery, Pricing & Bundle Guide",
+      "keyword": "wholesale mushroom chocolate",
+      "contentType": "comparison-faq",
+      "targetPage": "/wholesale",
+      "status": "queued",
+      "url": "/blog/wholesale-mushroom-chocolate-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /wholesale"
+      ]
+    },
+    {
+      "week": 12,
+      "publishAt": "2027-03-19T09:00:00Z",
+      "topicId": "topic-winter-mushroom-deals-delivery-pricing-b",
+      "title": "Winter Mushroom Deals: Delivery, Pricing & Bundle Guide",
+      "keyword": "winter mushroom deals",
+      "contentType": "comparison-faq",
+      "targetPage": "/deals",
+      "status": "queued",
+      "url": "/blog/winter-mushroom-deals-delivery-pricing-bundle-guide",
+      "wordCount": 0,
+      "gatePassed": true,
+      "gateErrors": [],
+      "imageUrl": "/images/brand/hero-desktop.webp",
+      "promotionChecklist": [
+        "Share link on Silly Farms UK dispatch newsletter",
+        "Post snippet & CTA on WhatsApp broadcast",
+        "Verify internal link to /deals"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,844 @@
+{
+  "updatedAt": "2026-12-23T03:35:44.353Z",
+  "keywordsHash": "ff7d3d126b0ac374",
+  "topics": [
+    {
+      "id": "topic-silly-farms-how-to-choose-order-in-the-u",
+      "keyword": "silly farms",
+      "secondaryKeywords": [
+        "silly farms mushrooms",
+        "magic chocolate mushrooms",
+        "silly farms magic mushroom chocolate"
+      ],
+      "intent": "navigational",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Farms: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy silly farms in the UK?",
+        "How do bundles and lab reports work for silly farms?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-28T09:00:00Z",
+      "week": 1,
+      "url": "/blog/silly-farms-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-silly-farms-mushroom-chocolate-how-to-ch",
+      "keyword": "silly farms mushroom chocolate",
+      "secondaryKeywords": [
+        "magic mushroom chocolates",
+        "shroom chocolate bar",
+        "silly farms chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Farms Mushroom Chocolate: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy silly farms mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for silly farms mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/silly-bars",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-30T09:00:00Z",
+      "week": 1,
+      "url": "/blog/silly-farms-mushroom-chocolate-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-silly-farms-dubai-chocolate-how-to-choos",
+      "keyword": "silly farms dubai chocolate",
+      "secondaryKeywords": [
+        "magic mushroom chocolate bar",
+        "Dubai mushroom chocolate bar"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Farms Dubai Chocolate: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy silly farms dubai chocolate in the UK?",
+        "How do bundles and lab reports work for silly farms dubai chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/dubai-chocolate",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2027-01-01T09:00:00Z",
+      "week": 1,
+      "url": "/blog/silly-farms-dubai-chocolate-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-silly-farms-mushroom-gummies-how-to-choo",
+      "keyword": "silly farms mushroom gummies",
+      "secondaryKeywords": [
+        "vegan mushroom gummies",
+        "mushroom gummies",
+        "silly farms gummies"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Farms Mushroom Gummies: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy silly farms mushroom gummies in the UK?",
+        "How do bundles and lab reports work for silly farms mushroom gummies?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/gummies",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-01-04T09:00:00Z",
+      "week": 2,
+      "url": "/blog/silly-farms-mushroom-gummies-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-silly-tabs-how-to-choose-order-in-the-uk",
+      "keyword": "silly tabs",
+      "secondaryKeywords": [
+        "silly farms silly tabs",
+        "mushroom tabs",
+        "shroom tab"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Tabs: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy silly tabs in the UK?",
+        "How do bundles and lab reports work for silly tabs?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/silly-tabs",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-01-06T09:00:00Z",
+      "week": 2,
+      "url": "/blog/silly-tabs-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-mushroom-gummy-side-effects-how-to-choos",
+      "keyword": "mushroom gummy side effects",
+      "secondaryKeywords": [
+        "silly's lab",
+        "mushroom gummies COA",
+        "silly farms lab reports"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Mushroom Gummy Side Effects: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy mushroom gummy side effects in the UK?",
+        "How do bundles and lab reports work for mushroom gummy side effects?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/pages/coas",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-08T09:00:00Z",
+      "week": 2,
+      "url": "/blog/mushroom-gummy-side-effects-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-popmint-how-to-choose-order-in-the-uk",
+      "keyword": "popmint",
+      "secondaryKeywords": [
+        "silly pills",
+        "popmint mushroom tabs"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "workingTitle": "Popmint: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy popmint in the UK?",
+        "How do bundles and lab reports work for popmint?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/popmint",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-11T09:00:00Z",
+      "week": 3,
+      "url": "/blog/popmint-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-buttercup-cups-how-to-choose-order-in-th",
+      "keyword": "buttercup cups",
+      "secondaryKeywords": [
+        "buttercup chocolate",
+        "butter cup chocolate"
+      ],
+      "intent": "transactional",
+      "contentType": "buying-guide",
+      "workingTitle": "Buttercup Cups: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy buttercup cups in the UK?",
+        "How do bundles and lab reports work for buttercup cups?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/buttercup",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-13T09:00:00Z",
+      "week": 3,
+      "url": "/blog/buttercup-cups-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-wholesale-mushroom-chocolate-how-to-choo",
+      "keyword": "wholesale mushroom chocolate",
+      "secondaryKeywords": [
+        "bulk mushroom chocolate",
+        "wholesale Silly Farms UK"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Wholesale Mushroom Chocolate: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy wholesale mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for wholesale mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-15T09:00:00Z",
+      "week": 3,
+      "url": "/blog/wholesale-mushroom-chocolate-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-winter-mushroom-deals-how-to-choose-orde",
+      "keyword": "winter mushroom deals",
+      "secondaryKeywords": [
+        "Silly Farms deals",
+        "mushroom chocolate offers UK"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Winter Mushroom Deals: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy winter mushroom deals in the UK?",
+        "How do bundles and lab reports work for winter mushroom deals?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/deals",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-18T09:00:00Z",
+      "week": 4,
+      "url": "/blog/winter-mushroom-deals-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-buy-mushroom-chocolate-with-crypto-how-t",
+      "keyword": "buy mushroom chocolate with crypto",
+      "secondaryKeywords": [
+        "pay with Bitcoin UK",
+        "5% off crypto checkout"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Buy Mushroom Chocolate With Crypto: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy buy mushroom chocolate with crypto in the UK?",
+        "How do bundles and lab reports work for buy mushroom chocolate with crypto?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/how-to-pay-with-crypto",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-20T09:00:00Z",
+      "week": 4,
+      "url": "/blog/buy-mushroom-chocolate-with-crypto-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-silly-farms-apparel-how-to-choose-order-",
+      "keyword": "Silly Farms apparel",
+      "secondaryKeywords": [
+        "silly stars",
+        "Silly Farms clothing"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Silly Farms Apparel: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy Silly Farms apparel in the UK?",
+        "How do bundles and lab reports work for Silly Farms apparel?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/clothing",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-01-22T09:00:00Z",
+      "week": 4,
+      "url": "/blog/silly-farms-apparel-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-functional-mushroom-chocolate-how-to-cho",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "buying-guide",
+      "workingTitle": "Functional Mushroom Chocolate: How to Choose & Order in the UK",
+      "angle": "UK buyer comparison, pack counts, allergens, and bundle value",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-01-25T09:00:00Z",
+      "week": 5,
+      "url": "/blog/functional-mushroom-chocolate-how-to-choose-order-in-the-uk"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-how-to-verify-lab-reports-ingredients-fo",
+      "keyword": "functional mushroom chocolate",
+      "secondaryKeywords": [
+        "silly farms mushroom chocolate review",
+        "about Silly Farms UK"
+      ],
+      "intent": "informational",
+      "contentType": "how-to-guide",
+      "workingTitle": "How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate",
+      "angle": "COA transparency, mushroom blend overview, and storage best practices",
+      "questionsToAnswer": [
+        "Where can I buy functional mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for functional mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/about",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24T09:00:00Z",
+      "week": 9,
+      "url": "/blog/how-to-verify-lab-reports-ingredients-for-functional-mushroom-chocolate"
+    },
+    {
+      "id": "topic-silly-farms-delivery-pricing-bundle-guid",
+      "keyword": "silly farms",
+      "secondaryKeywords": [
+        "silly farms mushrooms",
+        "magic chocolate mushrooms",
+        "silly farms magic mushroom chocolate"
+      ],
+      "intent": "navigational",
+      "contentType": "comparison-faq",
+      "workingTitle": "Silly Farms: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy silly farms in the UK?",
+        "How do bundles and lab reports work for silly farms?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-02-26T09:00:00Z",
+      "week": 9,
+      "url": "/blog/silly-farms-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-silly-farms-mushroom-chocolate-delivery-",
+      "keyword": "silly farms mushroom chocolate",
+      "secondaryKeywords": [
+        "magic mushroom chocolates",
+        "shroom chocolate bar",
+        "silly farms chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison-faq",
+      "workingTitle": "Silly Farms Mushroom Chocolate: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy silly farms mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for silly farms mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/silly-bars",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-03-01T09:00:00Z",
+      "week": 10,
+      "url": "/blog/silly-farms-mushroom-chocolate-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-silly-farms-dubai-chocolate-delivery-pri",
+      "keyword": "silly farms dubai chocolate",
+      "secondaryKeywords": [
+        "magic mushroom chocolate bar",
+        "Dubai mushroom chocolate bar"
+      ],
+      "intent": "transactional",
+      "contentType": "comparison-faq",
+      "workingTitle": "Silly Farms Dubai Chocolate: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy silly farms dubai chocolate in the UK?",
+        "How do bundles and lab reports work for silly farms dubai chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/dubai-chocolate",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-03-03T09:00:00Z",
+      "week": 10,
+      "url": "/blog/silly-farms-dubai-chocolate-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-silly-farms-mushroom-gummies-delivery-pr",
+      "keyword": "silly farms mushroom gummies",
+      "secondaryKeywords": [
+        "vegan mushroom gummies",
+        "mushroom gummies",
+        "silly farms gummies"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison-faq",
+      "workingTitle": "Silly Farms Mushroom Gummies: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy silly farms mushroom gummies in the UK?",
+        "How do bundles and lab reports work for silly farms mushroom gummies?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/gummies",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-03-05T09:00:00Z",
+      "week": 10,
+      "url": "/blog/silly-farms-mushroom-gummies-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-silly-tabs-delivery-pricing-bundle-guide",
+      "keyword": "silly tabs",
+      "secondaryKeywords": [
+        "silly farms silly tabs",
+        "mushroom tabs",
+        "shroom tab"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison-faq",
+      "workingTitle": "Silly Tabs: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy silly tabs in the UK?",
+        "How do bundles and lab reports work for silly tabs?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/collections/silly-tabs",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-03-08T09:00:00Z",
+      "week": 11,
+      "url": "/blog/silly-tabs-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-mushroom-gummy-side-effects-delivery-pri",
+      "keyword": "mushroom gummy side effects",
+      "secondaryKeywords": [
+        "silly's lab",
+        "mushroom gummies COA",
+        "silly farms lab reports"
+      ],
+      "intent": "informational",
+      "contentType": "comparison-faq",
+      "workingTitle": "Mushroom Gummy Side Effects: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy mushroom gummy side effects in the UK?",
+        "How do bundles and lab reports work for mushroom gummy side effects?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/pages/coas",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-03-10T09:00:00Z",
+      "week": 11,
+      "url": "/blog/mushroom-gummy-side-effects-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-popmint-delivery-pricing-bundle-guide",
+      "keyword": "popmint",
+      "secondaryKeywords": [
+        "silly pills",
+        "popmint mushroom tabs"
+      ],
+      "intent": "transactional",
+      "contentType": "comparison-faq",
+      "workingTitle": "Popmint: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy popmint in the UK?",
+        "How do bundles and lab reports work for popmint?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/popmint",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-03-12T09:00:00Z",
+      "week": 11,
+      "url": "/blog/popmint-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-buttercup-cups-delivery-pricing-bundle-g",
+      "keyword": "buttercup cups",
+      "secondaryKeywords": [
+        "buttercup chocolate",
+        "butter cup chocolate"
+      ],
+      "intent": "transactional",
+      "contentType": "comparison-faq",
+      "workingTitle": "Buttercup Cups: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy buttercup cups in the UK?",
+        "How do bundles and lab reports work for buttercup cups?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/products/buttercup",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-03-15T09:00:00Z",
+      "week": 12,
+      "url": "/blog/buttercup-cups-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-wholesale-mushroom-chocolate-delivery-pr",
+      "keyword": "wholesale mushroom chocolate",
+      "secondaryKeywords": [
+        "bulk mushroom chocolate",
+        "wholesale Silly Farms UK"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison-faq",
+      "workingTitle": "Wholesale Mushroom Chocolate: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy wholesale mushroom chocolate in the UK?",
+        "How do bundles and lab reports work for wholesale mushroom chocolate?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/wholesale",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-03-17T09:00:00Z",
+      "week": 12,
+      "url": "/blog/wholesale-mushroom-chocolate-delivery-pricing-bundle-guide"
+    },
+    {
+      "id": "topic-winter-mushroom-deals-delivery-pricing-b",
+      "keyword": "winter mushroom deals",
+      "secondaryKeywords": [
+        "Silly Farms deals",
+        "mushroom chocolate offers UK"
+      ],
+      "intent": "commercial",
+      "contentType": "comparison-faq",
+      "workingTitle": "Winter Mushroom Deals: Delivery, Pricing & Bundle Guide",
+      "angle": "GBP pricing, £100 minimum order, 5% crypto discount, and £300+ free UK shipping",
+      "questionsToAnswer": [
+        "Where can I buy winter mushroom deals in the UK?",
+        "How do bundles and lab reports work for winter mushroom deals?",
+        "What payment methods and shipping rates apply?"
+      ],
+      "targetPage": "/deals",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-03-19T09:00:00Z",
+      "week": 12,
+      "url": "/blog/winter-mushroom-deals-delivery-pricing-bundle-guide"
+    }
+  ]
+}
