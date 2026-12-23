@@ -106,11 +106,16 @@ export function Header() {
               type="button"
               onClick={openDrawer}
               aria-label={`Open shopping bag (${summary.totalQuantity} items)`}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#ffd875]/40 bg-[#ffd875] px-3.5 py-2 text-xs font-semibold text-black hover:bg-[#ffe59c] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="sf-btn-press inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#ffd875]/40 bg-[#ffd875] px-3.5 py-2 text-xs font-semibold text-black hover:bg-[#ffe59c] whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Bag</span>
-              <span className="font-mono tabular-nums">({summary.totalQuantity})</span>
+              <span
+                key={summary.totalQuantity}
+                className="sf-badge-bump inline-block font-mono tabular-nums"
+              >
+                ({summary.totalQuantity})
+              </span>
             </button>
           </div>
         </div>
@@ -119,7 +124,7 @@ export function Header() {
         {searchOpen ? (
           <div
             id="header-search-bar"
-            className="border-t border-white/12 bg-[#0d0d0d]"
+            className="sf-dropdown-panel border-t border-white/12 bg-[#0d0d0d]"
           >
             <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
               <form

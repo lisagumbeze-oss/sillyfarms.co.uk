@@ -50,20 +50,13 @@ export function DesktopNavigation() {
             to={item.to}
             aria-current={active ? 'page' : undefined}
             className={[
-              'relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150',
+              'sf-nav-link relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150',
               active
                 ? 'text-[var(--sf-accent-primary)]'
                 : 'text-white/80 hover:text-white',
             ].join(' ')}
           >
             <span>{item.label}</span>
-            <span
-              aria-hidden="true"
-              className={[
-                'absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full transition-opacity duration-150',
-                active ? 'bg-[var(--sf-accent-primary)] opacity-100' : 'opacity-0',
-              ].join(' ')}
-            />
           </Link>
         );
       })}
@@ -84,7 +77,7 @@ export function DesktopNavigation() {
         </button>
 
         {moreOpen ? (
-          <div className="absolute left-1/2 top-full mt-3 w-[480px] -translate-x-1/2 rounded-xl border border-white/15 bg-[#121212] p-5 shadow-2xl z-50">
+          <div className="sf-dropdown-panel absolute left-1/2 top-full mt-3 w-[480px] -translate-x-1/2 rounded-xl border border-white/15 bg-[#121212] p-5 shadow-2xl z-50">
             <div className="grid grid-cols-3 gap-5">
               <div>
                 <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-white/45">

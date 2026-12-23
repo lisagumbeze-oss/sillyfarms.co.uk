@@ -52,14 +52,14 @@ export function CartDrawer() {
       aria-labelledby="preview-basket-heading"
     >
       <div
-        className="fixed inset-0 bg-black/75 transition-opacity duration-200"
+        className="sf-backdrop-fade fixed inset-0 bg-black/75"
         onClick={closeDrawer}
         aria-hidden="true"
       />
 
       <aside
         style={{ boxShadow: 'var(--sf-shadow-drawer)' }}
-        className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#0b0b0b] text-white border-l border-white/15"
+        className="sf-drawer-right relative z-10 flex h-full w-full max-w-md flex-col bg-[#0b0b0b] text-white border-l border-white/15"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/12 bg-black px-6 py-4">
@@ -222,7 +222,7 @@ export function CartDrawer() {
             type="button"
             disabled={summary.items.length === 0 || !meetsMinimumOrder}
             onClick={handleProceedToCheckout}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="sf-btn-press inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#ffd875] px-6 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <span>
               {summary.items.length === 0

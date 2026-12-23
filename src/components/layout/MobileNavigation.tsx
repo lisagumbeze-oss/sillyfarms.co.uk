@@ -51,12 +51,12 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
       aria-label="Mobile navigation menu"
     >
       <div
-        className="fixed inset-0 bg-black/80 transition-opacity duration-200"
+        className="sf-backdrop-fade fixed inset-0 bg-black/80"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 left-0 flex w-full max-w-[330px] flex-col bg-[#0b0b0b] text-white shadow-2xl border-r border-white/12">
+      <div className="sf-drawer-left fixed inset-y-0 left-0 flex w-full max-w-[330px] flex-col bg-[#0b0b0b] text-white shadow-2xl border-r border-white/12">
         <div className="flex items-center justify-between border-b border-white/12 px-5 py-4">
           <Link to="/" onClick={onClose} className="inline-flex items-center gap-2.5">
             <img

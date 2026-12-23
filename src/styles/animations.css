@@ -1,0 +1,279 @@
+/* Silly Farms UK — Centralized Motion Language (Compositor-only, 60fps, SEO-safe) */
+
+:root {
+  --dur-instant: 100ms;
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dist-sm: 8px;
+  --dist-md: 16px;
+  --dist-lg: 24px;
+}
+
+/* Progressive enhancement: content stays visible if JS is disabled */
+.sf-js [data-animate] {
+  opacity: 0;
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.sf-js [data-animate='fade-up'] {
+  transform: translate3d(0, var(--dist-md), 0);
+}
+
+.sf-js [data-animate='fade-in'] {
+  transform: none;
+}
+
+.sf-js [data-animate='scale-in'] {
+  transform: scale(0.96);
+}
+
+.sf-js [data-animate='draw-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.sf-js [data-animate].is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* Staggered grid / list children (short 35ms steps, capped at 8 items) */
+.sf-js [data-stagger] > * {
+  opacity: 0;
+  transform: translate3d(0, var(--dist-sm), 0);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.sf-js [data-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+.sf-js [data-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(2) { transition-delay: 35ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(3) { transition-delay: 70ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(4) { transition-delay: 105ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(5) { transition-delay: 140ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(6) { transition-delay: 175ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(7) { transition-delay: 210ms; }
+.sf-js [data-stagger].is-visible > *:nth-child(n + 8) { transition-delay: 245ms; }
+
+/* Tactile button press feedback */
+.sf-btn-press {
+  transition:
+    transform var(--dur-instant) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.sf-btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Desktop-only card hover lift */
+@media (hover: hover) {
+  .sf-card-hover {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+  .sf-card-hover:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Nav link animated scaleX underline */
+.sf-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--sf-accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.sf-nav-link:hover::after,
+.sf-nav-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* Keyframes for mounted UI overlays & swaps */
+@keyframes sfFadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sfDrawerRightIn {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sfDrawerLeftIn {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sfModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sfBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sfFlavorSwap {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sfBadgeBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes sfShimmer {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.sf-dropdown-panel {
+  animation: sfFadeSlideDown var(--dur-fast) var(--ease-out) both;
+}
+
+.sf-drawer-right {
+  animation: sfDrawerRightIn var(--dur-base) var(--ease-out) both;
+}
+
+.sf-drawer-left {
+  animation: sfDrawerLeftIn var(--dur-base) var(--ease-out) both;
+}
+
+.sf-modal-panel {
+  animation: sfModalIn var(--dur-base) var(--ease-out) both;
+}
+
+.sf-backdrop-fade {
+  animation: sfBackdropIn var(--dur-fast) var(--ease-out) both;
+}
+
+.sf-flavor-swap {
+  animation: sfFlavorSwap var(--dur-base) var(--ease-out) both;
+}
+
+.sf-badge-bump {
+  animation: sfBadgeBump 260ms var(--ease-out);
+}
+
+/* Smooth grid-template-rows accordion */
+.sf-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-out);
+}
+
+.sf-accordion-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.sf-accordion-inner {
+  overflow: hidden;
+}
+
+/* Lightweight transform-only skeleton shimmer */
+.sf-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.sf-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 100%
+  );
+  animation: sfShimmer 1.35s infinite;
+}
+
+/* Mandatory reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .sf-js [data-animate],
+  .sf-js [data-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .sf-dropdown-panel,
+  .sf-drawer-right,
+  .sf-drawer-left,
+  .sf-modal-panel,
+  .sf-backdrop-fade,
+  .sf-flavor-swap,
+  .sf-badge-bump,
+  .sf-shimmer::after {
+    animation: none !important;
+  }
+
+  .sf-card-hover:hover,
+  .sf-btn-press:active:not(:disabled) {
+    transform: none !important;
+  }
+}

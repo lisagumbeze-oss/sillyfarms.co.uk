@@ -25,6 +25,7 @@ import { useCart } from '../features/cart/CartContext.tsx';
 import { FlavorPickerSection } from '../features/catalogue/FlavorPickerSection.tsx';
 import { ProductCard } from '../features/catalogue/ProductCard.tsx';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
+import { useScrollReveal } from '../hooks/useScrollReveal.ts';
 import { commerceProvider } from '../services/commerce/index.ts';
 import type { CollectionWithCount } from '../types/collection.ts';
 import type { Product } from '../types/product.ts';
@@ -43,6 +44,8 @@ export function HomePage() {
   const [bundleTab, setBundleTab] = useState<BundleCategory>('silly-bars');
   const [bundleCounts, setBundleCounts] = useState<Record<string, number>>({});
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  useScrollReveal([loading, allProducts.length, bundleTab]);
 
   useDocumentMeta({
     title: 'Silly Farms UK – Mushroom Chocolate, Gummies & Silly Tabs',
@@ -189,14 +192,14 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <a
                   href="#mix-bundle"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#ffd875] px-7 py-3 text-sm font-bold text-black hover:bg-[#ffe59c] transition-colors"
+                  className="sf-btn-press inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#ffd875] px-7 py-3 text-sm font-bold text-black hover:bg-[#ffe59c]"
                 >
                   <span>Build your bundle</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
                   to="/collections/all"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/35 bg-black/75 px-7 py-3 text-sm font-semibold text-white hover:bg-white/15 transition-colors"
+                  className="sf-btn-press inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/35 bg-black/75 px-7 py-3 text-sm font-semibold text-white hover:bg-white/15"
                 >
                   Shop singles
                 </Link>
@@ -209,7 +212,7 @@ export function HomePage() {
       {/* 2. Quick Category Strip + Trust Row */}
       <section className="border-b border-white/12 bg-[#090909] py-6">
         <Container className="space-y-5">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-stagger>
             <a
               href="#chocolate"
               className="group flex items-center justify-between rounded-2xl border border-white/12 bg-[#121212] px-5 py-4 hover:border-[#ffd875]/60 transition-colors"
@@ -274,7 +277,7 @@ export function HomePage() {
       {/* 3. Best Sellers Grid */}
       <section className="border-b border-white/12 bg-black py-14 lg:py-20">
         <Container className="space-y-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-animate="fade-up">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd875]">
                 Customer Favorites
@@ -299,7 +302,7 @@ export function HomePage() {
               Unable to load products right now. Please refresh the page.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
               {bestSellers.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -343,7 +346,7 @@ export function HomePage() {
         <Container className="space-y-12">
           {/* Collections Overview */}
           <div className="space-y-6">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-animate="fade-up">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd875]">
                   Shop by Category
@@ -361,12 +364,12 @@ export function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
               {collections.map((col) => (
                 <Link
                   key={col.id}
                   to={`/collections/${col.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-white/12 bg-[#111111] transition-all hover:border-[#ffd875]/60 hover:-translate-y-0.5"
+                  className="sf-card-hover group overflow-hidden rounded-2xl border border-white/12 bg-[#111111] transition-colors hover:border-[#ffd875]/60"
                 >
                   <div className="aspect-[4/3] overflow-hidden border-b border-white/10 bg-black">
                     <img
@@ -434,12 +437,12 @@ export function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
             {FIVE_STAR_HIGHLIGHTS.map((rev, idx) => (
               <Link
                 key={`${rev.productSlug}-${idx}`}
                 to={`/products/${rev.productSlug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-white/12 bg-[#101010] p-6 transition-colors hover:border-[#ffd875]/50"
+                className="sf-card-hover group flex flex-col justify-between rounded-2xl border border-white/12 bg-[#101010] p-6 transition-colors hover:border-[#ffd875]/50"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-1 text-[#ffd875]" aria-label="5 out of 5 stars">
@@ -562,13 +565,19 @@ export function HomePage() {
 
           {/* Bundle Summary Bar */}
           <div className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-black p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
+            <div className="space-y-2 flex-1 max-w-md">
               <p className="text-sm font-semibold text-white">
                 {bundleStats.totalItems} item{bundleStats.totalItems === 1 ? '' : 's'} selected ·{' '}
                 <span className="text-[#ffd875] tabular-nums">
                   {formatMinorGBP(bundleStats.totalMinor)}
                 </span>
               </p>
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full origin-left rounded-full bg-[#ffd875] transition-transform duration-300 ease-out"
+                  style={{ transform: `scaleX(${Math.min(1, bundleStats.totalItems / 7)})` }}
+                />
+              </div>
               <p className="text-xs text-white/60">
                 {bundleStats.freeUnlocked === 3
                   ? 'Unlocked: Buy 7, Get 3 Free tier!'
@@ -582,7 +591,7 @@ export function HomePage() {
               type="button"
               disabled={bundleStats.selectedEntries.length === 0}
               onClick={() => addBundleItems(bundleStats.selectedEntries)}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#ffd875] px-7 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="sf-btn-press inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#ffd875] px-7 text-sm font-bold text-black hover:bg-[#ffe59c] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>Add Bundle to Bag</span>
@@ -594,7 +603,7 @@ export function HomePage() {
       {/* 10. Before You Order (FAQ) */}
       <section id="farm-faq" className="bg-black py-14 lg:py-20">
         <Container className="space-y-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-animate="fade-up">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd875]">
                 FAQ
@@ -631,19 +640,21 @@ export function HomePage() {
                       }`}
                     />
                   </button>
-                  {isOpen ? (
-                    <div className="mt-2.5 pb-1 text-sm leading-relaxed text-white/70 space-y-2">
-                      <p>{faq.answer}</p>
-                      {faq.linkTo && faq.linkLabel ? (
-                        <Link
-                          to={faq.linkTo}
-                          className="inline-block text-xs font-semibold text-[#ffd875] hover:underline"
-                        >
-                          {faq.linkLabel} →
-                        </Link>
-                      ) : null}
+                  <div data-open={isOpen} className="sf-accordion-grid">
+                    <div className="sf-accordion-inner">
+                      <div className="mt-2.5 pb-1 text-sm leading-relaxed text-white/70 space-y-2">
+                        <p>{faq.answer}</p>
+                        {faq.linkTo && faq.linkLabel ? (
+                          <Link
+                            to={faq.linkTo}
+                            className="inline-block text-xs font-semibold text-[#ffd875] hover:underline"
+                          >
+                            {faq.linkLabel} →
+                          </Link>
+                        ) : null}
+                      </div>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               );
             })}

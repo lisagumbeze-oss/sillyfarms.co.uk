@@ -4,12 +4,15 @@ import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container.tsx';
 import { REFERENCE_COAS } from '../data/referenceContent.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
+import { useScrollReveal } from '../hooks/useScrollReveal.ts';
 
 type CoaCategoryFilter = 'All' | 'Chocolates' | 'Tablets' | 'Gummies';
 
 export function CoasPage() {
   const [filter, setFilter] = useState<CoaCategoryFilter>('All');
   const [query, setQuery] = useState('');
+
+  useScrollReveal([filter, query]);
 
   useDocumentMeta({
     title: 'Lab Reports (COAs) | Silly Farms UK',
@@ -95,7 +98,7 @@ export function CoasPage() {
                   <span className="font-mono text-xs text-white/50">{items.length} reports</span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div data-stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {items.map((coa) => (
                     <div
                       key={`${coa.category}-${coa.title}`}

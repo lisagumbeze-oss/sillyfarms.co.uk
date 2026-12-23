@@ -37,7 +37,7 @@ export function ProductCard({ product, compactMobile = false }: ProductCardProps
     : 'Pricing Pending';
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#101010] transition-all duration-200 hover:border-white/30 hover:-translate-y-0.5">
+    <article className="sf-card-hover group flex flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#101010] hover:border-white/30">
       <Link
         to={`/products/${product.slug}`}
         className="relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd875]"
@@ -102,7 +102,7 @@ export function ProductCard({ product, compactMobile = false }: ProductCardProps
               <button
                 type="button"
                 onClick={() => addItem(product, primaryVariant, 1)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#ffd875] px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-[#ffe59c] transition-colors cursor-pointer"
+                className="sf-btn-press inline-flex items-center gap-1.5 rounded-full bg-[#ffd875] px-3.5 py-1.5 text-xs font-semibold text-black hover:bg-[#ffe59c] cursor-pointer"
               >
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Add</span>

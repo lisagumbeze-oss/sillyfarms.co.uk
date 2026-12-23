@@ -78,10 +78,14 @@ export function Accordion({
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="pb-5 text-sm leading-relaxed text-[var(--sf-text-secondary)]"
+              data-open={isOpen}
+              className="sf-accordion-grid"
             >
-              {item.content}
+              <div className="sf-accordion-inner">
+                <div className="pb-5 text-sm leading-relaxed text-[var(--sf-text-secondary)]">
+                  {item.content}
+                </div>
+              </div>
             </div>
           </div>
         );

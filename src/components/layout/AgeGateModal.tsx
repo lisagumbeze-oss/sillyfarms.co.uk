@@ -33,9 +33,9 @@ export function AgeGateModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-heading"
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-4"
+      className="sf-backdrop-fade fixed inset-0 z-[70] flex items-center justify-center bg-black/92 p-4"
     >
-      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#101010] p-7 text-center text-white shadow-2xl space-y-5">
+      <div className="sf-modal-panel w-full max-w-md rounded-2xl border border-white/15 bg-[#101010] p-7 text-center text-white shadow-2xl space-y-5">
         <div className="flex justify-center">
           <img
             src="/images/brand/mushroom-mark.webp"

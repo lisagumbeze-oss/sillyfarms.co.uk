@@ -74,7 +74,7 @@ export function FlavorPickerSection({
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Flavor Rail */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div data-animate="fade-up" className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
               {eyebrow}
@@ -106,7 +106,7 @@ export function FlavorPickerSection({
                 type="button"
                 onClick={() => handleSelectFlavor(idx)}
                 aria-pressed={isActive}
-                className={`group flex shrink-0 items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-all cursor-pointer ${
+                className={`sf-btn-press group flex shrink-0 items-center gap-2.5 rounded-full border px-3.5 py-2 text-xs font-medium cursor-pointer ${
                   isActive
                     ? 'border-white bg-white text-black shadow-lg'
                     : 'border-white/15 bg-[#121212] text-white/80 hover:border-white/40 hover:text-white'
@@ -142,7 +142,7 @@ export function FlavorPickerSection({
             className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-20 object-cover select-none"
           />
 
-          <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div key={activeProduct.slug} className="sf-flavor-swap relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy & Purchase */}
             <div className="lg:col-span-6 space-y-5">
               <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-white/65">
@@ -267,7 +267,7 @@ export function FlavorPickerSection({
                   <button
                     type="button"
                     onClick={() => addItem(activeProduct, activeVariant, quantity)}
-                    className="inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-full bg-[#ffd875] px-7 text-sm font-semibold text-black hover:bg-[#ffe59c] transition-colors cursor-pointer"
+                    className="sf-btn-press inline-flex h-12 flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-full bg-[#ffd875] px-7 text-sm font-semibold text-black hover:bg-[#ffe59c] cursor-pointer"
                   >
                     <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                     <span>

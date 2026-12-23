@@ -40,8 +40,8 @@ export function Button({
       type={type}
       disabled={disabled}
       className={[
-        'inline-flex items-center justify-center gap-2 rounded-[var(--sf-radius-md)] font-medium tracking-tight',
-        'whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer',
+        'sf-btn-press inline-flex items-center justify-center gap-2 rounded-[var(--sf-radius-md)] font-medium tracking-tight',
+        'whitespace-nowrap shrink-0 cursor-pointer',
         'disabled:opacity-55 disabled:cursor-not-allowed',
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],

@@ -8,6 +8,7 @@ import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { ProductGridSkeleton } from '../components/ui/Skeleton.tsx';
 import { ProductCard } from '../features/catalogue/ProductCard.tsx';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
+import { useScrollReveal } from '../hooks/useScrollReveal.ts';
 import { commerceProvider } from '../services/commerce/index.ts';
 import type { CollectionWithCount } from '../types/collection.ts';
 import type {
@@ -53,6 +54,8 @@ export function CollectionPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  useScrollReveal([loading, result?.items.length, activeCollectionSlug]);
 
   useDocumentMeta({
     title: activeCollection
