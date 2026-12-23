@@ -3,5 +3,7 @@ export interface PageSeoMetadata {
   readonly description: string;
   readonly canonicalPath: string;
   readonly ogType?: 'website' | 'product';
+  readonly ogImage?: string;
+  readonly noIndex?: boolean;
   readonly structuredData?: Record<string, unknown>;
 }

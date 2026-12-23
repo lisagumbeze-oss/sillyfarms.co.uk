@@ -35,12 +35,30 @@ export function useDocumentMeta(meta: PageSeoMetadata): void {
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', meta.description);
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', meta.ogType ?? 'website');
+    setMetaTag(
+      'meta[property="og:image"]',
+      'property',
+      'og:image',
+      meta.ogImage ?? `${STORE_CONFIG.baseUrl}/images/brand/hero-desktop.webp`
+    );
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMetaTag(
       'meta[name="twitter:description"]',
       'name',
       'twitter:description',
       meta.description
+    );
+    setMetaTag(
+      'meta[name="twitter:image"]',
+      'name',
+      'twitter:image',
+      meta.ogImage ?? `${STORE_CONFIG.baseUrl}/images/brand/hero-desktop.webp`
+    );
+    setMetaTag(
+      'meta[name="robots"]',
+      'name',
+      'robots',
+      meta.noIndex ? 'noindex, follow' : 'index, follow'
     );
 
     const scriptId = 'sf-route-structured-data';

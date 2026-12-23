@@ -1,0 +1,19 @@
+# Silly Farms UK
+
+> Official UK storefront (https://sillyfarms.co.uk) for Silly Farms mushroom chocolate bars, fruit gummies, Silly Tabs, and heavyweight apparel. GBP (£) pricing, published Certificates of Analysis (COAs), UK & worldwide tracked shipping.
+
+## Key Storefront Pages
+- [Home](https://sillyfarms.co.uk/): Featured mushroom chocolate bars, gummies, Silly Tabs, and Mix & Match bundles.
+- [All Products](https://sillyfarms.co.uk/collections/all): Full UK catalog with category and availability filters.
+- [Lab Reports (COAs)](https://sillyfarms.co.uk/pages/coas): Independent Certificates of Analysis across 25 consumable flavors.
+- [Wholesale & Bulk Orders](https://sillyfarms.co.uk/wholesale): Public mix-and-match bulk tiers (10%–30% off from 6+ units) with Proforma PDF invoices.
+- [Seasonal Deals](https://sillyfarms.co.uk/deals): Current UK seasonal offers and Spend & Save thresholds.
+- [How to Pay with Crypto](https://sillyfarms.co.uk/how-to-pay-with-crypto): Step-by-step BTC, ETH, USDT, and USDC checkout guide for an automatic 5% discount.
+- [About Silly Farms UK](https://sillyfarms.co.uk/about): Brand story, ingredient transparency, and UK standards.
+- [Contact](https://sillyfarms.co.uk/contact): Customer support at info@sillyfarms.co.uk.
+
+## Policies
+- [Shipping Policy](https://sillyfarms.co.uk/policies/shipping-policy): UK Tracked Priority £9.99 (Free £300+), EU £19.99, International £29.99.
+- [Refund Policy](https://sillyfarms.co.uk/policies/refund-policy)
+- [Privacy Policy](https://sillyfarms.co.uk/policies/privacy-policy)
+- [Terms of Service](https://sillyfarms.co.uk/policies/terms-of-service)
