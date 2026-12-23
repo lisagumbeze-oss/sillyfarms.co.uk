@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Globe, Mail, MapPin } from 'lucide-react';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
@@ -114,6 +115,8 @@ export function ContactPage() {
                 For supplier onboarding, product documentation, or general UK storefront enquiries, reach our team directly by email or via this form.
               </p>
             </div>
+
+            <QuickAnswer pageKey="/contact" />
 
             <div className="rounded-[var(--sf-radius-lg)] border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-surface)] divide-y divide-[var(--sf-border-hairline)]">
               <div className="flex items-start gap-3.5 p-5">

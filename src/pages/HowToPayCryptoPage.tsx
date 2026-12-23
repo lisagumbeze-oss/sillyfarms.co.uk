@@ -9,6 +9,7 @@ import {
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -134,6 +135,8 @@ export function HowToPayCryptoPage() {
             </a>
           </div>
         </section>
+
+        <QuickAnswer pageKey="/how-to-pay-with-crypto" />
 
         {/* Provider Selector */}
         <section className="space-y-4">

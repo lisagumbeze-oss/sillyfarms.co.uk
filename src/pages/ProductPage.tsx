@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Accordion } from '../components/ui/Accordion.tsx';
 import type { AccordionItem } from '../components/ui/Accordion.tsx';
 import { Button } from '../components/ui/Button.tsx';
@@ -539,6 +540,8 @@ export function ProductPage() {
                 {product.shortSummary}
               </p>
 
+              <QuickAnswer pageKey={`/products/${product.slug}`} fallbackKey="/collections" />
+
               {/* Variant Selection */}
               <div className="space-y-2.5 border-t border-[var(--sf-border-hairline)] pt-5">
                 <div className="flex items-center justify-between text-xs">
@@ -758,6 +761,7 @@ export function ProductPage() {
           <div className="mt-14">
             <QuestionFaqSection
               pageKey={productKey}
+              quickAnswerKey={`/products/${product.slug}`}
               productName={product.name}
               packSize={flavorMeta?.packageUnit ?? 'standard pack'}
               heading={`Questions & answers about ${product.name}`}

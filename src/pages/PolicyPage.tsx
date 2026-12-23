@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { REFERENCE_POLICIES } from '../data/referenceContent.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
@@ -33,6 +34,10 @@ export function PolicyPage({ policySlug }: PolicyPageProps) {
           </p>
           <h1 className="font-anton text-4xl sm:text-5xl text-white">{policy.title}</h1>
         </div>
+
+        {policySlug === 'shipping-policy' || policySlug === 'refund-policy' ? (
+          <QuickAnswer pageKey={`/policies/${policySlug}`} includeSchema />
+        ) : null}
 
         <div className="rounded-2xl border border-white/12 bg-[#0e0e0e] p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-white/80">
           {policy.paragraphs.map((paragraph, idx) => {

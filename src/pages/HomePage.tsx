@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { ProductGridSkeleton } from '../components/ui/Skeleton.tsx';
 import { PromoCountdown } from '../components/ui/PromoCountdown.tsx';
@@ -212,6 +213,7 @@ export function HomePage() {
       {/* 2. Quick Category Strip + Trust Row */}
       <section className="border-b border-white/12 bg-[#090909] py-6">
         <Container className="space-y-5">
+          <QuickAnswer pageKey="/" />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" data-stagger>
             <a
               href="#chocolate"

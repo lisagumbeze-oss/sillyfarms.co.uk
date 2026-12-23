@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import rawQuestionPlan from '../../../seo/question-plan.json' with { type: 'json' };
+import rawQuickAnswerManifest from '../../../seo/quick-answer-manifest.json' with { type: 'json' };
 import { Container } from '../ui/Container.tsx';
 
 export interface PlannedQuestion {
@@ -19,6 +20,15 @@ const PLAN_PAGES = (
   rawQuestionPlan as { pages: Record<string, readonly PlannedQuestion[]> }
 ).pages;
 
+const QUICK_ANSWERS = (
+  rawQuickAnswerManifest as {
+    entries: Record<
+      string,
+      { status: string; question: string; answer: string }
+    >;
+  }
+).entries;
+
 export interface QuestionFaqSectionProps {
   readonly pageKey: string;
   readonly fallbackKey?: string;
@@ -26,6 +36,7 @@ export interface QuestionFaqSectionProps {
   readonly heading?: string;
   readonly productName?: string;
   readonly packSize?: string;
+  readonly quickAnswerKey?: string;
   readonly includeSchema?: boolean;
   readonly maxItems?: number;
   readonly extraItems?: readonly {
@@ -59,6 +70,7 @@ export function QuestionFaqSection({
   heading = 'Frequently asked questions',
   productName,
   packSize,
+  quickAnswerKey,
   includeSchema = true,
   maxItems,
   extraItems = [],
@@ -86,17 +98,36 @@ export function QuestionFaqSection({
       return;
     }
 
+    const qaKey = quickAnswerKey ?? (productName ? undefined : pageKey);
+    const qaEntry = qaKey ? QUICK_ANSWERS[qaKey] : undefined;
+    const quickEntity =
+      qaEntry && qaEntry.status === 'done' && qaEntry.question && qaEntry.answer
+        ? [
+            {
+              '@type': 'Question',
+              name: qaEntry.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: qaEntry.answer,
+              },
+            },
+          ]
+        : [];
+
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: items.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
+      mainEntity: [
+        ...quickEntity,
+        ...items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      ],
     };
 
     const script = document.createElement('script');

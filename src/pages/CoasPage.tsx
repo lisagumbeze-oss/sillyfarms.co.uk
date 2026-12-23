@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ExternalLink, FileCheck2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { REFERENCE_COAS } from '../data/referenceContent.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
@@ -56,6 +57,8 @@ export function CoasPage() {
           <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-white/70">
             Browse Certificates of Analysis (COAs) for all 25 Silly Farms chocolate bars, Silly Tabs, and gummies.
           </p>
+
+          <QuickAnswer pageKey="/pages/coas" />
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-2">

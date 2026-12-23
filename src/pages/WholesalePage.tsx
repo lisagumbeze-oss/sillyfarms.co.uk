@@ -16,6 +16,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -514,6 +515,8 @@ export function WholesalePage() {
             </a>
           </div>
         </section>
+
+        <QuickAnswer pageKey="/wholesale" />
 
         {/* 2. Tier Pricing Table */}
         <section className="space-y-5">

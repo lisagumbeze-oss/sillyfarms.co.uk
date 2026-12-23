@@ -1,6 +1,7 @@
 import { Globe, Layers, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -56,6 +57,8 @@ export function AboutPage() {
             />
           </div>
         </section>
+
+        <QuickAnswer pageKey="/about" />
 
         {/* Compliance & Verification Architecture */}
         <section

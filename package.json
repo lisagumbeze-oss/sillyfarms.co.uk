@@ -21,6 +21,8 @@
     "links:check": "tsx server/scripts/linkEngine.ts check",
     "questions:build": "tsx server/scripts/questionEngine.ts build",
     "questions:check": "tsx server/scripts/questionEngine.ts check",
+    "quickanswers:build": "tsx server/scripts/quickAnswerEngine.ts build",
+    "quickanswers:check": "tsx server/scripts/quickAnswerEngine.ts check",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

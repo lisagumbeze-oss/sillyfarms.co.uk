@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, Coins, Sparkles, Truck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { PromoCountdown } from '../components/ui/PromoCountdown.tsx';
 import { DEFAULT_SEASONAL_PROMO, isSeasonalPromoActive } from '../config/seasonalPromo.ts';
@@ -144,14 +145,7 @@ export function DealsPage() {
         </section>
 
         {/* Quick Answer Block */}
-        <section className="rounded-2xl border border-white/12 bg-[#0d0d0d] p-6 space-y-2">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-[#ffd875]">
-            Quick Answer
-          </h2>
-          <p className="text-sm leading-relaxed text-white/85">
-            {DEALS_FAQS[0].a}
-          </p>
-        </section>
+        <QuickAnswer pageKey="/deals" />
 
         {/* Offer Cards */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

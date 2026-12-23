@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
+import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { DEFAULT_WHOLESALE_CONFIG } from '../config/wholesale.ts';
@@ -342,6 +343,12 @@ export function CollectionPage() {
               </p>
             </div>
           )}
+          <div className="mt-6">
+            <QuickAnswer
+              pageKey={slug ? `/collections/${slug}` : '/collections'}
+              fallbackKey="/collections/all"
+            />
+          </div>
         </section>
 
         {/* Mobile Department Quick Tabs */}
