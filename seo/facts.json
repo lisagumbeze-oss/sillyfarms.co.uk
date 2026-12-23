@@ -1,0 +1,158 @@
+{
+  "updatedAt": "2026-12-23T04:28:00Z",
+  "brand": {
+    "name": "Silly Farms UK",
+    "shortName": "Silly Farms",
+    "domain": "sillyfarms.co.uk",
+    "baseUrl": "https://sillyfarms.co.uk",
+    "about": "Silly Farms UK offers lab-tested functional mushroom chocolate bars, fruit gummies, fast-dissolving Silly Tabs, and official heavyweight apparel with transparent GBP (£) pricing, UK allergen disclosures, and published Certificates of Analysis (COAs).",
+    "activeBlend": "Proprietary Lion's Mane, Reishi, Cordyceps, Chaga, and Rhodiola Rosea nootropic mushroom blend",
+    "ageRequirement": "Adults 18+ only",
+    "location": "United Kingdom storefront (online only at sillyfarms.co.uk)",
+    "contact": {
+      "email": "info@sillyfarms.co.uk",
+      "whatsappUrl": "https://wa.me/447456046099",
+      "contactPage": "/pages/contact"
+    }
+  },
+  "shipping": {
+    "areas": [
+      "United Kingdom",
+      "Europe (29 countries including Austria, Belgium, France, Germany, Ireland, Netherlands, Spain, Sweden, Switzerland)",
+      "International (United States, Canada, Australia, New Zealand, Japan, Singapore, UAE, South Africa, Rest of World)"
+    ],
+    "processingTime": "1-3 business days (orders placed after noon may start processing the next business day)",
+    "deliveryTime": {
+      "uk": "1-3 business days discreet tracked priority delivery across the United Kingdom",
+      "eu": "3-7 business days discreet tracked courier delivery across Europe",
+      "intl": "5-12 business days discreet worldwide tracked airmail delivery"
+    },
+    "cost": {
+      "ukStandard": "£9.99",
+      "ukFreeThreshold": "£300.00",
+      "euStandard": "£19.99",
+      "intlStandard": "£29.99"
+    },
+    "minimumOrder": "£100.00",
+    "tracking": "Tracking details are emailed automatically once your order ships.",
+    "policyPath": "/policies/shipping-policy"
+  },
+  "payments": {
+    "methods": [
+      "Cryptocurrency (Bitcoin BTC, Ethereum ETH, USDT, USDC) with an automatic 5% instant discount on all orders",
+      "UK Faster Payments Bank Transfer (available on £100+ orders)"
+    ],
+    "cryptoOnramps": ["MoonPay", "buy.bitcoin.com", "Coinbase"],
+    "cryptoDiscountPercent": 5,
+    "guidePath": "/how-to-pay-with-crypto"
+  },
+  "returns": {
+    "windowDays": 30,
+    "summary": "30-day return policy on eligible unworn, unused items in original packaging with tags and proof of purchase. Perishable food items are non-returnable; damaged or incorrect orders reported within 7 days with photos are eligible for replacement or refund within 10 business days of approval.",
+    "contactEmail": "info@sillyfarms.co.uk",
+    "policyPath": "/policies/refund-policy"
+  },
+  "bundles": {
+    "summary": "Mix & Match bundles apply within a single category: Buy 4 items and get 1 free, or Buy 7 items and get 3 free across chocolate bars, gummies, or Silly Tabs.",
+    "categories": ["silly-bars", "gummies", "silly-tabs"]
+  },
+  "wholesale": {
+    "minOrderUnits": 6,
+    "freeShippingMinUnits": 25,
+    "countingMode": "wholeCart",
+    "tiers": [
+      { "label": "Bulk 1", "range": "6-11 units", "discountPercent": 10 },
+      { "label": "Bulk 2", "range": "12-24 units", "discountPercent": 15 },
+      { "label": "Bulk 3", "range": "25-49 units", "discountPercent": 20 },
+      { "label": "Bulk 4", "range": "50-99 units", "discountPercent": 25 },
+      { "label": "Bulk 5", "range": "100+ units", "discountPercent": 30 }
+    ],
+    "invoice": "Instant downloadable A4 Proforma Invoice (valid 7 days) generated directly on /wholesale.",
+    "pagePath": "/wholesale"
+  },
+  "coas": {
+    "summary": "Independent batch Certificates of Analysis (COAs) are published for every chocolate bar, gummy flavor, and Silly Tabs pack on /pages/coas.",
+    "totalConsumableFlavors": 25,
+    "pagePath": "/pages/coas"
+  },
+  "categories": {
+    "silly-bars": {
+      "name": "Mushroom Chocolate Bars",
+      "slug": "silly-bars",
+      "packSize": "15 pieces per classic bar (3 pieces for Dubai Chocolate)",
+      "bundleEligible": true,
+      "summary": "11 Belgian-style and craft mushroom chocolate bar flavors infused with Lion's Mane, Reishi, Cordyceps, Chaga, and Rhodiola Rosea."
+    },
+    "gummies": {
+      "name": "Mushroom Gummies",
+      "slug": "gummies",
+      "packSize": "Sold by the bag across 9 fruit and spiced flavors",
+      "bundleEligible": true,
+      "summary": "9 bold fruit-flavored functional mushroom gummy bags with full UK ingredient schedules and published batch COAs."
+    },
+    "silly-tabs": {
+      "name": "Silly Tabs",
+      "slug": "silly-tabs",
+      "packSize": "3 fast-dissolving tablets per pack across 5 flavors",
+      "bundleEligible": true,
+      "summary": "Portable 3-tab packs in Bloomin Cherry, Blue Mintini, Lemon Zesty, Popmint, and Sunburst flavors."
+    },
+    "clothing": {
+      "name": "Official Silly Farms Apparel",
+      "slug": "clothing",
+      "packSize": "Heavyweight graphic tees",
+      "bundleEligible": false,
+      "summary": "Official Silly Farms UK heavyweight graphic t-shirts (Silly Shirt, Silly Smoke, Silly Stars)."
+    }
+  },
+  "products": {
+    "chocolates": {
+      "packCount": "15 pieces per bar (Dubai Chocolate: 3 pieces)",
+      "storage": "Store in a cool, dry place away from direct sunlight and heat.",
+      "allergens": "Classic bars contain milk and soy (and peanuts/tree nuts/wheat depending on flavor); check each product's Ingredients & Allergens tab.",
+      "slugs": [
+        "buttercup",
+        "caramel-crunch",
+        "cinnamagic",
+        "cookies-and-magic",
+        "dubai-chocolate",
+        "fruity-tunes",
+        "matcha-heaven",
+        "milk-chocolate",
+        "smores",
+        "strawberry-milkshake",
+        "wavy-wafer"
+      ]
+    },
+    "gummies": {
+      "packCount": "1 resealable pouch per unit",
+      "storage": "Store sealed in a cool, dry place out of reach of children and pets.",
+      "slugs": [
+        "skittle-gummies",
+        "peach-gummies",
+        "mixed-berries-gummies",
+        "paradise-punch-gummies",
+        "strawberry-gummies",
+        "dragon-bloom-1",
+        "pineapple-ghost-pepper-gummies",
+        "melon-magic-gummies",
+        "guava-groove"
+      ]
+    },
+    "tablets": {
+      "packCount": "3 tablets per pack",
+      "storage": "Keep blister or pack sealed in a cool, dry place away from moisture.",
+      "slugs": [
+        "sunburst-tabs",
+        "blue-mintini",
+        "bloomin-cherry",
+        "lemon-zesty",
+        "popmint"
+      ]
+    },
+    "clothing": {
+      "packCount": "1 heavyweight graphic tee",
+      "slugs": ["silly-shirt", "silly-smoke", "silly-stars"]
+    }
+  }
+}

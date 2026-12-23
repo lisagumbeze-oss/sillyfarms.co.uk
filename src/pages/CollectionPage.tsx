@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { DEFAULT_WHOLESALE_CONFIG } from '../config/wholesale.ts';
@@ -60,8 +61,8 @@ export function CollectionPage() {
 
   useDocumentMeta({
     title: activeCollection
-      ? `${activeCollection.title} | Silly Farms UK`
-      : 'Collections | Silly Farms UK',
+      ? `${activeCollection.title}: How to Choose & Buy`
+      : 'Collections: How to Choose & Buy',
     description:
       activeCollection?.description ??
       'Explore Silly Farms UK mushroom chocolate bars, gummies, Silly Tabs, and heavyweight apparel.',
@@ -635,6 +636,16 @@ export function CollectionPage() {
           </div>
         </div>
       ) : null}
+
+      <QuestionFaqSection
+        pageKey={slug ? `/collections/${slug}` : '/collections/all'}
+        fallbackKey="/collections/all"
+        heading={
+          activeCollection
+            ? `${activeCollection.title}: Questions & Answers`
+            : 'Collection Questions & Answers'
+        }
+      />
     </div>
   );
 }

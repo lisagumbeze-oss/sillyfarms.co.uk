@@ -10,6 +10,7 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Accordion } from '../components/ui/Accordion.tsx';
 import type { AccordionItem } from '../components/ui/Accordion.tsx';
 import { Button } from '../components/ui/Button.tsx';
@@ -121,7 +122,7 @@ export function ProductPage() {
 
   useDocumentMeta({
     title: product
-      ? `${product.name} | Silly Farms UK`
+      ? `${product.name}: Price & Delivery`
       : 'Listing Unavailable | Silly Farms UK',
     description:
       product?.shortSummary ??
@@ -715,6 +716,57 @@ export function ProductPage() {
           </section>
         ) : null}
       </Container>
+
+      {(() => {
+        const flavorMeta = REFERENCE_FLAVOR_META[product.slug];
+        const catLower = product.category.toLowerCase();
+        const productKey = catLower.includes('gumm')
+          ? 'product:gummies'
+          : catLower.includes('tab')
+          ? 'product:silly-tabs'
+          : catLower.includes('cloth') || catLower.includes('apparel')
+          ? 'product:clothing'
+          : 'product:silly-bars';
+        const extraItems: {
+          id: string;
+          question: string;
+          answer: string;
+          linkLabel?: string;
+          linkTo?: string;
+        }[] = [];
+        if (flavorMeta?.ingredientsText) {
+          const allergenNote =
+            flavorMeta.containsAllergens.length > 0
+              ? ` Allergens: contains ${flavorMeta.containsAllergens.join(', ')}.`
+              : '';
+          extraItems.push({
+            id: `${product.slug}-ingredients`,
+            question: `What are the ingredients and allergens in ${product.name}?`,
+            answer: `${product.name} (${flavorMeta.packageUnit}) ingredients: ${flavorMeta.ingredientsText}.${allergenNote}`,
+          });
+        }
+        if (flavorMeta?.coaPdfUrl) {
+          extraItems.push({
+            id: `${product.slug}-coa`,
+            question: `Where can I see the lab report (COA) for ${product.name}?`,
+            answer: `An independent batch Certificate of Analysis (COA) is published for ${product.name}. You can open the PDF from the Lab Report section above or browse all 25 flavor reports on our COAs page.`,
+            linkLabel: 'View All Lab Reports (COAs)',
+            linkTo: '/pages/coas',
+          });
+        }
+        return (
+          <div className="mt-14">
+            <QuestionFaqSection
+              pageKey={productKey}
+              productName={product.name}
+              packSize={flavorMeta?.packageUnit ?? 'standard pack'}
+              heading={`Questions & answers about ${product.name}`}
+              extraItems={extraItems}
+              maxItems={8}
+            />
+          </div>
+        );
+      })()}
 
       {/* Mobile Bottom Bar (<=56px, well within 15% cap) */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--sf-border-hairline)] bg-[var(--sf-bg-surface)]/95 px-4 py-2 backdrop-blur-sm lg:hidden">

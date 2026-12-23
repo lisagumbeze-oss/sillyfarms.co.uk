@@ -1,0 +1,696 @@
+{
+  "generatedAt": "2026-12-23T03:27:28.264Z",
+  "factsHash": "3d97bede07c85647",
+  "bankHash": "8154fe2c71e83dd7",
+  "stats": {
+    "totalQuestionsInBank": 44,
+    "readyCount": 41,
+    "needsFactCount": 3,
+    "byType": {
+      "where": 9,
+      "how": 14,
+      "when": 1,
+      "what": 8,
+      "can": 5,
+      "which": 3,
+      "does": 2,
+      "why": 1,
+      "who": 1
+    },
+    "pageCount": 14
+  },
+  "pages": {
+    "/": [
+      {
+        "id": "q-0001",
+        "question": "Where can I buy Silly Farms mushroom chocolate, gummies, and Silly Tabs in the UK?",
+        "answer": "You can order all Silly Farms UK products directly online at sillyfarms.co.uk with transparent GBP (£) pricing and tracked UK delivery. Orders start from a £100.00 minimum basket, and UK orders of £300.00 or more qualify for free tracked priority shipping.",
+        "linkLabel": "Shop All Collections",
+        "linkTo": "/collections/all",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0002",
+        "question": "How do Mix & Match bundles work on Silly Farms UK?",
+        "answer": "Pick one category—chocolate bars, gummies, or Silly Tabs—and mix any flavors within that category. Buy 4 items to get 1 free, or buy 7 items to get 3 free; your bundle discount calculates automatically in your bag.",
+        "linkLabel": "View Bundle Deals",
+        "linkTo": "/deals",
+        "type": "how",
+        "intent": "commercial",
+        "answerSource": "bundles.summary"
+      },
+      {
+        "id": "q-0003",
+        "question": "How do I pay for an order on Silly Farms UK?",
+        "answer": "You can pay using Cryptocurrency (BTC, ETH, USDT, or USDC) for an automatic 5% instant discount on every order, or via UK Faster Payments Bank Transfer on orders of £100.00 or more. New to crypto? Our step-by-step guide walks through MoonPay, buy.bitcoin.com, and Coinbase.",
+        "linkLabel": "How to Pay with Crypto (5% Off)",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "how",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0004",
+        "question": "Where does Silly Farms UK ship and how much is delivery?",
+        "answer": "Silly Farms UK delivers across the United Kingdom (£9.99 Tracked Priority, free on £300+), 29 European countries (£19.99 Tracked EU Delivery), and international destinations including the US, Canada, and Australia (£29.99 Worldwide Tracked).",
+        "linkLabel": "Read Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "shipping.areas + shipping.cost"
+      },
+      {
+        "id": "q-0005",
+        "question": "When will my Silly Farms UK order arrive?",
+        "answer": "Orders process within 1–3 business days (orders placed after noon may start processing the next business day). Once dispatched, tracked UK delivery takes 1–3 business days, European courier delivery takes 3–7 business days, and worldwide airmail takes 5–12 business days.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "when",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0006",
+        "question": "Where can I check Silly Farms UK lab reports and Certificates of Analysis (COAs)?",
+        "answer": "Every consumable chocolate bar, gummy flavor, and Silly Tabs pack has an independent batch Certificate of Analysis (COA) published on our Lab Reports page. You can also open the Lab Report link directly inside any product page.",
+        "linkLabel": "View Lab Reports (COAs)",
+        "linkTo": "/pages/coas",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "coas.summary"
+      }
+    ],
+    "/collections/silly-bars": [
+      {
+        "id": "q-0008",
+        "question": "How do I choose the right Silly Farms mushroom chocolate bar flavor?",
+        "answer": "Compare our 11 chocolate bars by texture and dietary profile: classic 15-piece bars range from smooth Milk Chocolate and Buttercup peanut butter cups to crunchy Caramel Crunch, Cookies & Magic, and Wavy Wafer, while Dubai Chocolate offers a rich 3-piece pistachio-knafeh style bar.",
+        "linkLabel": "Browse All Chocolate Bars",
+        "linkTo": "/collections/silly-bars",
+        "type": "how",
+        "intent": "commercial",
+        "answerSource": "categories.silly-bars"
+      },
+      {
+        "id": "q-0009",
+        "question": "How many pieces are in a Silly Farms mushroom chocolate bar?",
+        "answer": "Each classic Silly Farms mushroom chocolate bar contains 15 scored pieces for flexible portioning, while our specialty Dubai Chocolate bar contains 3 thicker pieces.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "products.chocolates.packCount"
+      },
+      {
+        "id": "q-0010",
+        "question": "Where should I store Silly Farms mushroom chocolate bars?",
+        "answer": "Store Silly Bars sealed in a cool, dry place away from direct sunlight and heat so the chocolate coating and crunch inclusions stay crisp.",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "products.chocolates.storage"
+      },
+      {
+        "id": "q-0011",
+        "question": "Can I mix and match Silly Bars flavors for a bundle discount?",
+        "answer": "Yes. Add any 4 mushroom chocolate bars to get 1 free, or add 7 bars to get 3 free—mix any flavors across the Silly Bars collection and the discount applies automatically in your bag.",
+        "linkLabel": "Build a Wholesale Bulk Order",
+        "linkTo": "/wholesale",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary"
+      },
+      {
+        "id": "q-0012",
+        "question": "Which Silly Farms chocolate bars contain milk, soy, or nuts?",
+        "answer": "Most Silly Bars contain milk and soy, and flavors such as Buttercup, Dubai Chocolate, and Wavy Wafer contain peanuts, tree nuts, or wheat. Always open the Ingredients & Allergens section on the specific flavor page before ordering.",
+        "linkLabel": "View Batch Lab Reports",
+        "linkTo": "/pages/coas",
+        "type": "which",
+        "intent": "informational",
+        "answerSource": "products.chocolates.allergens"
+      }
+    ],
+    "/collections/gummies": [
+      {
+        "id": "q-0013",
+        "question": "How do I choose between Silly Farms mushroom gummies flavors?",
+        "answer": "We offer 9 gummy flavors ranging from classic fruit bags like Mixed Berries (Berry Wonderland), Peach (Peachy Euphoria), and Melon Magic to sweet-and-spicy Pineapple Ghost Pepper (Summer Crush) and Dragon Bloom.",
+        "type": "how",
+        "intent": "commercial",
+        "answerSource": "categories.gummies.summary"
+      },
+      {
+        "id": "q-0014",
+        "question": "What should I check before trying mushroom gummies?",
+        "answer": "Review the full ingredient list, allergen notice, and independent batch Certificate of Analysis (COA) on each gummy product page or on our Lab Reports page. Silly Farms UK products are strictly for adults 18+ and are not intended to diagnose, treat, cure, or prevent any condition.",
+        "linkLabel": "View Gummy COAs",
+        "linkTo": "/pages/coas",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "brand.ageRequirement + coas.summary"
+      },
+      {
+        "id": "q-0015",
+        "question": "Can I combine different gummy flavors in a Silly Farms bundle?",
+        "answer": "Yes. Mix any 4 gummy bags across our 9 flavors to get 1 bag free, or pick 7 bags to unlock 3 free in your cart.",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary"
+      },
+      {
+        "id": "q-0016",
+        "question": "Where should mushroom gummies be stored?",
+        "answer": "Keep gummy bags tightly sealed in a cool, dry place away from heat and direct sunlight, and always store out of reach of children and pets.",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "products.gummies.storage"
+      },
+      {
+        "id": "q-0017",
+        "question": "How much do Silly Farms mushroom gummies cost to ship in the UK?",
+        "answer": "UK Tracked Priority shipping is £9.99 (1–3 business days) and becomes completely free on orders of £300.00 or more. A £100.00 minimum basket applies at checkout.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "how",
+        "intent": "transactional",
+        "answerSource": "shipping.cost + shipping.minimumOrder"
+      }
+    ],
+    "/collections/silly-tabs": [
+      {
+        "id": "q-0018",
+        "question": "What are Silly Tabs and how many tablets are in each pack?",
+        "answer": "Silly Tabs are compact, fast-dissolving functional mushroom tablets packaged in 3-tab packs across 5 flavors: Bloomin Cherry, Blue Mintini, Lemon Zesty, Popmint, and Sunburst.",
+        "type": "what",
+        "intent": "commercial",
+        "answerSource": "categories.silly-tabs"
+      },
+      {
+        "id": "q-0019",
+        "question": "How do Silly Tabs compare to mushroom chocolate bars and gummies?",
+        "answer": "Silly Tabs offer a pocket-sized 3-tablet format without melted chocolate or sugar coatings, whereas Silly Bars provide 15-piece chocolate squares and Gummies offer fruit-flavored chewable bags—all backed by batch COAs.",
+        "linkLabel": "Compare All Collections",
+        "linkTo": "/collections/all",
+        "type": "how",
+        "intent": "commercial",
+        "answerSource": "categories.silly-bars + categories.silly-tabs"
+      },
+      {
+        "id": "q-0020",
+        "question": "Where can I verify lab results for Popmint, Blue Mintini, and other Silly Tabs?",
+        "answer": "Independent batch Certificates of Analysis for Bloomin Cherry, Blue Mintini, Lemon Zesty, Popmint, and Sunburst are published under the Tablets section of our Lab Reports page.",
+        "linkLabel": "View Tablet COAs",
+        "linkTo": "/pages/coas",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "coas.summary"
+      },
+      {
+        "id": "q-0021",
+        "question": "Can I buy Silly Tabs in a bundle or wholesale carton?",
+        "answer": "Yes. Retail shoppers get Buy 4 Get 1 Free or Buy 7 Get 3 Free on Silly Tabs, while trade and bulk buyers ordering 6+ total units can unlock 10% to 30% wholesale tier discounts on our Wholesale page.",
+        "linkLabel": "Open Wholesale Builder",
+        "linkTo": "/wholesale",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary + wholesale.tiers"
+      },
+      {
+        "id": "q-0022",
+        "question": "Where should I store Silly Tabs packs?",
+        "answer": "Keep Silly Tabs sealed in their original blister or pack in a cool, dry place away from humidity and direct heat.",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "products.tablets.storage"
+      }
+    ],
+    "/collections/clothing": [
+      {
+        "id": "q-0023",
+        "question": "What Silly Farms apparel is available in the UK?",
+        "answer": "Our Clothing collection features official heavyweight graphic t-shirts—Silly Shirt, Silly Smoke, and Silly Stars—available to ship across the UK, Europe, and internationally.",
+        "type": "what",
+        "intent": "commercial",
+        "answerSource": "categories.clothing.summary"
+      },
+      {
+        "id": "q-0024",
+        "question": "Can I return or exchange Silly Farms apparel if the fit isn't right?",
+        "answer": "Yes. Unworn, unused apparel in its original packaging with tags and proof of purchase is eligible for our 30-day return policy. Email info@sillyfarms.co.uk before sending any item back.",
+        "linkLabel": "Read Refund Policy",
+        "linkTo": "/policies/refund-policy",
+        "type": "can",
+        "intent": "informational",
+        "answerSource": "returns.summary"
+      },
+      {
+        "id": "q-0025",
+        "question": "Do apparel items count toward Mix & Match consumable bundles?",
+        "answer": "No—Buy 4 Get 1 Free and Buy 7 Get 3 Free apply to chocolate bars, gummies, and Silly Tabs. However, apparel can be added to reach the £100.00 minimum order or £300.00 free UK shipping threshold.",
+        "type": "does",
+        "intent": "informational",
+        "answerSource": "bundles.categories + shipping.cost"
+      }
+    ],
+    "/collections/all": [
+      {
+        "id": "q-0002",
+        "question": "How do Mix & Match bundles work on Silly Farms UK?",
+        "answer": "Pick one category—chocolate bars, gummies, or Silly Tabs—and mix any flavors within that category. Buy 4 items to get 1 free, or buy 7 items to get 3 free; your bundle discount calculates automatically in your bag.",
+        "linkLabel": "View Bundle Deals",
+        "linkTo": "/deals",
+        "type": "how",
+        "intent": "commercial",
+        "answerSource": "bundles.summary"
+      },
+      {
+        "id": "q-0005",
+        "question": "When will my Silly Farms UK order arrive?",
+        "answer": "Orders process within 1–3 business days (orders placed after noon may start processing the next business day). Once dispatched, tracked UK delivery takes 1–3 business days, European courier delivery takes 3–7 business days, and worldwide airmail takes 5–12 business days.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "when",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0026",
+        "question": "What is the minimum order value on Silly Farms UK?",
+        "answer": "The minimum basket total for checkout on Silly Farms UK is £100.00 (GBP), across both Cryptocurrency and UK Faster Payments Bank Transfer orders.",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "shipping.minimumOrder"
+      },
+      {
+        "id": "q-0027",
+        "question": "Which payment option gives an extra discount at checkout?",
+        "answer": "Selecting Cryptocurrency (BTC, ETH, USDT, or USDC) at checkout applies an automatic 5% instant discount on your entire order total.",
+        "linkLabel": "Read Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "which",
+        "intent": "commercial",
+        "answerSource": "payments.cryptoDiscountPercent"
+      },
+      {
+        "id": "q-0028",
+        "question": "Why buy Silly Farms products in bulk through the Wholesale builder?",
+        "answer": "Ordering 6 or more units across any mix of products unlocks automatic wholesale tier pricing from 10% off (6–11 units) up to 30% off (100+ units), plus free shipping at 25+ units and an instant downloadable A4 Proforma Invoice.",
+        "linkLabel": "Go to Wholesale Builder",
+        "linkTo": "/wholesale",
+        "type": "why",
+        "intent": "commercial",
+        "answerSource": "wholesale"
+      }
+    ],
+    "/about": [
+      {
+        "id": "q-0001",
+        "question": "Where can I buy Silly Farms mushroom chocolate, gummies, and Silly Tabs in the UK?",
+        "answer": "You can order all Silly Farms UK products directly online at sillyfarms.co.uk with transparent GBP (£) pricing and tracked UK delivery. Orders start from a £100.00 minimum basket, and UK orders of £300.00 or more qualify for free tracked priority shipping.",
+        "linkLabel": "Shop All Collections",
+        "linkTo": "/collections/all",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0006",
+        "question": "Where can I check Silly Farms UK lab reports and Certificates of Analysis (COAs)?",
+        "answer": "Every consumable chocolate bar, gummy flavor, and Silly Tabs pack has an independent batch Certificate of Analysis (COA) published on our Lab Reports page. You can also open the Lab Report link directly inside any product page.",
+        "linkLabel": "View Lab Reports (COAs)",
+        "linkTo": "/pages/coas",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "coas.summary"
+      },
+      {
+        "id": "q-0007",
+        "question": "What mushroom blend is inside Silly Farms UK products?",
+        "answer": "Our consumable chocolate bars, gummies, and Silly Tabs feature a proprietary functional nootropic blend of Lion's Mane, Reishi, Cordyceps, Chaga, and Rhodiola Rosea, paired with clear UK allergen declarations on each product page.",
+        "linkLabel": "Our Story & Standards",
+        "linkTo": "/about",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "brand.activeBlend"
+      },
+      {
+        "id": "q-0028",
+        "question": "Why buy Silly Farms products in bulk through the Wholesale builder?",
+        "answer": "Ordering 6 or more units across any mix of products unlocks automatic wholesale tier pricing from 10% off (6–11 units) up to 30% off (100+ units), plus free shipping at 25+ units and an instant downloadable A4 Proforma Invoice.",
+        "linkLabel": "Go to Wholesale Builder",
+        "linkTo": "/wholesale",
+        "type": "why",
+        "intent": "commercial",
+        "answerSource": "wholesale"
+      },
+      {
+        "id": "q-0029",
+        "question": "How do I contact Silly Farms UK support about an order or wholesale quote?",
+        "answer": "Email info@sillyfarms.co.uk, message our team on WhatsApp via the support icon, or submit the enquiry form on our Contact page. For order changes, reach out promptly before your order begins processing.",
+        "linkLabel": "Contact Form",
+        "linkTo": "/pages/contact",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "brand.contact"
+      },
+      {
+        "id": "q-0030",
+        "question": "Who can order from Silly Farms UK?",
+        "answer": "Silly Farms UK is strictly for adults aged 18 and over. All retail shoppers (£100+ minimum order) and trade buyers (6+ units wholesale) can place orders online for UK, European, or international delivery.",
+        "type": "who",
+        "intent": "informational",
+        "answerSource": "brand.ageRequirement + shipping.minimumOrder"
+      }
+    ],
+    "/contact": [
+      {
+        "id": "q-0004",
+        "question": "Where does Silly Farms UK ship and how much is delivery?",
+        "answer": "Silly Farms UK delivers across the United Kingdom (£9.99 Tracked Priority, free on £300+), 29 European countries (£19.99 Tracked EU Delivery), and international destinations including the US, Canada, and Australia (£29.99 Worldwide Tracked).",
+        "linkLabel": "Read Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "informational",
+        "answerSource": "shipping.areas + shipping.cost"
+      },
+      {
+        "id": "q-0026",
+        "question": "What is the minimum order value on Silly Farms UK?",
+        "answer": "The minimum basket total for checkout on Silly Farms UK is £100.00 (GBP), across both Cryptocurrency and UK Faster Payments Bank Transfer orders.",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "shipping.minimumOrder"
+      },
+      {
+        "id": "q-0029",
+        "question": "How do I contact Silly Farms UK support about an order or wholesale quote?",
+        "answer": "Email info@sillyfarms.co.uk, message our team on WhatsApp via the support icon, or submit the enquiry form on our Contact page. For order changes, reach out promptly before your order begins processing.",
+        "linkLabel": "Contact Form",
+        "linkTo": "/pages/contact",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "brand.contact"
+      },
+      {
+        "id": "q-0030",
+        "question": "Who can order from Silly Farms UK?",
+        "answer": "Silly Farms UK is strictly for adults aged 18 and over. All retail shoppers (£100+ minimum order) and trade buyers (6+ units wholesale) can place orders online for UK, European, or international delivery.",
+        "type": "who",
+        "intent": "informational",
+        "answerSource": "brand.ageRequirement + shipping.minimumOrder"
+      },
+      {
+        "id": "q-0035",
+        "question": "How do I track my order after paying on Silly Farms UK?",
+        "answer": "Once your payment is confirmed and your parcel dispatches within 1–3 business days, you receive a shipping confirmation email with your carrier tracking details.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "shipping.tracking"
+      }
+    ],
+    "/pages/coas": [
+      {
+        "id": "q-0007",
+        "question": "What mushroom blend is inside Silly Farms UK products?",
+        "answer": "Our consumable chocolate bars, gummies, and Silly Tabs feature a proprietary functional nootropic blend of Lion's Mane, Reishi, Cordyceps, Chaga, and Rhodiola Rosea, paired with clear UK allergen declarations on each product page.",
+        "linkLabel": "Our Story & Standards",
+        "linkTo": "/about",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "brand.activeBlend"
+      },
+      {
+        "id": "q-0014",
+        "question": "What should I check before trying mushroom gummies?",
+        "answer": "Review the full ingredient list, allergen notice, and independent batch Certificate of Analysis (COA) on each gummy product page or on our Lab Reports page. Silly Farms UK products are strictly for adults 18+ and are not intended to diagnose, treat, cure, or prevent any condition.",
+        "linkLabel": "View Gummy COAs",
+        "linkTo": "/pages/coas",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "brand.ageRequirement + coas.summary"
+      },
+      {
+        "id": "q-0031",
+        "question": "How are Silly Farms batch COAs organized and verified?",
+        "answer": "Our Lab Reports page indexes 25 consumable flavors across Chocolates, Tablets, and Gummies, linking each flavor directly to its downloadable third-party PDF Certificate of Analysis.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "coas"
+      }
+    ],
+    "/how-to-pay-with-crypto": [
+      {
+        "id": "q-0027",
+        "question": "Which payment option gives an extra discount at checkout?",
+        "answer": "Selecting Cryptocurrency (BTC, ETH, USDT, or USDC) at checkout applies an automatic 5% instant discount on your entire order total.",
+        "linkLabel": "Read Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "which",
+        "intent": "commercial",
+        "answerSource": "payments.cryptoDiscountPercent"
+      },
+      {
+        "id": "q-0032",
+        "question": "Which cryptocurrencies are accepted for the 5% checkout discount?",
+        "answer": "Silly Farms UK accepts Bitcoin (BTC), Ethereum (ETH), Tether (USDT), and USD Coin (USDC). Paying with any of these four coins applies an automatic 5% discount at checkout.",
+        "type": "which",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0033",
+        "question": "How do I buy crypto to pay for my order if I don't have a wallet yet?",
+        "answer": "You can purchase BTC, ETH, USDT, or USDC with a debit/credit card or Apple Pay via MoonPay, buy.bitcoin.com, or Coinbase and send the exact discounted total directly to the deposit address shown at checkout.",
+        "linkLabel": "Proceed to Checkout",
+        "linkTo": "/checkout",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "payments.cryptoOnramps"
+      },
+      {
+        "id": "q-0034",
+        "question": "Does the 5% crypto discount combine with wholesale or seasonal deals?",
+        "answer": "Yes—selecting Cryptocurrency at checkout applies an automatic 5% discount on top of your eligible basket total, including seasonal Winter Deals and bundle savings.",
+        "type": "does",
+        "intent": "commercial",
+        "answerSource": "payments.cryptoDiscountPercent"
+      }
+    ],
+    "product:silly-bars": [
+      {
+        "id": "q-0036",
+        "question": "How many items are in {product} and how do I check its ingredients?",
+        "answer": "{product} is supplied as {packSize}. Open the Ingredients & Allergens accordion on this page for the full UK ingredient schedule, allergen notice, and batch Certificate of Analysis.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "categories"
+      },
+      {
+        "id": "q-0037",
+        "question": "Where can I buy {product} online in the UK?",
+        "answer": "Order {product} directly on sillyfarms.co.uk in GBP (£). A £100.00 minimum basket applies, and UK Tracked Priority shipping (£9.99) becomes free on orders of £300.00 or more.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0038",
+        "question": "Can I buy {product} in a bundle or wholesale bulk order?",
+        "answer": "Yes—combine {product} with other flavors in the same category for Buy 4 Get 1 Free or Buy 7 Get 3 Free, or order 6+ units in our Wholesale builder for 10%–30% tier discounts.",
+        "linkLabel": "Wholesale Bulk Pricing",
+        "linkTo": "/wholesale",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary + wholesale.tiers"
+      },
+      {
+        "id": "q-0039",
+        "question": "How long does delivery take for {product}?",
+        "answer": "Orders process in 1–3 business days. Tracked delivery takes 1–3 business days in the UK, 3–7 business days across Europe, and 5–12 business days worldwide.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0040",
+        "question": "What payment methods can I use to buy {product}?",
+        "answer": "Pay for {product} with Cryptocurrency (BTC, ETH, USDT, or USDC) for an automatic 5% instant discount, or use UK Faster Payments Bank Transfer on orders of £100.00+.",
+        "linkLabel": "Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0041",
+        "question": "What is the return policy for {product}?",
+        "answer": "Unopened, unused non-perishable items (such as apparel) can be returned within 30 days. Perishable consumables cannot be returned once dispatched, though damaged or incorrect orders reported within 7 days with photos qualify for replacement or refund.",
+        "linkLabel": "Refund Policy",
+        "linkTo": "/policies/refund-policy",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "returns.summary"
+      }
+    ],
+    "product:gummies": [
+      {
+        "id": "q-0036",
+        "question": "How many items are in {product} and how do I check its ingredients?",
+        "answer": "{product} is supplied as {packSize}. Open the Ingredients & Allergens accordion on this page for the full UK ingredient schedule, allergen notice, and batch Certificate of Analysis.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "categories"
+      },
+      {
+        "id": "q-0037",
+        "question": "Where can I buy {product} online in the UK?",
+        "answer": "Order {product} directly on sillyfarms.co.uk in GBP (£). A £100.00 minimum basket applies, and UK Tracked Priority shipping (£9.99) becomes free on orders of £300.00 or more.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0038",
+        "question": "Can I buy {product} in a bundle or wholesale bulk order?",
+        "answer": "Yes—combine {product} with other flavors in the same category for Buy 4 Get 1 Free or Buy 7 Get 3 Free, or order 6+ units in our Wholesale builder for 10%–30% tier discounts.",
+        "linkLabel": "Wholesale Bulk Pricing",
+        "linkTo": "/wholesale",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary + wholesale.tiers"
+      },
+      {
+        "id": "q-0039",
+        "question": "How long does delivery take for {product}?",
+        "answer": "Orders process in 1–3 business days. Tracked delivery takes 1–3 business days in the UK, 3–7 business days across Europe, and 5–12 business days worldwide.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0040",
+        "question": "What payment methods can I use to buy {product}?",
+        "answer": "Pay for {product} with Cryptocurrency (BTC, ETH, USDT, or USDC) for an automatic 5% instant discount, or use UK Faster Payments Bank Transfer on orders of £100.00+.",
+        "linkLabel": "Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0041",
+        "question": "What is the return policy for {product}?",
+        "answer": "Unopened, unused non-perishable items (such as apparel) can be returned within 30 days. Perishable consumables cannot be returned once dispatched, though damaged or incorrect orders reported within 7 days with photos qualify for replacement or refund.",
+        "linkLabel": "Refund Policy",
+        "linkTo": "/policies/refund-policy",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "returns.summary"
+      }
+    ],
+    "product:silly-tabs": [
+      {
+        "id": "q-0036",
+        "question": "How many items are in {product} and how do I check its ingredients?",
+        "answer": "{product} is supplied as {packSize}. Open the Ingredients & Allergens accordion on this page for the full UK ingredient schedule, allergen notice, and batch Certificate of Analysis.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "categories"
+      },
+      {
+        "id": "q-0037",
+        "question": "Where can I buy {product} online in the UK?",
+        "answer": "Order {product} directly on sillyfarms.co.uk in GBP (£). A £100.00 minimum basket applies, and UK Tracked Priority shipping (£9.99) becomes free on orders of £300.00 or more.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0038",
+        "question": "Can I buy {product} in a bundle or wholesale bulk order?",
+        "answer": "Yes—combine {product} with other flavors in the same category for Buy 4 Get 1 Free or Buy 7 Get 3 Free, or order 6+ units in our Wholesale builder for 10%–30% tier discounts.",
+        "linkLabel": "Wholesale Bulk Pricing",
+        "linkTo": "/wholesale",
+        "type": "can",
+        "intent": "commercial",
+        "answerSource": "bundles.summary + wholesale.tiers"
+      },
+      {
+        "id": "q-0039",
+        "question": "How long does delivery take for {product}?",
+        "answer": "Orders process in 1–3 business days. Tracked delivery takes 1–3 business days in the UK, 3–7 business days across Europe, and 5–12 business days worldwide.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0040",
+        "question": "What payment methods can I use to buy {product}?",
+        "answer": "Pay for {product} with Cryptocurrency (BTC, ETH, USDT, or USDC) for an automatic 5% instant discount, or use UK Faster Payments Bank Transfer on orders of £100.00+.",
+        "linkLabel": "Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0041",
+        "question": "What is the return policy for {product}?",
+        "answer": "Unopened, unused non-perishable items (such as apparel) can be returned within 30 days. Perishable consumables cannot be returned once dispatched, though damaged or incorrect orders reported within 7 days with photos qualify for replacement or refund.",
+        "linkLabel": "Refund Policy",
+        "linkTo": "/policies/refund-policy",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "returns.summary"
+      }
+    ],
+    "product:clothing": [
+      {
+        "id": "q-0037",
+        "question": "Where can I buy {product} online in the UK?",
+        "answer": "Order {product} directly on sillyfarms.co.uk in GBP (£). A £100.00 minimum basket applies, and UK Tracked Priority shipping (£9.99) becomes free on orders of £300.00 or more.",
+        "linkLabel": "Shipping Policy",
+        "linkTo": "/policies/shipping-policy",
+        "type": "where",
+        "intent": "transactional",
+        "answerSource": "brand.domain + shipping.cost"
+      },
+      {
+        "id": "q-0039",
+        "question": "How long does delivery take for {product}?",
+        "answer": "Orders process in 1–3 business days. Tracked delivery takes 1–3 business days in the UK, 3–7 business days across Europe, and 5–12 business days worldwide.",
+        "type": "how",
+        "intent": "informational",
+        "answerSource": "shipping.processingTime + shipping.deliveryTime"
+      },
+      {
+        "id": "q-0040",
+        "question": "What payment methods can I use to buy {product}?",
+        "answer": "Pay for {product} with Cryptocurrency (BTC, ETH, USDT, or USDC) for an automatic 5% instant discount, or use UK Faster Payments Bank Transfer on orders of £100.00+.",
+        "linkLabel": "Crypto Payment Guide",
+        "linkTo": "/how-to-pay-with-crypto",
+        "type": "what",
+        "intent": "transactional",
+        "answerSource": "payments.methods"
+      },
+      {
+        "id": "q-0041",
+        "question": "What is the return policy for {product}?",
+        "answer": "Unopened, unused non-perishable items (such as apparel) can be returned within 30 days. Perishable consumables cannot be returned once dispatched, though damaged or incorrect orders reported within 7 days with photos qualify for replacement or refund.",
+        "linkLabel": "Refund Policy",
+        "linkTo": "/policies/refund-policy",
+        "type": "what",
+        "intent": "informational",
+        "answerSource": "returns.summary"
+      }
+    ]
+  }
+}

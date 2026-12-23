@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ExternalLink, FileCheck2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { REFERENCE_COAS } from '../data/referenceContent.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
@@ -15,7 +16,7 @@ export function CoasPage() {
   useScrollReveal([filter, query]);
 
   useDocumentMeta({
-    title: 'Lab Reports (COAs) | Silly Farms UK',
+    title: 'Lab Reports (COAs): How We Test & Verify',
     description:
       'Certificates of Analysis (COAs) and independent lab test PDFs for Silly Farms UK mushroom chocolate bars, gummies, and Silly Tabs.',
     canonicalPath: '/pages/coas',
@@ -134,6 +135,13 @@ export function CoasPage() {
           })}
         </div>
       </Container>
+
+      <div className="mt-12">
+        <QuestionFaqSection
+          pageKey="/pages/coas"
+          heading="How Silly Farms UK lab testing works"
+        />
+      </div>
     </div>
   );
 }

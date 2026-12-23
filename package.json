@@ -19,6 +19,8 @@
     "prices:rollback": "tsx server/scripts/priceCut.ts rollback",
     "links:build": "tsx server/scripts/linkEngine.ts build",
     "links:check": "tsx server/scripts/linkEngine.ts check",
+    "questions:build": "tsx server/scripts/questionEngine.ts build",
+    "questions:check": "tsx server/scripts/questionEngine.ts check",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

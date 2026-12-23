@@ -1,5 +1,6 @@
 import { Globe, Layers, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -151,6 +152,13 @@ export function AboutPage() {
           </p>
         </section>
       </Container>
+
+      <div className="mt-12">
+        <QuestionFaqSection
+          pageKey="/about"
+          heading="Common questions about Silly Farms UK"
+        />
+      </div>
     </div>
   );
 }

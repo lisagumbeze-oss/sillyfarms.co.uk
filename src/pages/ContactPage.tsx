@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Globe, Mail, MapPin } from 'lucide-react';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
@@ -293,6 +294,13 @@ export function ContactPage() {
           </div>
         </div>
       </Container>
+
+      <div className="mt-12">
+        <QuestionFaqSection
+          pageKey="/contact"
+          heading="Ordering, shipping & support FAQs"
+        />
+      </div>
     </div>
   );
 }

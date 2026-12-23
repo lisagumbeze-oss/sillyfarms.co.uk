@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
-  ChevronDown,
   FlaskConical,
   Minus,
   Plus,
@@ -12,6 +11,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { ProductGridSkeleton } from '../components/ui/Skeleton.tsx';
 import { PromoCountdown } from '../components/ui/PromoCountdown.tsx';
@@ -20,7 +20,6 @@ import { STORE_CONFIG } from '../config/store.ts';
 import {
   BEST_SELLER_SLUGS,
   FIVE_STAR_HIGHLIGHTS,
-  REFERENCE_FAQS,
   REFERENCE_FLAVOR_META,
 } from '../data/referenceContent.ts';
 import { useCart } from '../features/cart/CartContext.tsx';
@@ -45,7 +44,6 @@ export function HomePage() {
   // Mix Your Own Bundle state
   const [bundleTab, setBundleTab] = useState<BundleCategory>('silly-bars');
   const [bundleCounts, setBundleCounts] = useState<Record<string, number>>({});
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   useScrollReveal([loading, allProducts.length, bundleTab]);
 
@@ -631,66 +629,13 @@ export function HomePage() {
       </section>
 
       {/* 10. Before You Order (FAQ) */}
-      <section id="farm-faq" className="bg-black py-14 lg:py-20">
-        <Container className="space-y-8">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-animate="fade-up">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#ffd875]">
-                FAQ
-              </p>
-              <h2 className="mt-1 font-anton text-3xl sm:text-4xl text-white">
-                Before you order
-              </h2>
-            </div>
-            <Link
-              to="/pages/contact"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#ffd875] hover:underline underline-offset-4"
-            >
-              <span>Contact us ↗</span>
-            </Link>
-          </div>
-
-          <div className="divide-y divide-white/12 rounded-2xl border border-white/12 bg-[#0d0d0d]">
-            {REFERENCE_FAQS.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div key={faq.question} className="px-6 py-4">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 py-1 text-left cursor-pointer"
-                  >
-                    <span className="text-sm sm:text-base font-semibold text-white">
-                      {faq.question}
-                    </span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#ffd875] transition-transform duration-150 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                  <div data-open={isOpen} className="sf-accordion-grid">
-                    <div className="sf-accordion-inner">
-                      <div className="mt-2.5 pb-1 text-sm leading-relaxed text-white/70 space-y-2">
-                        <p>{faq.answer}</p>
-                        {faq.linkTo && faq.linkLabel ? (
-                          <Link
-                            to={faq.linkTo}
-                            className="inline-block text-xs font-semibold text-[#ffd875] hover:underline"
-                          >
-                            {faq.linkLabel} →
-                          </Link>
-                        ) : null}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </Container>
-      </section>
+      <div id="farm-faq">
+        <QuestionFaqSection
+          pageKey="/"
+          kicker="FAQ"
+          heading="Before you order"
+        />
+      </div>
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
@@ -283,6 +284,13 @@ export function HowToPayCryptoPage() {
           </span>
         </div>
       </Container>
+
+      <div className="mt-12">
+        <QuestionFaqSection
+          pageKey="/how-to-pay-with-crypto"
+          heading="Crypto checkout FAQs (5% Instant Discount)"
+        />
+      </div>
     </div>
   );
 }
