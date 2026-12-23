@@ -1,0 +1,59 @@
+{
+  "savedAt": "2026-12-23",
+  "gscPerformance": {
+    "property": "https://sillyfarms.co.uk/",
+    "filters": {
+      "searchType": "Web (text-based)",
+      "dateRange": "Last 3 months"
+    },
+    "dailyChart": [
+      { "date": "2026-12-13", "clicks": 0, "impressions": 0, "ctr": null, "position": null },
+      { "date": "2026-12-14", "clicks": 0, "impressions": 0, "ctr": null, "position": null },
+      { "date": "2026-12-15", "clicks": 0, "impressions": 0, "ctr": null, "position": null },
+      { "date": "2026-12-16", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 73.0 },
+      { "date": "2026-12-17", "clicks": 0, "impressions": 0, "ctr": null, "position": null },
+      { "date": "2026-12-18", "clicks": 0, "impressions": 0, "ctr": null, "position": null },
+      { "date": "2026-12-19", "clicks": 0, "impressions": 2, "ctr": "0.00%", "position": 6.5 },
+      { "date": "2026-12-20", "clicks": 0, "impressions": 2, "ctr": "0.00%", "position": 5.5 },
+      { "date": "2026-12-21", "clicks": 0, "impressions": 3, "ctr": "0.00%", "position": 1.7 }
+    ],
+    "topQueries": [
+      { "query": "silly farms", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 4.0 }
+    ],
+    "topPages": [
+      { "url": "https://sillyfarms.co.uk/", "clicks": 0, "impressions": 4, "ctr": "0.00%", "position": 6.0 },
+      { "url": "https://sillyfarms.co.uk/about", "clicks": 0, "impressions": 3, "ctr": "0.00%", "position": 1.67 },
+      { "url": "https://sillyfarms.co.uk/search", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 6.0 },
+      { "url": "https://sillyfarms.co.uk/contact", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 73.0 }
+    ],
+    "countries": [
+      { "country": "United Kingdom", "clicks": 0, "impressions": 6, "ctr": "0.00%", "position": 15.0 },
+      { "country": "Netherlands", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 3.0 },
+      { "country": "Cayman Islands", "clicks": 0, "impressions": 1, "ctr": "0.00%", "position": 9.0 }
+    ],
+    "devices": [
+      { "device": "Desktop", "clicks": 0, "impressions": 5, "ctr": "0.00%", "position": 16.4 },
+      { "device": "Mobile", "clicks": 0, "impressions": 3, "ctr": "0.00%", "position": 6.67 }
+    ]
+  },
+  "referenceKeywordOpportunities": [
+    { "keyword": "magic mushroom chocolates", "position": 5, "searchVolume": 140, "kd": 30, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 4, "trafficPct": 66.66, "intent": "informational" },
+    { "keyword": "magic chocolate mushrooms", "position": 21, "searchVolume": 1300, "kd": 28, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 1, "trafficPct": 16.66, "intent": "informational" },
+    { "keyword": "magic mushroom chocolate", "position": 18, "searchVolume": 1000, "kd": 6, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 1, "trafficPct": 16.66, "intent": "informational" },
+    { "keyword": "mushroom gummy side effects", "position": 33, "searchVolume": 210, "kd": 31, "cpc": 0, "url": "https://sillyfarms.co/blogs/the-silly-farms-blog/mushroom-gummies-side-effects-what-you-should-know-before-trying-them", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "star shroom gummies", "position": 79, "searchVolume": 90, "kd": 5, "cpc": 2.11, "url": "https://sillyfarms.co/collections/gummies", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "mushroom gummies side effects", "position": 33, "searchVolume": 390, "kd": 25, "cpc": 1.42, "url": "https://sillyfarms.co/blogs/the-silly-farms-blog/mushroom-gummies-side-effects-what-you-should-know-before-trying-them", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "magic mushroom chocolate bar", "position": 36, "searchVolume": 320, "kd": 14, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "magic mushroom chocolate bar", "position": 48, "searchVolume": 320, "kd": 14, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "shroom chocolate bars", "position": 90, "searchVolume": 210, "kd": 41, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "shrooms and chocolate", "position": 62, "searchVolume": 260, "kd": 56, "cpc": 1.33, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "star shrooms gummies", "position": 81, "searchVolume": 110, "kd": 5, "cpc": 2.11, "url": "https://sillyfarms.co/collections/gummies", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "chocolate mushrooms", "position": 50, "searchVolume": 480, "kd": 9, "cpc": 2, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "where to buy psychedelic mushroom chocolate bars online", "position": 19, "searchVolume": 110, "kd": 3, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "transactional" },
+    { "keyword": "psilo chocolate", "position": 38, "searchVolume": 170, "kd": 49, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "shroom chocolate", "position": 39, "searchVolume": 210, "kd": 33, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "shrooms online", "position": 88, "searchVolume": 140, "kd": 53, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "psilocybin bars", "position": 43, "searchVolume": 140, "kd": 17, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" },
+    { "keyword": "psilocybin chocolate", "position": 23, "searchVolume": 390, "kd": 53, "cpc": 0, "url": "https://sillyfarms.co/", "traffic": 0, "trafficPct": 0, "intent": "informational" }
+  ]
+}
