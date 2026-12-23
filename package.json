@@ -17,6 +17,8 @@
     "prices:dry-run": "tsx server/scripts/priceCut.ts dry-run",
     "prices:apply": "tsx server/scripts/priceCut.ts apply",
     "prices:rollback": "tsx server/scripts/priceCut.ts rollback",
+    "links:build": "tsx server/scripts/linkEngine.ts build",
+    "links:check": "tsx server/scripts/linkEngine.ts check",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

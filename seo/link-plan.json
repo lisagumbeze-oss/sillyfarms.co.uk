@@ -1,0 +1,631 @@
+{
+  "registryHash": "53cef10b83115a7b",
+  "generatedAt": "2026-12-23T04:10:00Z",
+  "mode": "provided",
+  "pages": {
+    "/": {
+      "path": "/",
+      "templateType": "home",
+      "internalLinks": [
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "magic mushroom chocolates",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "fruit mushroom gummies UK",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "wholesale Silly Farms UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "label": "ISO/IEC 17025 laboratory testing standard",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/collections/all": {
+      "path": "/collections/all",
+      "templateType": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "Silly Farms UK",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate UK",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "magic mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "Silly Tabs",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+          "label": "UK Food Standards Agency allergen guidance",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/collections/silly-bars": {
+      "path": "/collections/silly-bars",
+      "templateType": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "mushroom edibles UK",
+          "type": "core"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "magic mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "Silly Tabs",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "bulk mushroom chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+          "label": "UK Food Standards Agency allergen guidance",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/list-all/",
+          "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/collections/gummies": {
+      "path": "/collections/gummies",
+      "templateType": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "nootropic mushroom chocolate",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "magic mushroom chocolates",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "artisanal mushroom chocolate",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "wholesale Silly Farms UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+          "label": "UK Food Standards Agency allergen guidance",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/list-all/",
+          "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/collections/silly-tabs": {
+      "path": "/collections/silly-tabs",
+      "templateType": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "magic chocolate mushrooms",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "magic mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "Silly Farms gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "wholesale mushroom chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "label": "ISO/IEC 17025 laboratory testing standard",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/list-all/",
+          "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/collections/clothing": {
+      "path": "/collections/clothing",
+      "templateType": "category",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "Silly Farms UK",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate UK",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+          "label": "Royal Mail UK tracked parcel delivery",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/products/dubai-chocolate": {
+      "path": "/products/dubai-chocolate",
+      "templateType": "product",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "mushroom edibles UK",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "Silly Farms chocolate",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "wholesale Silly Farms UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+          "label": "UK Food Standards Agency allergen guidance",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/list-all/",
+          "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/wholesale": {
+      "path": "/wholesale",
+      "templateType": "wholesale",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "nootropic mushroom chocolate",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "magic mushroom chocolates",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "magic mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "fruit mushroom gummies UK",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "Silly Tabs",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+          "label": "Royal Mail UK tracked parcel delivery",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/deals": {
+      "path": "/deals",
+      "templateType": "deals",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "magic chocolate mushrooms",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "Silly Farms gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+          "label": "Royal Mail UK tracked parcel delivery",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/how-to-pay-with-crypto": {
+      "path": "/how-to-pay-with-crypto",
+      "templateType": "guide",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "Silly Farms UK",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate UK",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "artisanal mushroom chocolate",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies lab reports",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "fast-dissolving Silly Tabs",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+          "label": "Royal Mail UK tracked parcel delivery",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/pages/coas": {
+      "path": "/pages/coas",
+      "templateType": "coas",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "mushroom edibles UK",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "Silly Farms chocolate",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "magic mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "star shroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "fast-dissolving Silly Tabs",
+          "type": "related"
+        },
+        {
+          "target": "/wholesale",
+          "anchor": "wholesale mushroom chocolate",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+          "label": "UK Food Standards Agency allergen guidance",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "label": "ISO/IEC 17025 laboratory testing standard",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/about": {
+      "path": "/about",
+      "templateType": "about",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "nootropic mushroom chocolate",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "magic mushroom chocolates",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "fruit mushroom gummies UK",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "mushroom tablets UK",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+          "label": "ISO/IEC 17025 laboratory testing standard",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://ods.od.nih.gov/factsheets/list-all/",
+          "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    },
+    "/contact": {
+      "path": "/contact",
+      "templateType": "contact",
+      "internalLinks": [
+        {
+          "target": "/",
+          "anchor": "magic chocolate mushrooms",
+          "type": "core"
+        },
+        {
+          "target": "/collections/silly-bars",
+          "anchor": "mushroom chocolate bars",
+          "type": "related"
+        },
+        {
+          "target": "/products/dubai-chocolate",
+          "anchor": "artisanal mushroom chocolate",
+          "type": "related"
+        },
+        {
+          "target": "/collections/gummies",
+          "anchor": "Silly Farms gummies",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies lab reports",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "fast-dissolving Silly Tabs",
+          "type": "related"
+        }
+      ],
+      "outboundLinks": [
+        {
+          "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+          "label": "UK GOV.UK online & distance selling rules",
+          "rel": "noopener noreferrer"
+        },
+        {
+          "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+          "label": "Royal Mail UK tracked parcel delivery",
+          "rel": "noopener noreferrer"
+        }
+      ]
+    }
+  }
+}

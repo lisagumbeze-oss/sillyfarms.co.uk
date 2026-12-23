@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-23T04:10:00Z",
+  "sources": [
+    {
+      "id": "fsa-allergens",
+      "url": "https://www.food.gov.uk/business-guidance/allergen-guidance-for-food-businesses",
+      "label": "UK Food Standards Agency allergen guidance",
+      "topic": "food_safety",
+      "lastVerified": "2026-12-23",
+      "status": "active"
+    },
+    {
+      "id": "iso-17025",
+      "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+      "label": "ISO/IEC 17025 laboratory testing standard",
+      "topic": "lab_testing",
+      "lastVerified": "2026-12-23",
+      "status": "active"
+    },
+    {
+      "id": "nih-botanicals",
+      "url": "https://ods.od.nih.gov/factsheets/list-all/",
+      "label": "NIH Office of Dietary Supplements ingredient fact sheets",
+      "topic": "ingredients",
+      "lastVerified": "2026-12-23",
+      "status": "active"
+    },
+    {
+      "id": "govuk-online-shopping",
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      "label": "UK GOV.UK online & distance selling rules",
+      "topic": "uk_commerce",
+      "lastVerified": "2026-12-23",
+      "status": "active"
+    },
+    {
+      "id": "royalmail-tracked",
+      "url": "https://www.royalmail.com/sending/uk/tracked-24-48",
+      "label": "Royal Mail UK tracked parcel delivery",
+      "topic": "shipping",
+      "lastVerified": "2026-12-23",
+      "status": "active"
+    }
+  ]
+}

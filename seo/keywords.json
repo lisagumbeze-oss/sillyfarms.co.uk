@@ -1,0 +1,105 @@
+{
+  "mode": "provided",
+  "updatedAt": "2026-12-23T04:10:00Z",
+  "keywords": [
+    {
+      "keyword": "magic mushroom chocolates",
+      "variants": ["mushroom chocolate bars", "mushroom chocolate UK", "Silly Farms chocolate"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/collections/silly-bars",
+      "source": "provided",
+      "notes": "From seo-baseline-2026-12-23.json (pos 5, vol 140)"
+    },
+    {
+      "keyword": "magic chocolate mushrooms",
+      "variants": ["Silly Farms UK", "mushroom edibles UK", "nootropic mushroom chocolate"],
+      "priority": 1,
+      "intent": "navigational",
+      "target": "/",
+      "source": "provided",
+      "notes": "Primary head term mapped to homepage (vol 1300)"
+    },
+    {
+      "keyword": "magic mushroom chocolate bar",
+      "variants": ["Dubai mushroom chocolate bar", "artisanal mushroom chocolate"],
+      "priority": 1,
+      "intent": "transactional",
+      "target": "/products/dubai-chocolate",
+      "source": "provided",
+      "notes": "Hero chocolate bar product"
+    },
+    {
+      "keyword": "mushroom gummies",
+      "variants": ["star shroom gummies", "fruit mushroom gummies UK", "Silly Farms gummies"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/collections/gummies",
+      "source": "provided",
+      "notes": "Mapped to Gummies collection"
+    },
+    {
+      "keyword": "mushroom gummy side effects",
+      "variants": ["mushroom gummies lab reports", "mushroom gummies COA"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/pages/coas",
+      "source": "provided",
+      "notes": "Mapped to COAs & safety/ingredient transparency page"
+    },
+    {
+      "keyword": "Silly Tabs",
+      "variants": ["mushroom tablets UK", "fast-dissolving Silly Tabs"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/collections/silly-tabs",
+      "source": "provided",
+      "notes": "Mapped to Silly Tabs collection"
+    },
+    {
+      "keyword": "wholesale mushroom chocolate",
+      "variants": ["bulk mushroom chocolate", "wholesale Silly Farms UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/wholesale",
+      "source": "provided",
+      "notes": "Mapped to /wholesale bulk builder"
+    },
+    {
+      "keyword": "winter mushroom deals",
+      "variants": ["Silly Farms deals", "mushroom chocolate offers UK"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/deals",
+      "source": "provided",
+      "notes": "Mapped to /deals seasonal promo page"
+    },
+    {
+      "keyword": "buy mushroom chocolate with crypto",
+      "variants": ["pay with Bitcoin UK", "5% off crypto checkout"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/how-to-pay-with-crypto",
+      "source": "provided",
+      "notes": "Mapped to crypto payment guide"
+    },
+    {
+      "keyword": "Silly Farms apparel",
+      "variants": ["heavyweight graphic tees", "Silly Farms clothing"],
+      "priority": 3,
+      "intent": "commercial",
+      "target": "/collections/clothing",
+      "source": "provided",
+      "notes": "Mapped to Clothing collection"
+    },
+    {
+      "keyword": "about Silly Farms UK",
+      "variants": ["Silly Farms story", "nootropic mushroom blend"],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/about",
+      "source": "provided",
+      "notes": "Mapped to About page"
+    }
+  ]
+}

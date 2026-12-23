@@ -4,6 +4,7 @@ import { AgeGateModal } from '../components/layout/AgeGateModal.tsx';
 import { AnnouncementBar } from '../components/layout/AnnouncementBar.tsx';
 import { Footer } from '../components/layout/Footer.tsx';
 import { Header } from '../components/layout/Header.tsx';
+import { InternalLinkMesh } from '../components/seo/InternalLinkMesh.tsx';
 import { CartDrawer } from '../features/cart/CartDrawer.tsx';
 import { SocialProofToast } from '../features/socialProof/SocialProofToast.tsx';
 import { HomePage } from '../pages/HomePage.tsx';
@@ -71,6 +72,9 @@ function ScrollToTopOnNavigate() {
 }
 
 function StorefrontRoutes() {
+  const { pathname } = useLocation();
+  const showLinkMesh = !['/checkout', '/cart', '/search'].some((p) => pathname.startsWith(p));
+
   return (
     <div className="sf-storefront flex min-h-screen flex-col bg-[var(--sf-bg-canvas)] text-[var(--sf-text-primary)]">
       <a
@@ -128,6 +132,7 @@ function StorefrontRoutes() {
         </Suspense>
       </main>
 
+      {showLinkMesh ? <InternalLinkMesh currentPath={pathname} /> : null}
       <Footer />
       <CartDrawer />
       <SocialProofToast />
