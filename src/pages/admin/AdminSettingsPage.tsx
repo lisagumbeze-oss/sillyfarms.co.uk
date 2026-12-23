@@ -41,6 +41,30 @@ interface PaymentSettingsDto {
   cryptoInstructions: string;
 }
 
+interface SocialProofAdminStatus {
+  readonly enabled: boolean;
+  readonly mode: 'purchases' | 'fallback' | 'disabled' | 'empty';
+  readonly qualifyingOrderCount: number;
+  readonly minOrdersToEnablePurchases: number;
+  readonly kThreshold: number;
+  readonly dataWindowDays: number;
+  readonly minimumDelayMinutes: number;
+  readonly killSwitchActive: boolean;
+  readonly counters: {
+    readonly views: number;
+    readonly clicks: number;
+    readonly dismisses: number;
+  };
+  readonly previewItems: readonly {
+    readonly id: string;
+    readonly type: string;
+    readonly productName: string;
+    readonly productUrl: string;
+    readonly locationLabel: string;
+    readonly subtitle: string;
+  }[];
+}
+
 interface AdminUserRow {
   readonly id: string;
   readonly fullName: string;
@@ -58,6 +82,7 @@ export function AdminSettingsPage() {
   const [savingPayment, setSavingPayment] = useState(false);
 
   const [users, setUsers] = useState<readonly AdminUserRow[]>([]);
+  const [socialProofStatus, setSocialProofStatus] = useState<SocialProofAdminStatus | null>(null);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -71,12 +96,14 @@ export function AdminSettingsPage() {
   });
 
   const loadSettings = useCallback(async () => {
-    const [res, payRes] = await Promise.all([
+    const [res, payRes, spRes] = await Promise.all([
       adminFetch<AdminSettingsResponse>('/api/admin/settings'),
       adminFetch<{ paymentSettings: PaymentSettingsDto }>('/api/admin/payment-settings'),
+      adminFetch<SocialProofAdminStatus>('/api/admin/social-proof').catch(() => null),
     ]);
     setSettings(res);
     setPaymentForm(payRes.paymentSettings);
+    if (spRes) setSocialProofStatus(spRes);
     if (hasPermission('users:manage')) {
       const usersRes = await adminFetch<{ items: AdminUserRow[] }>('/api/admin/users');
       setUsers(usersRes.items);
@@ -432,6 +459,74 @@ export function AdminSettingsPage() {
               </table>
             </div>
           </div>
+        ) : null}
+
+        {socialProofStatus ? (
+          <section className="rounded-[var(--sf-radius-lg)] border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-surface)] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold">Live Social Proof Notifications</h2>
+                <p className="text-xs text-[var(--sf-text-muted)]">
+                  Real paid/dispatched orders only ({socialProofStatus.dataWindowDays}-day window, min {socialProofStatus.minimumDelayMinutes}m delay, k-anonymity {socialProofStatus.kThreshold}). Kill switch: <code className="font-mono">SOCIAL_PROOF_ENABLED=false</code>.
+                </p>
+              </div>
+              <span className="rounded-full border border-[var(--sf-border-strong)] px-3 py-1 text-xs font-mono">
+                {socialProofStatus.killSwitchActive
+                  ? 'KILL_SWITCH_OFF'
+                  : socialProofStatus.mode.toUpperCase()}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
+              <div className="rounded-[var(--sf-radius-md)] border border-[var(--sf-border-hairline)] p-3">
+                <p className="text-[var(--sf-text-muted)]">Qualifying Paid Orders</p>
+                <p className="mt-1 text-base font-semibold font-mono">
+                  {socialProofStatus.qualifyingOrderCount} / {socialProofStatus.minOrdersToEnablePurchases}
+                </p>
+              </div>
+              <div className="rounded-[var(--sf-radius-md)] border border-[var(--sf-border-hairline)] p-3">
+                <p className="text-[var(--sf-text-muted)]">Views (Process)</p>
+                <p className="mt-1 text-base font-semibold font-mono">
+                  {socialProofStatus.counters.views}
+                </p>
+              </div>
+              <div className="rounded-[var(--sf-radius-md)] border border-[var(--sf-border-hairline)] p-3">
+                <p className="text-[var(--sf-text-muted)]">Clicks (Process)</p>
+                <p className="mt-1 text-base font-semibold font-mono">
+                  {socialProofStatus.counters.clicks}
+                </p>
+              </div>
+              <div className="rounded-[var(--sf-radius-md)] border border-[var(--sf-border-hairline)] p-3">
+                <p className="text-[var(--sf-text-muted)]">Dismisses (Process)</p>
+                <p className="mt-1 text-base font-semibold font-mono">
+                  {socialProofStatus.counters.dismisses}
+                </p>
+              </div>
+            </div>
+
+            {socialProofStatus.previewItems.length > 0 ? (
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-[var(--sf-text-muted)]">
+                  Next Eligible Notices (Read-Only Preview)
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {socialProofStatus.previewItems.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-[var(--sf-radius-md)] border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-canvas)] px-3 py-2 text-xs"
+                    >
+                      <p className="font-semibold">
+                        [{item.type}] {item.productName}
+                      </p>
+                      <p className="text-[var(--sf-text-muted)]">
+                        {item.locationLabel} · {item.subtitle} · {item.productUrl}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </section>
         ) : null}
       </div>
     </AdminLayout>

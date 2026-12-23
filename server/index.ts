@@ -8,6 +8,7 @@ import { checkoutRouter } from './routes/checkout.ts';
 import { contactRouter } from './routes/contact.ts';
 import { mediaRouter } from './routes/media.ts';
 import { seoRouter } from './routes/seo.ts';
+import { socialProofRouter } from './routes/socialProof.ts';
 import { storeRouter } from './routes/store.ts';
 import { webhooksRouter } from './routes/webhooks.ts';
 
@@ -39,6 +40,7 @@ export function createApiApp(): express.Express {
   app.use('/api/admin', adminRouter);
   app.use('/api/media', mediaRouter);
   app.use('/api/checkout', checkoutRouter);
+  app.use('/api', socialProofRouter);
   app.use('/api', storeRouter);
   app.use('/api', catalogueRouter);
   app.use('/api', contactRouter);

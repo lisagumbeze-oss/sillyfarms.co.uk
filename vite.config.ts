@@ -13,6 +13,22 @@ export default defineConfig(() => {
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
+        name: 'block-social-proof-preview-in-prod',
+        apply: 'build',
+        buildStart(): void {
+          const spConfigPath = path.resolve(__dirname, 'seo/social-proof.config.json');
+          if (fs.existsSync(spConfigPath)) {
+            const raw = fs.readFileSync(spConfigPath, 'utf8');
+            const parsed = JSON.parse(raw) as { previewMode?: boolean };
+            if (parsed.previewMode === true) {
+              throw new Error(
+                'Build blocked: seo/social-proof.config.json has previewMode=true. Set previewMode=false for production builds.'
+              );
+            }
+          }
+        },
+      },
+      {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {

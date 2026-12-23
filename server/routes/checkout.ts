@@ -40,6 +40,7 @@ const createOrderSchema = z.object({
   shippingPostcode: z.string().trim().min(4).max(32),
   orderNotes: z.string().trim().max(1000).optional(),
   ageConfirmed: z.literal(true),
+  socialProofOptOut: z.boolean().optional(),
   items: z.array(quoteItemSchema).min(1).max(40),
 });
 

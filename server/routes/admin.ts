@@ -34,6 +34,11 @@ import {
   updatePaymentSettings,
 } from '../db/repositories/orderRepository.ts';
 import {
+  getSocialProofEventCounters,
+  getSocialProofFeed,
+  loadSocialProofConfig,
+} from '../services/socialProofService.ts';
+import {
   getComplianceDossier,
   getPrivateDocumentForDownload,
   listAdminDocuments,
@@ -1429,6 +1434,31 @@ adminRouter.get(
   }
 );
 
+adminRouter.get('/social-proof', async (_req, res, next) => {
+  try {
+    const [feed, config] = await Promise.all([
+      getSocialProofFeed({ bypassCache: true }),
+      Promise.resolve(loadSocialProofConfig()),
+    ]);
+    res.json({
+      enabled: feed.enabled,
+      mode: feed.mode,
+      qualifyingOrderCount: feed.qualifyingOrderCount,
+      minOrdersToEnablePurchases: config.minOrdersToEnablePurchases,
+      kThreshold: config.kThreshold,
+      dataWindowDays: config.dataWindowDays,
+      minimumDelayMinutes: config.minimumDelayMinutes,
+      killSwitchActive:
+        process.env.SOCIAL_PROOF_ENABLED?.trim().toLowerCase() === 'false' ||
+        process.env.SOCIAL_PROOF_ENABLED?.trim().toLowerCase() === '0',
+      counters: getSocialProofEventCounters(),
+      previewItems: feed.items.slice(0, 6),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 const updatePaymentSettingsSchema = z.object({
   bankTransferEnabled: z.boolean().optional(),
   bankMinOrderMinorUnits: z.number().int().min(0).max(500000).optional(),
@@ -1468,3 +1498,28 @@ adminRouter.patch(
     }
   }
 );
+
+adminRouter.get('/social-proof', async (_req, res, next) => {
+  try {
+    const [feed, config] = await Promise.all([
+      getSocialProofFeed({ bypassCache: true }),
+      Promise.resolve(loadSocialProofConfig()),
+    ]);
+    res.json({
+      enabled: feed.enabled,
+      mode: feed.mode,
+      qualifyingOrderCount: feed.qualifyingOrderCount,
+      minOrdersToEnablePurchases: config.minOrdersToEnablePurchases,
+      kThreshold: config.kThreshold,
+      dataWindowDays: config.dataWindowDays,
+      minimumDelayMinutes: config.minimumDelayMinutes,
+      killSwitchActive:
+        process.env.SOCIAL_PROOF_ENABLED?.trim().toLowerCase() === 'false' ||
+        process.env.SOCIAL_PROOF_ENABLED?.trim().toLowerCase() === '0',
+      counters: getSocialProofEventCounters(),
+      previewItems: feed.items.slice(0, 6),
+    });
+  } catch (err) {
+    next(err);
+  }
+});

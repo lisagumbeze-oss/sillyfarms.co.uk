@@ -81,6 +81,7 @@ export const orders = pgTable(
     shippingMinorUnits: integer('shipping_minor_units').notNull().default(0),
     totalMinorUnits: integer('total_minor_units').notNull(),
     currency: varchar('currency', { length: 3 }).notNull().default('GBP'),
+    socialProofOptOut: boolean('social_proof_opt_out').notNull().default(false),
     itemsJson: jsonb('items_json').$type<OrderItemSnapshot[]>().notNull().default([]),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),

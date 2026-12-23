@@ -94,6 +94,7 @@ export function CheckoutPage() {
   const [shippingPostcode, setShippingPostcode] = useState('');
   const [orderNotes, setOrderNotes] = useState('');
   const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [socialProofOptOut, setSocialProofOptOut] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -194,6 +195,7 @@ export function CheckoutPage() {
           shippingPostcode,
           orderNotes: orderNotes || undefined,
           ageConfirmed: true,
+          socialProofOptOut,
           items: summary.items.map((item) => ({
             productId: item.productId,
             variantId: item.variantId,
@@ -689,6 +691,18 @@ export function CheckoutPage() {
                   />
                   <span>
                     I confirm I am aged 18 or over and have read the product labels and UK shipping terms.
+                  </span>
+                </label>
+
+                <label className="flex items-start gap-2.5 text-xs text-white/65 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={socialProofOptOut}
+                    onChange={(e) => setSocialProofOptOut(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[#ffd875]"
+                  />
+                  <span>
+                    Do not include my purchase in public recent-order notices.
                   </span>
                 </label>
 

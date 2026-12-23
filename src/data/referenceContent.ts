@@ -680,6 +680,8 @@ export const REFERENCE_POLICIES: Readonly<Record<string, ReferencePolicyDocument
     "If we transfer your personal information out of the European Economic Area or the United Kingdom, we will rely on recognized transfer mechanisms like the European Commission's Standard Contractual Clauses, or any equivalent contracts issued by the relevant competent authority of the UK, as relevant, unless the data transfer is to a country that has been determined to provide an adequate level of protection.",
     "Changes to This Privacy Policy",
     "We may update this Privacy Policy from time to time, including to reflect changes to our practices or for other operational, legal, or regulatory reasons. We will post the revised Privacy Policy on this website, update the \"Last updated\" date and provide notice as required by applicable law.",
+    "Recent Purchase Notices",
+    "We display anonymized notices of recent purchases (product and general location only). No personal information is shown. Customers can opt out at checkout by ticking \"Do not include my purchase in public recent-order notices.\"",
     "Contact",
     "Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at info@sillyfarms.co.uk. You can find our other contact details on our contact information policy."
 ],

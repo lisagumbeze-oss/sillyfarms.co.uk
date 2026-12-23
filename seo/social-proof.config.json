@@ -1,0 +1,61 @@
+{
+  "enabled": true,
+  "displaySeconds": 4,
+  "startDelaySeconds": 9,
+  "intervalSeconds": 30,
+  "maxPerSession": 4,
+  "dataWindowDays": 14,
+  "minimumDelayMinutes": 15,
+  "minOrdersToEnablePurchases": 5,
+  "kThreshold": 3,
+  "locationGranularityByCountry": {
+    "GB": "city_or_region",
+    "United Kingdom": "city_or_region",
+    "US": "state",
+    "United States": "state",
+    "CA": "province",
+    "AU": "state",
+    "NG": "state_or_city",
+    "EU": "country",
+    "default": "country"
+  },
+  "productKindsEnabled": {
+    "retail": true,
+    "wholesale": false,
+    "promo": true
+  },
+  "showQuantity": false,
+  "excludeCategories": [
+    "medical",
+    "health",
+    "sexual-wellness",
+    "intimate",
+    "pregnancy",
+    "fertility",
+    "adult",
+    "medications",
+    "children"
+  ],
+  "excludeProducts": [],
+  "excludePages": [
+    "/checkout",
+    "/cart",
+    "/admin",
+    "/pages/contact",
+    "/contact",
+    "/policies/",
+    "/404"
+  ],
+  "fallbackTypesEnabled": {
+    "aggregatePurchases": true,
+    "bestseller": true,
+    "newArrival": false,
+    "backInStock": false,
+    "customerRating": true,
+    "lowStock": true,
+    "deliveryInfo": true
+  },
+  "position": "bottom-left",
+  "theme": "dark",
+  "previewMode": false
+}

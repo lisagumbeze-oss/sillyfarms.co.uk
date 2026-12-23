@@ -408,6 +408,7 @@ export async function createManualOrder(input: {
   shippingCity: string;
   shippingPostcode: string;
   orderNotes?: string | null;
+  socialProofOptOut?: boolean;
   items: readonly CheckoutQuoteInputItem[];
 }): Promise<{ order: OrderRow; paymentInstructions: PublicPaymentInstructions }> {
   const db = requireDb();
@@ -484,6 +485,7 @@ export async function createManualOrder(input: {
       shippingPostcode: input.shippingPostcode.trim().toUpperCase(),
       shippingCountry: 'United Kingdom',
       orderNotes: input.orderNotes?.trim() || null,
+      socialProofOptOut: Boolean(input.socialProofOptOut),
       subtotalMinorUnits: quote.subtotalMinorUnits,
       bundleDiscountMinorUnits: quote.bundleDiscountMinorUnits,
       cryptoDiscountMinorUnits: quote.cryptoDiscountMinorUnits,

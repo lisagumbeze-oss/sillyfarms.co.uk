@@ -5,6 +5,7 @@ import { AnnouncementBar } from '../components/layout/AnnouncementBar.tsx';
 import { Footer } from '../components/layout/Footer.tsx';
 import { Header } from '../components/layout/Header.tsx';
 import { CartDrawer } from '../features/cart/CartDrawer.tsx';
+import { SocialProofToast } from '../features/socialProof/SocialProofToast.tsx';
 import { HomePage } from '../pages/HomePage.tsx';
 
 // Lazy-load secondary storefront pages so the initial landing bundle stays small & fast
@@ -119,6 +120,7 @@ function StorefrontRoutes() {
 
       <Footer />
       <CartDrawer />
+      <SocialProofToast />
       <AgeGateModal />
     </div>
   );
