@@ -15,6 +15,11 @@ import {
   calculateWholesaleBasketSummary,
   DEFAULT_WHOLESALE_CONFIG,
 } from '../../../src/config/wholesale.ts';
+import {
+  FREE_UK_SHIPPING_THRESHOLD_MINOR as SHARED_FREE_UK_THRESHOLD,
+  resolveShippingOption,
+  UK_SHIPPING_MINOR,
+} from '../../../src/config/shipping.ts';
 import { appendAuditLog } from './adminRepository.ts';
 
 export type ManualPaymentMethod = 'BANK_TRANSFER' | 'CRYPTO';
@@ -26,9 +31,9 @@ export type OrderStatus =
   | 'DISPATCHED'
   | 'CANCELLED';
 
-export const FREE_UK_SHIPPING_THRESHOLD_MINOR = 6000; // £60.00
+export const FREE_UK_SHIPPING_THRESHOLD_MINOR = SHARED_FREE_UK_THRESHOLD; // £300.00
 export const MINIMUM_ORDER_MINOR_UNITS = 10000; // £100.00
-export const STANDARD_UK_SHIPPING_MINOR = 499; // £4.99
+export const STANDARD_UK_SHIPPING_MINOR = UK_SHIPPING_MINOR; // £9.99
 const BUNDLE_COLLECTION_SLUGS = new Set(['silly-bars', 'gummies', 'silly-tabs']);
 
 export interface CheckoutQuoteInputItem {
@@ -191,7 +196,8 @@ function calculateCategoryFreeCount(totalQuantity: number): number {
 
 export async function calculateManualCheckoutQuote(
   rawItems: readonly CheckoutQuoteInputItem[],
-  paymentMethod: ManualPaymentMethod
+  paymentMethod: ManualPaymentMethod,
+  shippingCountry = 'United Kingdom'
 ): Promise<CheckoutQuoteResult> {
   if (rawItems.length === 0) {
     const err = new Error('Your shopping bag is empty.') as Error & { status?: number };
@@ -333,11 +339,8 @@ export async function calculateManualCheckoutQuote(
   );
 
   const afterBundleMinor = Math.max(0, subtotalMinorUnits - appliedDiscountMinorUnits);
-  const shippingMinorUnits =
-    wholesaleSummary.totalUnits >= DEFAULT_WHOLESALE_CONFIG.freeShippingMinUnits ||
-    afterBundleMinor >= FREE_UK_SHIPPING_THRESHOLD_MINOR
-      ? 0
-      : STANDARD_UK_SHIPPING_MINOR;
+  const shippingInfo = resolveShippingOption(shippingCountry, afterBundleMinor);
+  const shippingMinorUnits = shippingInfo.effectiveMinorUnits;
   const preCryptoTotalMinorUnits = afterBundleMinor + shippingMinorUnits;
 
   const cryptoDiscountMinorUnits =
@@ -430,11 +433,12 @@ export async function createManualOrder(input: {
   cryptoCurrency?: CryptoCurrencyCode | null;
   customerName: string;
   customerEmail: string;
-  customerPhone?: string | null;
+  customerPhone: string;
   shippingAddressLine1: string;
   shippingAddressLine2?: string | null;
   shippingCity: string;
   shippingPostcode: string;
+  shippingCountry?: string;
   orderNotes?: string | null;
   socialProofOptOut?: boolean;
   items: readonly CheckoutQuoteInputItem[];
@@ -472,7 +476,12 @@ export async function createManualOrder(input: {
     throw err;
   }
 
-  const quote = await calculateManualCheckoutQuote(input.items, input.paymentMethod);
+  const shippingCountry = input.shippingCountry?.trim() || 'United Kingdom';
+  const quote = await calculateManualCheckoutQuote(
+    input.items,
+    input.paymentMethod,
+    shippingCountry
+  );
 
   if (!quote.meetsMinimumOrder) {
     const shortfall = ((MINIMUM_ORDER_MINOR_UNITS - quote.preCryptoTotalMinorUnits) / 100).toFixed(2);
@@ -506,12 +515,12 @@ export async function createManualOrder(input: {
       cryptoCurrency: selectedCrypto,
       customerName: input.customerName.trim(),
       customerEmail: input.customerEmail.trim().toLowerCase(),
-      customerPhone: input.customerPhone?.trim() || null,
+      customerPhone: input.customerPhone.trim(),
       shippingAddressLine1: input.shippingAddressLine1.trim(),
       shippingAddressLine2: input.shippingAddressLine2?.trim() || null,
       shippingCity: input.shippingCity.trim(),
       shippingPostcode: input.shippingPostcode.trim().toUpperCase(),
-      shippingCountry: 'United Kingdom',
+      shippingCountry,
       orderNotes: input.orderNotes?.trim() || null,
       socialProofOptOut: Boolean(input.socialProofOptOut),
       subtotalMinorUnits: quote.subtotalMinorUnits,

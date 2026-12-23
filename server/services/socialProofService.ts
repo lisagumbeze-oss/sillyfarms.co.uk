@@ -534,7 +534,7 @@ export function buildSocialProofFromData(input: {
       id: buildEphemeralNoticeId('delivery:free-uk-60'),
       type: 'delivery',
       productId: leadProd.id,
-      productName: 'Free UK Delivery on £60+ Orders',
+      productName: 'Free UK Delivery on £300+ Orders',
       productImage: leadProd.imageUrl,
       productUrl: '/collections/all',
       productKind: 'retail',

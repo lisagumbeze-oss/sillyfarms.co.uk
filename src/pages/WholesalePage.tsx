@@ -46,7 +46,7 @@ const WHOLESALE_FAQS = [
   },
   {
     q: 'How do shipping and lead times work for large orders?',
-    a: 'Orders of 25+ units (Bulk 3 and above) or £60+ qualify for free UK tracked delivery. Standard processing is 1–3 business days; for 500+ unit orders, use the inquiry form below.',
+    a: 'Orders of 25+ units (Bulk 3 and above) or £300+ qualify for free UK tracked delivery. Standard processing is 1–3 business days; for 500+ unit orders, use the inquiry form below.',
   },
   {
     q: 'Which payment methods are accepted for wholesale orders?',
@@ -570,7 +570,7 @@ export function WholesalePage() {
             { step: '01', title: 'Choose products', desc: 'Mix and match across chocolate, gummies, Silly Tabs, and tees.' },
             { step: '02', title: 'Set quantities', desc: 'Reach 6+ total units to unlock automatic tier savings up to 30% off.' },
             { step: '03', title: 'Invoice or checkout', desc: 'Download a Proforma PDF invoice, email it, or go straight to checkout.' },
-            { step: '04', title: 'Fast UK dispatch', desc: 'Tracked UK delivery in 1–3 business days; free on £60+ or 25+ units.' },
+            { step: '04', title: 'Fast UK dispatch', desc: 'Tracked UK delivery in 1–3 business days; free on £300+ or 25+ units.' },
           ].map((s) => (
             <div key={s.step} className="rounded-2xl border border-white/12 bg-[#0d0d0d] p-5 space-y-1.5">
               <span className="font-mono text-xs font-bold text-[#ffd875]">{s.step}</span>
@@ -939,7 +939,7 @@ export function WholesalePage() {
             <div className="rounded-2xl border border-white/10 bg-black p-4 space-y-1">
               <Truck className="h-5 w-5 text-[#ffd875]" aria-hidden="true" />
               <p className="font-bold text-white">Free Bulk Delivery</p>
-              <p className="text-white/60">Free UK tracked shipping from 25+ units or £60+.</p>
+              <p className="text-white/60">Free UK tracked shipping from 25+ units or £300+.</p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-black p-4 space-y-1">
               <CheckCircle2 className="h-5 w-5 text-[#ffd875]" aria-hidden="true" />

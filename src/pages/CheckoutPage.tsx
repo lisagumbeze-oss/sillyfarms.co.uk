@@ -6,12 +6,16 @@ import {
   CheckCircle2,
   Coins,
   Copy,
+  Globe,
   Landmark,
+  Plane,
   ShieldCheck,
+  Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container.tsx';
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
+import { CHECKOUT_COUNTRIES, resolveShippingOption } from '../config/shipping.ts';
 import { STORE_CONFIG } from '../config/store.ts';
 import { useCart } from '../features/cart/CartContext.tsx';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
@@ -92,6 +96,7 @@ export function CheckoutPage() {
   const [shippingAddressLine2, setShippingAddressLine2] = useState('');
   const [shippingCity, setShippingCity] = useState('');
   const [shippingPostcode, setShippingPostcode] = useState('');
+  const [shippingCountry, setShippingCountry] = useState('United Kingdom');
   const [orderNotes, setOrderNotes] = useState('');
   const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [socialProofOptOut, setSocialProofOptOut] = useState(false);
@@ -126,6 +131,7 @@ export function CheckoutPage() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         paymentMethod,
+        shippingCountry,
         items: summary.items.map((item) => ({
           productId: item.productId,
           variantId: item.variantId,
@@ -152,7 +158,7 @@ export function CheckoutPage() {
     return () => {
       cancelled = true;
     };
-  }, [summary.items, paymentMethod]);
+  }, [summary.items, paymentMethod, shippingCountry]);
 
   const handleCopy = (label: string, value: string) => {
     navigator.clipboard?.writeText(value).catch(() => {});
@@ -188,11 +194,12 @@ export function CheckoutPage() {
           cryptoCurrency: paymentMethod === 'CRYPTO' ? cryptoCurrency : undefined,
           customerName,
           customerEmail,
-          customerPhone: customerPhone || undefined,
+          customerPhone,
           shippingAddressLine1,
           shippingAddressLine2: shippingAddressLine2 || undefined,
           shippingCity,
           shippingPostcode,
+          shippingCountry,
           orderNotes: orderNotes || undefined,
           ageConfirmed: true,
           socialProofOptOut,
@@ -512,11 +519,13 @@ export function CheckoutPage() {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
                   <div className="space-y-1">
                     <label htmlFor="chk-phone" className="block font-semibold text-white/85">
-                      Phone Number (Optional)
+                      Phone Number *
                     </label>
                     <input
                       id="chk-phone"
                       type="tel"
+                      required
+                      minLength={6}
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="+44 7700 900077"
@@ -524,8 +533,29 @@ export function CheckoutPage() {
                     />
                   </div>
                   <div className="space-y-1">
+                    <label htmlFor="chk-country" className="block font-semibold text-white/85">
+                      Country / Destination *
+                    </label>
+                    <select
+                      id="chk-country"
+                      required
+                      value={shippingCountry}
+                      onChange={(e) => setShippingCountry(e.target.value)}
+                      className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white focus:border-[#ffd875] focus:outline-none"
+                    >
+                      {CHECKOUT_COUNTRIES.map((country) => (
+                        <option key={country} value={country}>
+                          {country}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
+                  <div className="space-y-1">
                     <label htmlFor="chk-postcode" className="block font-semibold text-white/85">
-                      UK Postcode *
+                      Postcode / ZIP *
                     </label>
                     <input
                       id="chk-postcode"
@@ -534,35 +564,6 @@ export function CheckoutPage() {
                       onChange={(e) => setShippingPostcode(e.target.value)}
                       placeholder="SW1A 1AA"
                       className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white uppercase focus:border-[#ffd875] focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1 text-xs">
-                  <label htmlFor="chk-addr1" className="block font-semibold text-white/85">
-                    Address Line 1 *
-                  </label>
-                  <input
-                    id="chk-addr1"
-                    required
-                    value={shippingAddressLine1}
-                    onChange={(e) => setShippingAddressLine1(e.target.value)}
-                    placeholder="Street address"
-                    className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white focus:border-[#ffd875] focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-xs">
-                  <div className="space-y-1">
-                    <label htmlFor="chk-addr2" className="block font-semibold text-white/85">
-                      Address Line 2 (Optional)
-                    </label>
-                    <input
-                      id="chk-addr2"
-                      value={shippingAddressLine2}
-                      onChange={(e) => setShippingAddressLine2(e.target.value)}
-                      placeholder="Flat, suite, unit"
-                      className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white focus:border-[#ffd875] focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
@@ -581,6 +582,33 @@ export function CheckoutPage() {
                 </div>
 
                 <div className="space-y-1 text-xs">
+                  <label htmlFor="chk-addr1" className="block font-semibold text-white/85">
+                    Address Line 1 *
+                  </label>
+                  <input
+                    id="chk-addr1"
+                    required
+                    value={shippingAddressLine1}
+                    onChange={(e) => setShippingAddressLine1(e.target.value)}
+                    placeholder="Street address"
+                    className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white focus:border-[#ffd875] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1 text-xs">
+                  <label htmlFor="chk-addr2" className="block font-semibold text-white/85">
+                    Address Line 2 (Optional)
+                  </label>
+                  <input
+                    id="chk-addr2"
+                    value={shippingAddressLine2}
+                    onChange={(e) => setShippingAddressLine2(e.target.value)}
+                    placeholder="Flat, suite, unit"
+                    className="min-h-[44px] w-full rounded-xl border border-white/20 bg-black px-3.5 text-sm text-white focus:border-[#ffd875] focus:outline-none"
+                  />
+                </div>
+
+                <div className="space-y-1 text-xs">
                   <label htmlFor="chk-notes" className="block font-semibold text-white/85">
                     Delivery Notes (Optional)
                   </label>
@@ -594,9 +622,50 @@ export function CheckoutPage() {
                 </div>
               </div>
 
+              {/* 2. Shipping Method */}
+              {(() => {
+                const afterDiscount = quote
+                  ? quote.subtotalMinorUnits - quote.bundleDiscountMinorUnits
+                  : Math.round(summary.subtotal * 100);
+                const shippingOption = resolveShippingOption(shippingCountry, afterDiscount);
+                return (
+                  <div className="rounded-2xl border border-white/12 bg-[#0f0f0f] p-6 space-y-3">
+                    <div>
+                      <h2 className="font-anton text-xl text-white">2. Shipping Method</h2>
+                      <p className="mt-1 text-xs text-white/65">
+                        Showing shipping option for <strong className="text-white">{shippingCountry}</strong>.
+                      </p>
+                    </div>
+                    <div className="flex items-start justify-between gap-3 rounded-2xl border border-[#ffd875] bg-[#1a160c] p-4">
+                      <div className="flex items-start gap-3">
+                        <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-[#ffd875]">
+                          <span className="h-2 w-2 rounded-full bg-[#ffd875]" />
+                        </span>
+                        {shippingOption.zone === 'UK' ? (
+                          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#ffd875]" aria-hidden="true" />
+                        ) : shippingOption.zone === 'EU' ? (
+                          <Globe className="mt-0.5 h-5 w-5 shrink-0 text-[#ffd875]" aria-hidden="true" />
+                        ) : (
+                          <Plane className="mt-0.5 h-5 w-5 shrink-0 text-[#ffd875]" aria-hidden="true" />
+                        )}
+                        <div>
+                          <p className="text-sm font-bold text-white">{shippingOption.title}</p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-white/65">
+                            {shippingOption.description}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="shrink-0 rounded-full border border-white/15 bg-black px-3 py-1 font-mono text-xs font-bold text-[#ffd875]">
+                        {shippingOption.isFree ? 'FREE' : formatMinorGBP(shippingOption.effectiveMinorUnits)}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Manual Payment Method Selector */}
               <div className="rounded-2xl border border-white/12 bg-[#0f0f0f] p-6 space-y-4">
-                <h2 className="font-anton text-xl text-white">2. Payment Method</h2>
+                <h2 className="font-anton text-xl text-white">3. Payment Method</h2>
 
                 {/* Crypto Option (All amounts + 5% discount) */}
                 <div
@@ -805,7 +874,12 @@ export function CheckoutPage() {
                     </div>
                   ) : null}
                   <div className="flex justify-between text-white/75">
-                    <dt>UK Delivery (Free £60+)</dt>
+                    <dt>
+                      {resolveShippingOption(
+                        shippingCountry,
+                        quote.subtotalMinorUnits - quote.bundleDiscountMinorUnits
+                      ).title}
+                    </dt>
                     <dd className="font-mono tabular-nums">
                       {quote.shippingMinorUnits === 0
                         ? 'FREE'

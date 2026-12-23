@@ -257,7 +257,7 @@ export function HomePage() {
               className="inline-flex items-center gap-1.5 hover:text-[#ffd875]"
             >
               <Truck className="h-3.5 w-3.5 text-[#ffd875]" aria-hidden="true" />
-              <span>Free UK shipping on £60+</span>
+              <span>Free UK shipping on £300+</span>
             </Link>
             <Link
               to="/pages/coas"

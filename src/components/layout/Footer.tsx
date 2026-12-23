@@ -97,7 +97,7 @@ export function Footer() {
                 />
               </div>
               <p className="text-xs leading-relaxed text-white/60">
-                Free UK delivery on eligible orders of £60+. Read all product labels and Certificates of Analysis prior to use.
+                Free UK delivery on eligible orders of £300+. Read all product labels and Certificates of Analysis prior to use.
               </p>
               <Link
                 to="/pages/coas"

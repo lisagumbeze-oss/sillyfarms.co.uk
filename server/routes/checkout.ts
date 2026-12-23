@@ -24,6 +24,7 @@ const quoteItemSchema = z.object({
 
 const quoteRequestSchema = z.object({
   paymentMethod: z.enum(['BANK_TRANSFER', 'CRYPTO']).default('CRYPTO'),
+  shippingCountry: z.string().trim().min(2).max(64).optional().default('United Kingdom'),
   items: z.array(quoteItemSchema).min(1).max(150),
 });
 
@@ -33,11 +34,12 @@ const createOrderSchema = z.object({
   cryptoCurrency: z.enum(['BTC', 'ETH', 'USDT', 'USDC']).optional(),
   customerName: z.string().trim().min(2).max(160),
   customerEmail: z.string().trim().email().max(255),
-  customerPhone: z.string().trim().max(40).optional(),
+  customerPhone: z.string().trim().min(6, 'Phone number is required.').max(40),
   shippingAddressLine1: z.string().trim().min(3).max(255),
   shippingAddressLine2: z.string().trim().max(255).optional(),
   shippingCity: z.string().trim().min(2).max(120),
-  shippingPostcode: z.string().trim().min(4).max(32),
+  shippingPostcode: z.string().trim().min(3).max(32),
+  shippingCountry: z.string().trim().min(2).max(64).optional().default('United Kingdom'),
   orderNotes: z.string().trim().max(1000).optional(),
   ageConfirmed: z.literal(true),
   socialProofOptOut: z.boolean().optional(),
@@ -88,7 +90,8 @@ checkoutRouter.post('/quote', async (req, res, next) => {
 
     const quote = await calculateManualCheckoutQuote(
       parsed.data.items,
-      parsed.data.paymentMethod
+      parsed.data.paymentMethod,
+      parsed.data.shippingCountry
     );
     res.json({ quote });
   } catch (err) {

@@ -279,7 +279,7 @@ export function HowToPayCryptoPage() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <ShieldCheck className="h-4 w-4 text-[#ffd875]" aria-hidden="true" />
-            Minimum Order £100 · Free UK Delivery £60+
+            Minimum Order £100 · Free UK Delivery £300+
           </span>
         </div>
       </Container>

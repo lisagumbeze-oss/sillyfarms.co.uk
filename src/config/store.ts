@@ -30,7 +30,7 @@ export const STORE_CONFIG = {
       secondaryCtaLabel: 'Shop singles',
       secondaryCtaTo: '/collections/all',
       previewFootnote:
-        'Lab-tested formulations · Free UK shipping on £60+ · Adults 18+ only.',
+        'Lab-tested formulations · Free UK shipping on £300+ · Adults 18+ only.',
     },
     collectionsSection: {
       kicker: 'Shop by category',
@@ -84,7 +84,7 @@ export const STORE_CONFIG = {
           index: '04',
           title: 'UK Pricing & Delivery',
           description:
-            'Clear GBP (£) retail pricing with free UK shipping on orders over £60 and fast 1–3 business day processing.',
+            'Clear GBP (£) retail pricing with free UK shipping on orders over £300 and fast 1–3 business day processing.',
         },
       ],
     },
@@ -104,7 +104,7 @@ export const STORE_CONFIG = {
       blurb:
         'TASTE THE DIFFERENCE — Premium mushroom chocolate bars, gummies, Silly Tabs, and apparel for the United Kingdom.',
       ukNote:
-        'UK shipping available · Free delivery on £60+ · Adults 18+ only. The statements made regarding these products have not been evaluated by UK or international medical authorities.',
+        'UK shipping available · Free delivery on £300+ · Adults 18+ only. The statements made regarding these products have not been evaluated by UK or international medical authorities.',
     },
   },
 } as const;

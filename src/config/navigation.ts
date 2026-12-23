@@ -10,7 +10,7 @@ export interface FooterLinkGroup {
 
 export const ANNOUNCEMENT_CONFIG = {
   id: 'uk-bundle-shipping-v1',
-  message: 'Free UK shipping on £60+ · Buy 4, get 1 free · Buy 7, get 3 free',
+  message: 'Free UK shipping on £300+ · Buy 4, get 1 free · Buy 7, get 3 free',
   ctaLabel: 'Build your bundle',
   ctaTo: '/#mix-bundle',
 } as const;
