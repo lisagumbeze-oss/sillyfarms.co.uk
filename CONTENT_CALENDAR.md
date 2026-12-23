@@ -1,15 +1,15 @@
 # Silly Farms UK — 12-Week Auto-Blog Content Calendar
 
-Updated: 2026-12-23T03:35:44.363Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
+Updated: 2026-12-23T16:13:19.533Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
 
 | Week | Publish Date | Title | Keyword | Type | Target Page | Status |
 |---|---|---|---|---|---|---|
 | W1 | 2026-12-28 | Silly Farms: How to Choose & Order in the UK | `silly farms` | buying-guide | `/` | **published** |
 | W1 | 2026-12-30 | Silly Farms Mushroom Chocolate: How to Choose & Order in the UK | `silly farms mushroom chocolate` | buying-guide | `/collections/silly-bars` | **published** |
 | W1 | 2027-01-01 | Silly Farms Dubai Chocolate: How to Choose & Order in the UK | `silly farms dubai chocolate` | buying-guide | `/products/dubai-chocolate` | **published** |
-| W2 | 2027-01-04 | Silly Farms Mushroom Gummies: How to Choose & Order in the UK | `silly farms mushroom gummies` | buying-guide | `/collections/gummies` | **queued** |
-| W2 | 2027-01-06 | Silly Tabs: How to Choose & Order in the UK | `silly tabs` | buying-guide | `/collections/silly-tabs` | **queued** |
-| W2 | 2027-01-08 | Mushroom Gummy Side Effects: How to Choose & Order in the UK | `mushroom gummy side effects` | buying-guide | `/pages/coas` | **queued** |
+| W2 | 2027-01-04 | Silly Farms Mushroom Gummies: How to Choose & Order in the UK | `silly farms mushroom gummies` | buying-guide | `/collections/gummies` | **published** |
+| W2 | 2027-01-06 | Silly Tabs: How to Choose & Order in the UK | `silly tabs` | buying-guide | `/collections/silly-tabs` | **published** |
+| W2 | 2027-01-08 | Mushroom Gummy Side Effects: How to Choose & Order in the UK | `mushroom gummy side effects` | buying-guide | `/pages/coas` | **published** |
 | W3 | 2027-01-11 | Popmint: How to Choose & Order in the UK | `popmint` | buying-guide | `/products/popmint` | **queued** |
 | W3 | 2027-01-13 | Buttercup Cups: How to Choose & Order in the UK | `buttercup cups` | buying-guide | `/products/buttercup` | **queued** |
 | W3 | 2027-01-15 | Wholesale Mushroom Chocolate: How to Choose & Order in the UK | `wholesale mushroom chocolate` | buying-guide | `/wholesale` | **queued** |
