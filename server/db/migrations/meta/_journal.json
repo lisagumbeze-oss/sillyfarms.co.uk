@@ -64,6 +64,13 @@
       "when": 1797300000000,
       "tag": "0008_social_proof_opt_out",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797310000000,
+      "tag": "0009_price_adjustments",
+      "breakpoints": true
     }
   ]
 }

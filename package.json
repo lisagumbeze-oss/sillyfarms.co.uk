@@ -14,6 +14,9 @@
     "db:migrate": "tsx server/db/migrate.ts",
     "db:bootstrap-admin": "tsx server/db/bootstrapAdmin.ts",
     "db:import-reference": "tsx server/db/importReferenceStorefront.ts",
+    "prices:dry-run": "tsx server/scripts/priceCut.ts dry-run",
+    "prices:apply": "tsx server/scripts/priceCut.ts apply",
+    "prices:rollback": "tsx server/scripts/priceCut.ts rollback",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {

@@ -1,0 +1,25 @@
+{
+  "mode": "permanent",
+  "minPercent": 10,
+  "maxPercent": 15,
+  "stepPercent": 0.5,
+  "distribution": "uniform",
+  "seed": "sf-uk-cut-20261223-a9f4c2",
+  "marginFloorPercent": 10,
+  "rounding": {
+    "strategy": "storeDefault",
+    "endings": [".99"],
+    "increment": 0
+  },
+  "onSaleProducts": "adjustBoth",
+  "groupBy": "productSlug",
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "minimumPriceMinorUnits": 100,
+  "showPriceDropBadge": false,
+  "showStrikethrough": false,
+  "scheduled": {
+    "start": null,
+    "end": null
+  }
+}

@@ -13,3 +13,4 @@ export * from './rateLimits.ts';
 export * from './catalogueImport.ts';
 export * from './media.ts';
 export * from './orders.ts';
+export * from './priceAdjustments.ts';
