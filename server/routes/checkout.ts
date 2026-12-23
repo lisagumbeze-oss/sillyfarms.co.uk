@@ -19,12 +19,12 @@ export const checkoutRouter = Router();
 const quoteItemSchema = z.object({
   productId: z.string().uuid(),
   variantId: z.string().uuid(),
-  quantity: z.number().int().min(1).max(20),
+  quantity: z.number().int().min(1).max(500),
 });
 
 const quoteRequestSchema = z.object({
   paymentMethod: z.enum(['BANK_TRANSFER', 'CRYPTO']).default('CRYPTO'),
-  items: z.array(quoteItemSchema).min(1).max(40),
+  items: z.array(quoteItemSchema).min(1).max(150),
 });
 
 const createOrderSchema = z.object({
@@ -41,7 +41,7 @@ const createOrderSchema = z.object({
   orderNotes: z.string().trim().max(1000).optional(),
   ageConfirmed: z.literal(true),
   socialProofOptOut: z.boolean().optional(),
-  items: z.array(quoteItemSchema).min(1).max(40),
+  items: z.array(quoteItemSchema).min(1).max(150),
 });
 
 const paymentProofSchema = z.object({

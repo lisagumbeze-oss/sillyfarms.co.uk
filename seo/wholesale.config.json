@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "moq": 6,
+  "tierCountingMode": "wholeCart",
+  "stackWithSaleOrBundles": false,
+  "freeShippingMinUnits": 25,
+  "tiers": [
+    { "id": "retail", "label": "Retail", "minQty": 1, "maxQty": 5, "discountPercent": 0 },
+    { "id": "bulk-1", "label": "Bulk 1", "minQty": 6, "maxQty": 11, "discountPercent": 10 },
+    { "id": "bulk-2", "label": "Bulk 2", "minQty": 12, "maxQty": 24, "discountPercent": 15 },
+    { "id": "bulk-3", "label": "Bulk 3", "minQty": 25, "maxQty": 49, "discountPercent": 20, "badge": "Most popular" },
+    { "id": "bulk-4", "label": "Bulk 4", "minQty": 50, "maxQty": 99, "discountPercent": 25 },
+    { "id": "bulk-5", "label": "Bulk 5", "minQty": 100, "maxQty": null, "discountPercent": 30, "badge": "Best value" }
+  ],
+  "excludedCategories": [],
+  "excludedSlugs": [],
+  "invoice": {
+    "enabled": true,
+    "prefix": "PI",
+    "validDays": 7,
+    "paperSize": "A4",
+    "sellerName": "Silly Farms UK",
+    "sellerEmail": "info@sillyfarms.co.uk",
+    "sellerWebsite": "https://sillyfarms.co.uk",
+    "whatsappUrl": "https://wa.me/447456046099",
+    "terms": "Proforma invoice valid for 7 days. Stock is subject to availability at checkout. This is a price quote and not a receipt or tax invoice."
+  }
+}

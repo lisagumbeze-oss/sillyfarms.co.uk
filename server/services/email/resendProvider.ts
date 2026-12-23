@@ -51,6 +51,13 @@ export class ResendEmailProvider implements EmailProvider {
           html: request.html,
           text: request.text,
           tags: request.tags ? [...request.tags] : undefined,
+          attachments: request.attachments
+            ? request.attachments.map((att) => ({
+                filename: att.filename,
+                content: att.content,
+                contentType: att.contentType,
+              }))
+            : undefined,
         },
         {
           idempotencyKey: request.idempotencyKey,

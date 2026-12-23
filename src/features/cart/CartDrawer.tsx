@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
+import { getActiveTierForQuantity, getNextTier } from '../../config/wholesale.ts';
 import { formatGBP } from '../../utils/currency.ts';
 import { useCart } from './CartContext.tsx';
 
@@ -131,6 +132,34 @@ export function CartDrawer() {
                   Clear bag
                 </button>
               </div>
+
+              {(() => {
+                const activeTier = getActiveTierForQuantity(summary.totalQuantity);
+                const next = getNextTier(summary.totalQuantity);
+                return (
+                  <div className="rounded-xl border border-[#ffd875]/30 bg-[#ffd875]/10 px-3.5 py-2.5 text-xs text-white/85">
+                    {activeTier.discountPercent > 0 ? (
+                      <span className="font-semibold text-[#ffd875]">
+                        Wholesale {activeTier.label} ({activeTier.discountPercent}% off) unlocked!{' '}
+                      </span>
+                    ) : null}
+                    {next ? (
+                      <span>
+                        Add <strong>{next.unitsNeeded}</strong> more unit
+                        {next.unitsNeeded === 1 ? '' : 's'} to unlock{' '}
+                        <Link
+                          to="/wholesale"
+                          onClick={closeDrawer}
+                          className="font-semibold text-[#ffd875] underline"
+                        >
+                          {next.nextTier.label} ({next.nextTier.discountPercent}% off)
+                        </Link>
+                        .
+                      </span>
+                    ) : null}
+                  </div>
+                );
+              })()}
 
               <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-[#121212] px-4">
                 {summary.items.map((item) => (

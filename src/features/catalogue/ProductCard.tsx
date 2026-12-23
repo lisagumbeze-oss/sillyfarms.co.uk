@@ -1,6 +1,7 @@
 import { ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
+import { DEFAULT_WHOLESALE_CONFIG, isWholesaleEligible } from '../../config/wholesale.ts';
 import { REFERENCE_FLAVOR_META } from '../../data/referenceContent.ts';
 import { useCart } from '../cart/CartContext.tsx';
 import type { Product } from '../../types/product.ts';
@@ -90,6 +91,13 @@ export function ProductCard({ product, compactMobile = false }: ProductCardProps
           >
             {product.shortSummary}
           </p>
+
+          {isWholesaleEligible({ slug: product.slug, category: product.category }) ? (
+            <span className="mt-2 inline-block rounded-full border border-[#ffd875]/30 bg-[#ffd875]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#ffd875]">
+              Buy {DEFAULT_WHOLESALE_CONFIG.moq}+ · Save up to{' '}
+              {Math.max(...DEFAULT_WHOLESALE_CONFIG.tiers.map((t) => t.discountPercent))}%
+            </span>
+          ) : null}
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3.5">

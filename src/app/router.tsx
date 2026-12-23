@@ -19,6 +19,7 @@ const NotFoundPage = lazy(() => import('../pages/NotFoundPage.tsx').then((m) => 
 const PolicyPage = lazy(() => import('../pages/PolicyPage.tsx').then((m) => ({ default: m.PolicyPage })));
 const ProductPage = lazy(() => import('../pages/ProductPage.tsx').then((m) => ({ default: m.ProductPage })));
 const SearchPage = lazy(() => import('../pages/SearchPage.tsx').then((m) => ({ default: m.SearchPage })));
+const WholesalePage = lazy(() => import('../pages/WholesalePage.tsx').then((m) => ({ default: m.WholesalePage })));
 
 // Lazy-load all Admin pages so shoppers never download the Admin bundle
 const AdminAuditLogsPage = lazy(() => import('../pages/admin/AdminAuditLogsPage.tsx').then((m) => ({ default: m.AdminAuditLogsPage })));
@@ -97,6 +98,7 @@ function StorefrontRoutes() {
             <Route path="/how-to-pay-with-crypto" element={<HowToPayCryptoPage />} />
             <Route path="/how-to-pay-with-moonpay" element={<HowToPayCryptoPage />} />
             <Route path="/buy-crypto" element={<HowToPayCryptoPage />} />
+            <Route path="/wholesale" element={<WholesalePage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route

@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck, SlidersHorizontal, X } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
+import { DEFAULT_WHOLESALE_CONFIG } from '../config/wholesale.ts';
 import { EmptyState } from '../components/ui/EmptyState.tsx';
 import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { ProductGridSkeleton } from '../components/ui/Skeleton.tsx';
@@ -372,6 +373,21 @@ export function CollectionPage() {
               </button>
             );
           })}
+        </div>
+
+        {/* Wholesale Banner Strip */}
+        <div className="flex flex-col gap-3 rounded-2xl border border-[#ffd875]/30 bg-[#ffd875]/10 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs sm:text-sm text-white/90">
+            <strong className="text-[#ffd875]">Buying in bulk?</strong> Mix &amp; match{' '}
+            {DEFAULT_WHOLESALE_CONFIG.moq}+ units and save up to{' '}
+            {Math.max(...DEFAULT_WHOLESALE_CONFIG.tiers.map((t) => t.discountPercent))}% per unit with instant Proforma PDF invoices.
+          </p>
+          <Link
+            to="/wholesale"
+            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#ffd875] underline underline-offset-4 hover:text-[#ffe59c]"
+          >
+            <span>See wholesale pricing →</span>
+          </Link>
         </div>
 
         {/* Main 2-Column Layout (Desktop Sidebar + Product Grid) */}

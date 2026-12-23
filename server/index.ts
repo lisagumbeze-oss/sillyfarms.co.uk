@@ -11,6 +11,7 @@ import { seoRouter } from './routes/seo.ts';
 import { socialProofRouter } from './routes/socialProof.ts';
 import { storeRouter } from './routes/store.ts';
 import { webhooksRouter } from './routes/webhooks.ts';
+import { wholesaleRouter } from './routes/wholesale.ts';
 
 export function createApiApp(): express.Express {
   const app = express();
@@ -40,6 +41,7 @@ export function createApiApp(): express.Express {
   app.use('/api/admin', adminRouter);
   app.use('/api/media', mediaRouter);
   app.use('/api/checkout', checkoutRouter);
+  app.use('/api/wholesale', wholesaleRouter);
   app.use('/api', socialProofRouter);
   app.use('/api', storeRouter);
   app.use('/api', catalogueRouter);

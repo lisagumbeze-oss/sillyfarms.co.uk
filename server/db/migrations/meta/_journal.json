@@ -71,6 +71,13 @@
       "when": 1797310000000,
       "tag": "0009_price_adjustments",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797320000000,
+      "tag": "0010_wholesale_invoices",
+      "breakpoints": true
     }
   ]
 }

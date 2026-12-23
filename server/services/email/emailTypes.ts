@@ -13,7 +13,10 @@ export type ActiveEmailTemplateName =
   | 'email_verification'
   | 'supplier_documentation_notification'
   | 'compliance_review_notification'
-  | 'system_admin_notification';
+  | 'system_admin_notification'
+  | 'wholesale_invoice'
+  | 'wholesale_lead'
+  | 'wholesale_inquiry';
 
 export type FutureOrderTemplateName =
   | 'order_confirmation'
@@ -39,6 +42,11 @@ export interface EmailDispatchRequest {
   readonly html: string;
   readonly text: string;
   readonly tags?: readonly { name: string; value: string }[];
+  readonly attachments?: readonly {
+    readonly filename: string;
+    readonly content: Buffer;
+    readonly contentType?: string;
+  }[];
 }
 
 export interface EmailProviderSendResult {

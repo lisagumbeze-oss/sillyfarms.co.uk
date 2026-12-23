@@ -38,6 +38,7 @@ import {
   getSocialProofFeed,
   loadSocialProofConfig,
 } from '../services/socialProofService.ts';
+import { listWholesaleInvoices } from '../services/wholesaleService.ts';
 import {
   getComplianceDossier,
   getPrivateDocumentForDownload,
@@ -1459,6 +1460,15 @@ adminRouter.get('/social-proof', async (_req, res, next) => {
   }
 });
 
+adminRouter.get('/wholesale-invoices', async (_req, res, next) => {
+  try {
+    const items = await listWholesaleInvoices(50);
+    res.json({ items });
+  } catch (err) {
+    next(err);
+  }
+});
+
 const updatePaymentSettingsSchema = z.object({
   bankTransferEnabled: z.boolean().optional(),
   bankMinOrderMinorUnits: z.number().int().min(0).max(500000).optional(),
@@ -1519,6 +1529,15 @@ adminRouter.get('/social-proof', async (_req, res, next) => {
       counters: getSocialProofEventCounters(),
       previewItems: feed.items.slice(0, 6),
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+adminRouter.get('/wholesale-invoices', async (_req, res, next) => {
+  try {
+    const items = await listWholesaleInvoices(50);
+    res.json({ items });
   } catch (err) {
     next(err);
   }

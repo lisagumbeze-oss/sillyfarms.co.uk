@@ -11,6 +11,10 @@ import {
 } from '../schema/orders.ts';
 import { productCollections, products } from '../schema/products.ts';
 import { productVariants } from '../schema/variants.ts';
+import {
+  calculateWholesaleBasketSummary,
+  DEFAULT_WHOLESALE_CONFIG,
+} from '../../../src/config/wholesale.ts';
 import { appendAuditLog } from './adminRepository.ts';
 
 export type ManualPaymentMethod = 'BANK_TRANSFER' | 'CRYPTO';
@@ -226,10 +230,10 @@ export async function calculateManualCheckoutQuote(
   // Merge duplicate variants
   const qtyByVariant = new Map<string, { productId: string; variantId: string; quantity: number }>();
   for (const item of rawItems) {
-    const safeQty = Math.max(1, Math.min(20, Math.floor(item.quantity)));
+    const safeQty = Math.max(1, Math.min(500, Math.floor(item.quantity)));
     const existing = qtyByVariant.get(item.variantId);
     if (existing) {
-      existing.quantity = Math.min(20, existing.quantity + safeQty);
+      existing.quantity = Math.min(500, existing.quantity + safeQty);
     } else {
       qtyByVariant.set(item.variantId, {
         productId: item.productId,
@@ -307,9 +311,33 @@ export async function calculateManualCheckoutQuote(
     }
   }
 
-  const afterBundleMinor = Math.max(0, subtotalMinorUnits - bundleDiscountMinorUnits);
+  const wholesaleSummary = calculateWholesaleBasketSummary(
+    items.map((i) => ({
+      productId: i.productId,
+      productSlug: i.productSlug,
+      productName: i.productName,
+      category: prodById.get(i.productId)?.category ?? i.collectionSlug,
+      variantId: i.variantId,
+      variantTitle: i.variantTitle,
+      sku: i.sku,
+      basePriceMinorUnits: i.unitPriceMinorUnits,
+      quantity: i.quantity,
+    })),
+    DEFAULT_WHOLESALE_CONFIG
+  );
+
+  // Never double-stack retail bundle discounts and wholesale tier discounts: apply the single best discount
+  const appliedDiscountMinorUnits = Math.max(
+    bundleDiscountMinorUnits,
+    wholesaleSummary.totalSavingsMinorUnits
+  );
+
+  const afterBundleMinor = Math.max(0, subtotalMinorUnits - appliedDiscountMinorUnits);
   const shippingMinorUnits =
-    afterBundleMinor >= FREE_UK_SHIPPING_THRESHOLD_MINOR ? 0 : STANDARD_UK_SHIPPING_MINOR;
+    wholesaleSummary.totalUnits >= DEFAULT_WHOLESALE_CONFIG.freeShippingMinUnits ||
+    afterBundleMinor >= FREE_UK_SHIPPING_THRESHOLD_MINOR
+      ? 0
+      : STANDARD_UK_SHIPPING_MINOR;
   const preCryptoTotalMinorUnits = afterBundleMinor + shippingMinorUnits;
 
   const cryptoDiscountMinorUnits =
@@ -327,7 +355,7 @@ export async function calculateManualCheckoutQuote(
   return {
     items,
     subtotalMinorUnits,
-    bundleDiscountMinorUnits,
+    bundleDiscountMinorUnits: appliedDiscountMinorUnits,
     cryptoDiscountMinorUnits,
     shippingMinorUnits,
     totalMinorUnits,

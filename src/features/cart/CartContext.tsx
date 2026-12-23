@@ -13,6 +13,9 @@ interface CartContextValue {
   isCheckingGuard: boolean;
   addItem: (product: Product, variant?: ProductVariant, quantity?: number) => void;
   addBundleItems: (entries: readonly { product: Product; quantity: number }[]) => void;
+  addWholesaleLines: (
+    entries: readonly { product: Product; variant?: ProductVariant; quantity: number }[]
+  ) => void;
   updatePreviewQuantity: (variantId: string, delta: number) => void;
   removePreviewItem: (variantId: string) => void;
   clearPreviewBasket: () => void;
@@ -56,14 +59,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const targetVariant = variant ?? product.variants[0];
       if (!targetVariant) return;
       const primaryImg = product.images.find((i) => i.isPrimary) ?? product.images[0];
-      const safeQty = Math.max(1, Math.min(20, quantity));
+      const safeQty = Math.max(1, Math.min(500, quantity));
 
       setItems((prev) => {
         const existing = prev.find((i) => i.variantId === targetVariant.id);
         if (existing) {
           return prev.map((i) =>
             i.variantId === targetVariant.id
-              ? { ...i, quantity: Math.min(20, i.quantity + safeQty) }
+              ? { ...i, quantity: Math.min(500, i.quantity + safeQty) }
               : i
           );
         }
@@ -103,7 +106,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (existingIdx >= 0) {
             next[existingIdx] = {
               ...next[existingIdx],
-              quantity: Math.min(20, next[existingIdx].quantity + entry.quantity),
+              quantity: Math.min(500, next[existingIdx].quantity + entry.quantity),
             };
           } else {
             next.push({
@@ -115,7 +118,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               sku: v.sku,
               unitPrice: v.price,
               currency: 'GBP',
-              quantity: Math.min(20, entry.quantity),
+              quantity: Math.min(500, entry.quantity),
               imageUrl: img?.url ?? '',
               imageAlt: img?.alt ?? entry.product.name,
               isPreviewReservationOnly: true,
@@ -130,12 +133,51 @@ export function CartProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const addWholesaleLines = useCallback(
+    (entries: readonly { product: Product; variant?: ProductVariant; quantity: number }[]) => {
+      setItems((prev) => {
+        const next = [...prev];
+        for (const entry of entries) {
+          const v = entry.variant ?? entry.product.variants[0];
+          if (!v || entry.quantity <= 0) continue;
+          const img = entry.product.images.find((i) => i.isPrimary) ?? entry.product.images[0];
+          const existingIdx = next.findIndex((i) => i.variantId === v.id);
+          const safeQty = Math.min(500, Math.max(1, Math.floor(entry.quantity)));
+          if (existingIdx >= 0) {
+            next[existingIdx] = {
+              ...next[existingIdx],
+              quantity: safeQty,
+            };
+          } else {
+            next.push({
+              productId: entry.product.id,
+              productSlug: entry.product.slug,
+              productName: entry.product.name,
+              variantId: v.id,
+              variantTitle: v.title,
+              sku: v.sku,
+              unitPrice: v.price,
+              currency: 'GBP',
+              quantity: safeQty,
+              imageUrl: img?.url ?? '',
+              imageAlt: img?.alt ?? entry.product.name,
+              isPreviewReservationOnly: true,
+            });
+          }
+        }
+        return next;
+      });
+      setLastGuardResult(null);
+    },
+    []
+  );
+
   const updatePreviewQuantity = useCallback((variantId: string, delta: number) => {
     setItems((prev) =>
       prev
         .map((item) =>
           item.variantId === variantId
-            ? { ...item, quantity: Math.max(0, Math.min(20, item.quantity + delta)) }
+            ? { ...item, quantity: Math.max(0, Math.min(500, item.quantity + delta)) }
             : item
         )
         .filter((item) => item.quantity > 0)
@@ -189,6 +231,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     isCheckingGuard,
     addItem,
     addBundleItems,
+    addWholesaleLines,
     updatePreviewQuantity,
     removePreviewItem,
     clearPreviewBasket,

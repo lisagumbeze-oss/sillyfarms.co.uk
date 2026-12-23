@@ -17,6 +17,12 @@ import { Container } from '../components/ui/Container.tsx';
 import { EmptyState } from '../components/ui/EmptyState.tsx';
 import { MediaFrame } from '../components/ui/MediaFrame.tsx';
 import { Skeleton } from '../components/ui/Skeleton.tsx';
+import {
+  DEFAULT_WHOLESALE_CONFIG,
+  getTiers,
+  getUnitPriceMinorUnits,
+  isWholesaleEligible,
+} from '../config/wholesale.ts';
 import { REFERENCE_FLAVOR_META } from '../data/referenceContent.ts';
 import { useCart } from '../features/cart/CartContext.tsx';
 import { ProductCard } from '../features/catalogue/ProductCard.tsx';
@@ -580,6 +586,52 @@ export function ProductPage() {
                   <p className="rounded-xl border border-[#ffd875]/30 bg-[#ffd875]/10 px-3.5 py-2.5 text-xs font-medium text-[#ffd875]">
                     Bundle Offer: Buy 4, get 1 free · Buy 7, get 3 free within {product.category}.
                   </p>
+                ) : null}
+
+                {selectedVariant &&
+                isWholesaleEligible({ slug: product.slug, category: product.category }) ? (
+                  <div className="rounded-xl border border-white/12 bg-black/50 p-3.5 space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-white">Wholesale Tier Pricing</span>
+                      <Link
+                        to="/wholesale"
+                        className="font-semibold text-[#ffd875] hover:underline"
+                      >
+                        Bulk Builder →
+                      </Link>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5 text-[11px] sm:grid-cols-3">
+                      {getTiers({ slug: product.slug, category: product.category }, DEFAULT_WHOLESALE_CONFIG)
+                        .filter((t) => t.discountPercent > 0)
+                        .map((tier) => {
+                          const baseMinor =
+                            typeof selectedVariant.priceMinorUnits === 'number' &&
+                            Number.isInteger(selectedVariant.priceMinorUnits)
+                              ? selectedVariant.priceMinorUnits
+                              : Math.round(selectedVariant.price * 100);
+                          const tierUnit = getUnitPriceMinorUnits(baseMinor, tier.minQty);
+                          return (
+                            <div
+                              key={tier.id}
+                              className="rounded-lg border border-white/10 bg-[#0d0d0d] px-2.5 py-1.5"
+                            >
+                              <p className="font-mono text-[10px] text-white/60">
+                                {tier.maxQty === null ? `${tier.minQty}+` : `${tier.minQty}–${tier.maxQty}`} units
+                              </p>
+                              <p className="font-semibold text-[#ffd875] tabular-nums">
+                                {formatMinorGBP(tierUnit)} ({tier.discountPercent}% off)
+                              </p>
+                            </div>
+                          );
+                        })}
+                    </div>
+                    <Link
+                      to="/wholesale#wholesale-inquiry"
+                      className="inline-block text-[11px] text-white/60 underline hover:text-[#ffd875]"
+                    >
+                      Request custom quote for 500+ units →
+                    </Link>
+                  </div>
                 ) : null}
 
                 <Button
