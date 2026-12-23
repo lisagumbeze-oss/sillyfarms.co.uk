@@ -14,6 +14,7 @@ const CheckoutPage = lazy(() => import('../pages/CheckoutPage.tsx').then((m) => 
 const CoasPage = lazy(() => import('../pages/CoasPage.tsx').then((m) => ({ default: m.CoasPage })));
 const CollectionPage = lazy(() => import('../pages/CollectionPage.tsx').then((m) => ({ default: m.CollectionPage })));
 const ContactPage = lazy(() => import('../pages/ContactPage.tsx').then((m) => ({ default: m.ContactPage })));
+const DealsPage = lazy(() => import('../pages/DealsPage.tsx').then((m) => ({ default: m.DealsPage })));
 const HowToPayCryptoPage = lazy(() => import('../pages/HowToPayCryptoPage.tsx').then((m) => ({ default: m.HowToPayCryptoPage })));
 const NotFoundPage = lazy(() => import('../pages/NotFoundPage.tsx').then((m) => ({ default: m.NotFoundPage })));
 const PolicyPage = lazy(() => import('../pages/PolicyPage.tsx').then((m) => ({ default: m.PolicyPage })));
@@ -99,6 +100,9 @@ function StorefrontRoutes() {
             <Route path="/how-to-pay-with-moonpay" element={<HowToPayCryptoPage />} />
             <Route path="/buy-crypto" element={<HowToPayCryptoPage />} />
             <Route path="/wholesale" element={<WholesalePage />} />
+            <Route path="/deals" element={<DealsPage />} />
+            <Route path="/christmas-sale" element={<Navigate to="/deals" replace />} />
+            <Route path="/winter-sale" element={<Navigate to="/deals" replace />} />
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/search" element={<SearchPage />} />
             <Route

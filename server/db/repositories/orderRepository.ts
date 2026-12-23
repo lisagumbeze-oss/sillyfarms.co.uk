@@ -20,6 +20,10 @@ import {
   resolveShippingOption,
   UK_SHIPPING_MINOR,
 } from '../../../src/config/shipping.ts';
+import {
+  calculateSeasonalPromoDiscount,
+  DEFAULT_SEASONAL_PROMO,
+} from '../../../src/config/seasonalPromo.ts';
 import { appendAuditLog } from './adminRepository.ts';
 
 export type ManualPaymentMethod = 'BANK_TRANSFER' | 'CRYPTO';
@@ -46,6 +50,7 @@ export interface CheckoutQuoteResult {
   readonly items: OrderItemSnapshot[];
   readonly subtotalMinorUnits: number;
   readonly bundleDiscountMinorUnits: number;
+  readonly appliedPromoLabel: string | null;
   readonly cryptoDiscountMinorUnits: number;
   readonly shippingMinorUnits: number;
   readonly totalMinorUnits: number;
@@ -332,11 +337,29 @@ export async function calculateManualCheckoutQuote(
     DEFAULT_WHOLESALE_CONFIG
   );
 
-  // Never double-stack retail bundle discounts and wholesale tier discounts: apply the single best discount
+  const promoKillSwitch = process.env.SEASONAL_PROMO_ENABLED?.trim().toLowerCase();
+  const promoConfig =
+    promoKillSwitch === 'false' || promoKillSwitch === '0'
+      ? { ...DEFAULT_SEASONAL_PROMO, enabled: false }
+      : DEFAULT_SEASONAL_PROMO;
+  const seasonalPromo = calculateSeasonalPromoDiscount(subtotalMinorUnits, promoConfig);
+
+  // Never double-stack retail bundle, wholesale tier, or seasonal promo discounts: apply the single best discount
   const appliedDiscountMinorUnits = Math.max(
     bundleDiscountMinorUnits,
-    wholesaleSummary.totalSavingsMinorUnits
+    wholesaleSummary.totalSavingsMinorUnits,
+    seasonalPromo.discountMinorUnits
   );
+
+  const appliedPromoLabel =
+    appliedDiscountMinorUnits <= 0
+      ? null
+      : wholesaleSummary.totalSavingsMinorUnits >= bundleDiscountMinorUnits &&
+        wholesaleSummary.totalSavingsMinorUnits >= seasonalPromo.discountMinorUnits
+      ? `Wholesale ${wholesaleSummary.activeTier.label} Savings`
+      : seasonalPromo.discountMinorUnits > bundleDiscountMinorUnits
+      ? `${promoConfig.title} (${seasonalPromo.appliedTier?.label ?? ''})`
+      : 'Mix & Match Bundle Savings';
 
   const afterBundleMinor = Math.max(0, subtotalMinorUnits - appliedDiscountMinorUnits);
   const shippingInfo = resolveShippingOption(shippingCountry, afterBundleMinor);
@@ -359,6 +382,7 @@ export async function calculateManualCheckoutQuote(
     items,
     subtotalMinorUnits,
     bundleDiscountMinorUnits: appliedDiscountMinorUnits,
+    appliedPromoLabel,
     cryptoDiscountMinorUnits,
     shippingMinorUnits,
     totalMinorUnits,

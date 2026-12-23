@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ANNOUNCEMENT_CONFIG } from '../../config/navigation.ts';
+import { DEFAULT_SEASONAL_PROMO, isSeasonalPromoActive } from '../../config/seasonalPromo.ts';
 
 export function AnnouncementBar() {
   const [dismissed, setDismissed] = useState(false);
@@ -9,6 +10,13 @@ export function AnnouncementBar() {
   if (dismissed) {
     return null;
   }
+
+  const promoActive = isSeasonalPromoActive(DEFAULT_SEASONAL_PROMO);
+  const message = promoActive
+    ? DEFAULT_SEASONAL_PROMO.announcementText
+    : ANNOUNCEMENT_CONFIG.message;
+  const ctaLabel = promoActive ? DEFAULT_SEASONAL_PROMO.ctaLabel : ANNOUNCEMENT_CONFIG.ctaLabel;
+  const ctaTo = promoActive ? DEFAULT_SEASONAL_PROMO.slug : ANNOUNCEMENT_CONFIG.ctaTo;
 
   return (
     <div
@@ -20,12 +28,12 @@ export function AnnouncementBar() {
         <div className="hidden sm:block w-7 shrink-0" aria-hidden="true" />
 
         <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 text-xs leading-snug text-white/85 text-center">
-          <span>{ANNOUNCEMENT_CONFIG.message}</span>
+          <span>{message}</span>
           <Link
-            to={ANNOUNCEMENT_CONFIG.ctaTo}
+            to={ctaTo}
             className="inline-flex items-center gap-1 font-semibold text-[#ffd875] underline underline-offset-4 decoration-[#ffd875]/50 hover:decoration-[#ffd875] whitespace-nowrap"
           >
-            <span>{ANNOUNCEMENT_CONFIG.ctaLabel}</span>
+            <span>{ctaLabel}</span>
             <ArrowRight className="h-3 w-3" aria-hidden="true" />
           </Link>
         </p>

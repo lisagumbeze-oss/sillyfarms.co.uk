@@ -27,6 +27,7 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
   const staticRoutes = [
     '/',
     '/collections',
+    '/deals',
     '/wholesale',
     '/how-to-pay-with-crypto',
     '/about',

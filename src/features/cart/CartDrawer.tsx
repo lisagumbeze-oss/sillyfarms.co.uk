@@ -3,7 +3,11 @@ import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
 import { getActiveTierForQuantity, getNextTier } from '../../config/wholesale.ts';
-import { formatGBP } from '../../utils/currency.ts';
+import {
+  calculateSeasonalPromoDiscount,
+  DEFAULT_SEASONAL_PROMO,
+} from '../../config/seasonalPromo.ts';
+import { formatGBP, formatMinorGBP } from '../../utils/currency.ts';
 import { useCart } from './CartContext.tsx';
 
 export function CartDrawer() {
@@ -136,15 +140,38 @@ export function CartDrawer() {
               {(() => {
                 const activeTier = getActiveTierForQuantity(summary.totalQuantity);
                 const next = getNextTier(summary.totalQuantity);
+                const subtotalMinor = Math.round(summary.subtotal * 100);
+                const promo = calculateSeasonalPromoDiscount(subtotalMinor, DEFAULT_SEASONAL_PROMO);
                 return (
-                  <div className="rounded-xl border border-[#ffd875]/30 bg-[#ffd875]/10 px-3.5 py-2.5 text-xs text-white/85">
-                    {activeTier.discountPercent > 0 ? (
-                      <span className="font-semibold text-[#ffd875]">
-                        Wholesale {activeTier.label} ({activeTier.discountPercent}% off) unlocked!{' '}
-                      </span>
+                  <div className="rounded-xl border border-[#ffd875]/30 bg-[#ffd875]/10 px-3.5 py-2.5 text-xs text-white/85 space-y-1">
+                    {promo.active ? (
+                      <p>
+                        {promo.discountMinorUnits > 0 ? (
+                          <span className="font-semibold text-[#ffd875]">
+                            Winter Offer: {formatMinorGBP(promo.discountMinorUnits)} off unlocked!{' '}
+                          </span>
+                        ) : null}
+                        {promo.nextTier ? (
+                          <span>
+                            Add{' '}
+                            <strong>{formatMinorGBP(promo.shortfallToNextMinorUnits)}</strong>{' '}
+                            more to unlock{' '}
+                            <Link to="/deals" onClick={closeDrawer} className="font-semibold text-[#ffd875] underline">
+                              {promo.nextTier.label}
+                            </Link>
+                            .
+                          </span>
+                        ) : null}
+                      </p>
                     ) : null}
-                    {next ? (
-                      <span>
+                    {activeTier.discountPercent > 0 ? (
+                      <p>
+                        <span className="font-semibold text-[#ffd875]">
+                          Wholesale {activeTier.label} ({activeTier.discountPercent}% off) unlocked!
+                        </span>
+                      </p>
+                    ) : next ? (
+                      <p>
                         Add <strong>{next.unitsNeeded}</strong> more unit
                         {next.unitsNeeded === 1 ? '' : 's'} to unlock{' '}
                         <Link
@@ -155,7 +182,7 @@ export function CartDrawer() {
                           {next.nextTier.label} ({next.nextTier.discountPercent}% off)
                         </Link>
                         .
-                      </span>
+                      </p>
                     ) : null}
                   </div>
                 );

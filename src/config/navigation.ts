@@ -21,6 +21,7 @@ export const PRIMARY_NAV_LINKS: readonly NavLinkItem[] = [
   { label: 'Silly Tabs', to: '/collections/silly-tabs' },
   { label: 'Clothing', to: '/collections/clothing' },
   { label: 'Wholesale', to: '/wholesale' },
+  { label: 'Deals', to: '/deals' },
   { label: 'Lab reports', to: '/pages/coas' },
 ] as const;
 
@@ -42,6 +43,7 @@ export const MORE_MENU_GROUPS = {
   info: [
     { label: 'Lab reports (COAs)', to: '/pages/coas' },
     { label: 'Wholesale & Bulk', to: '/wholesale' },
+    { label: 'Winter Deals', to: '/deals' },
     { label: 'Buy Crypto (5% OFF)', to: '/how-to-pay-with-crypto' },
     { label: 'Our Story', to: '/about' },
     { label: 'Contact', to: '/pages/contact' },
@@ -59,6 +61,7 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
       { label: 'Gummies', to: '/collections/gummies' },
       { label: 'Clothing', to: '/collections/clothing' },
       { label: 'Wholesale & Bulk', to: '/wholesale' },
+      { label: 'Winter Deals', to: '/deals' },
     ],
   },
   {

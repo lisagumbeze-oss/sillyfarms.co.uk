@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-23T03:52:52+01:00",
+  "market": "United Kingdom (GB)",
+  "timezone": "Europe/London",
+  "currency": "GBP",
+  "season": "Winter",
+  "windowDays": 90,
+  "occasions": [
+    {
+      "name": "Christmas & Boxing Day",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-28",
+      "type": "shopping_and_cultural",
+      "relevance": "high",
+      "leadTimeDays": 0,
+      "notes": "UK Bank Holidays Dec 25 and Dec 28 (substitute Boxing Day)."
+    },
+    {
+      "name": "New Year's Eve & New Year's Day",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-03",
+      "type": "cultural_and_payday",
+      "relevance": "high",
+      "leadTimeDays": 2,
+      "notes": "UK Bank Holiday Jan 1; strong gifting & winter bundle window."
+    },
+    {
+      "name": "January Payday & Winter Reset",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "type": "payday",
+      "relevance": "medium",
+      "leadTimeDays": 5,
+      "notes": "Post-holiday UK salary week; good for functional mushroom focus/reset messaging."
+    },
+    {
+      "name": "Valentine's Day",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-14",
+      "type": "relationship_gifting",
+      "relevance": "high",
+      "leadTimeDays": 7,
+      "notes": "Strong fit for Dubai Chocolate, Strawberry Milkshake, and 2-bar gift bundles."
+    },
+    {
+      "name": "UK Mother's Day (Mothering Sunday)",
+      "startDate": "2027-03-01",
+      "endDate": "2027-03-07",
+      "type": "family_gifting",
+      "relevance": "medium",
+      "leadTimeDays": 7,
+      "notes": "4th Sunday in Lent (2027-03-07 in UK)."
+    },
+    {
+      "name": "Spring Equinox",
+      "startDate": "2027-03-20",
+      "endDate": "2027-03-23",
+      "type": "seasonal_shift",
+      "relevance": "medium",
+      "leadTimeDays": 5,
+      "notes": "Transition into spring gummies and apparel drops."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "id": "winter-new-year-2026",
+  "slug": "/deals",
+  "occasion": "Winter & New Year",
+  "title": "Winter & New Year Spend & Save",
+  "badgeText": "Winter Offer",
+  "headline": "Save up to £35 on Winter & New Year Orders",
+  "subheadline": "Automatic savings across all mushroom chocolate bars, gummies, Silly Tabs & apparel — no code needed.",
+  "announcementText": "Winter & New Year Sale: Save £15 on £150+ · Save £35 on £250+",
+  "ctaLabel": "Shop Winter Deals",
+  "startIso": "2026-12-23T00:00:00Z",
+  "endIso": "2027-01-03T23:59:59Z",
+  "tiers": [
+    { "minSpendMinorUnits": 15000, "discountMinorUnits": 1500, "label": "Spend £150+, Save £15" },
+    { "minSpendMinorUnits": 25000, "discountMinorUnits": 3500, "label": "Spend £250+, Save £35" }
+  ],
+  "stackingRule": "best_of_non_stacking",
+  "terms": [
+    "Valid 23 December 2026 – 3 January 2027 (23:59 GMT) on sillyfarms.co.uk.",
+    "Spend £150+ to save £15, or spend £250+ to save £35 automatically at checkout.",
+    "Uses best-of discount logic: does not stack on top of Mix & Match Bundles or Wholesale tiers.",
+    "Combines with 5% instant Crypto discount and Free UK Tracked Priority Shipping on £300+."
+  ]
+}

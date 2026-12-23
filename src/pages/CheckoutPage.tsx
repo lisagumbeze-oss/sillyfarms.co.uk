@@ -35,6 +35,7 @@ interface CheckoutQuote {
   }>;
   readonly subtotalMinorUnits: number;
   readonly bundleDiscountMinorUnits: number;
+  readonly appliedPromoLabel?: string | null;
   readonly cryptoDiscountMinorUnits: number;
   readonly shippingMinorUnits: number;
   readonly totalMinorUnits: number;
@@ -859,7 +860,7 @@ export function CheckoutPage() {
                   </div>
                   {quote.bundleDiscountMinorUnits > 0 ? (
                     <div className="flex justify-between text-[#36ba20]">
-                      <dt>Mix &amp; Match Bundle Savings</dt>
+                      <dt>{quote.appliedPromoLabel || 'Mix & Match Bundle Savings'}</dt>
                       <dd className="font-mono tabular-nums">
                         -{formatMinorGBP(quote.bundleDiscountMinorUnits)}
                       </dd>

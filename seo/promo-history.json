@@ -1,0 +1,13 @@
+{
+  "campaigns": [
+    {
+      "id": "winter-new-year-2026",
+      "name": "Winter & New Year Spend & Save",
+      "occasion": "Christmas, Boxing Day & New Year",
+      "startIso": "2026-12-23T00:00:00Z",
+      "endIso": "2027-01-03T23:59:59Z",
+      "mechanics": ["spend_and_save_tiers", "free_uk_shipping_300", "crypto_5pct"],
+      "status": "active"
+    }
+  ]
+}

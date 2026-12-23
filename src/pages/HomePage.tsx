@@ -14,6 +14,8 @@ import {
 import { Link } from 'react-router-dom';
 import { Container } from '../components/ui/Container.tsx';
 import { ProductGridSkeleton } from '../components/ui/Skeleton.tsx';
+import { PromoCountdown } from '../components/ui/PromoCountdown.tsx';
+import { DEFAULT_SEASONAL_PROMO, isSeasonalPromoActive } from '../config/seasonalPromo.ts';
 import { STORE_CONFIG } from '../config/store.ts';
 import {
   BEST_SELLER_SLUGS,
@@ -273,6 +275,34 @@ export function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* Seasonal Promo Strip */}
+      {isSeasonalPromoActive(DEFAULT_SEASONAL_PROMO) ? (
+        <section className="border-b border-[#ffd875]/25 bg-gradient-to-r from-[#171306] via-[#0e0c05] to-[#171306] py-5">
+          <Container>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ffd875]">
+                  {DEFAULT_SEASONAL_PROMO.badgeText} · 23 Dec – 3 Jan
+                </p>
+                <p className="text-base sm:text-lg font-semibold text-white">
+                  {DEFAULT_SEASONAL_PROMO.announcementText}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <PromoCountdown endIso={DEFAULT_SEASONAL_PROMO.endIso} />
+                <Link
+                  to="/deals"
+                  className="sf-btn-press inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#ffd875] px-5 text-xs font-bold text-black hover:bg-[#ffe59c]"
+                >
+                  <span>{DEFAULT_SEASONAL_PROMO.ctaLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Container>
+        </section>
+      ) : null}
 
       {/* 3. Best Sellers Grid */}
       <section className="border-b border-white/12 bg-black py-14 lg:py-20">

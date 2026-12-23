@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#080808"/>
+  <rect x="48" y="48" width="984" height="984" rx="36" fill="#141108" stroke="#ffd875" stroke-opacity="0.5" stroke-width="3"/>
+  <text x="96" y="160" fill="#ffd875" font-family="Arial, sans-serif" font-size="26" font-weight="bold" letter-spacing="3">SILLY FARMS UK · 23 DEC – 3 JAN</text>
+  <text x="96" y="340" fill="#ffffff" font-family="Arial, sans-serif" font-size="88" font-weight="bold">Winter &amp;</text>
+  <text x="96" y="440" fill="#ffffff" font-family="Arial, sans-serif" font-size="88" font-weight="bold">New Year</text>
+  <text x="96" y="540" fill="#ffd875" font-family="Arial, sans-serif" font-size="76" font-weight="bold">Spend &amp; Save</text>
+  <text x="96" y="660" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="bold">Spend £150+ -> Save £15</text>
+  <text x="96" y="725" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="bold">Spend £250+ -> Save £35</text>
+  <text x="96" y="810" fill="#cccccc" font-family="Arial, sans-serif" font-size="28">+5% Instant Crypto Discount · Free UK Shipping £300+</text>
+  <rect x="96" y="880" width="440" height="76" rx="38" fill="#ffd875"/>
+  <text x="148" y="928" fill="#000000" font-family="Arial, sans-serif" font-size="30" font-weight="bold">sillyfarms.co.uk/deals</text>
+</svg>

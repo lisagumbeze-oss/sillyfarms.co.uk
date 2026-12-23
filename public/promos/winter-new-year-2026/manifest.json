@@ -1,0 +1,12 @@
+{
+  "campaignId": "winter-new-year-2026",
+  "assets": [
+    { "type": "open_graph", "dimensions": "1200x630", "path": "/promos/winter-new-year-2026/og-1200x630.svg" },
+    { "type": "social_post", "dimensions": "1080x1080", "path": "/promos/winter-new-year-2026/post-1080x1080.svg" }
+  ],
+  "copy": {
+    "whatsappBroadcast": "Silly Farms UK Winter & New Year Offer (23 Dec – 3 Jan): Spend £150+ & save £15, or spend £250+ & save £35 automatically at checkout! Plus 5% off with Crypto & Free UK shipping on £300+. Shop now: https://sillyfarms.co.uk/deals?utm_source=whatsapp&utm_medium=broadcast&utm_campaign=winter_ny_2026",
+    "emailSubject": "Winter & New Year Offer: Save up to £35 at Silly Farms UK",
+    "socialCaption": "Winter & New Year Spend & Save is live on sillyfarms.co.uk until 3 January: Save £15 on £150+ or £35 on £250+ automatically at checkout (no code needed). Plus 5% off Crypto & Free UK delivery on £300+."
+  }
+}

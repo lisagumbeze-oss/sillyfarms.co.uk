@@ -1,4 +1,8 @@
 import { Router } from 'express';
+import {
+  DEFAULT_SEASONAL_PROMO,
+  isSeasonalPromoActive,
+} from '../../src/config/seasonalPromo.ts';
 import { getServerEnv } from '../config/env.ts';
 
 import { getMigrationStatus, verifyDatabaseConnectivity } from '../db/client.ts';
@@ -33,5 +37,17 @@ storeRouter.get('/store/config', (_req, res) => {
     currency: 'GBP',
     locale: 'en-GB',
     catalogueProvider: env.catalogueProvider,
+  });
+});
+
+storeRouter.get('/promos/active', (_req, res) => {
+  const killSwitch = process.env.SEASONAL_PROMO_ENABLED?.trim().toLowerCase();
+  const config =
+    killSwitch === 'false' || killSwitch === '0'
+      ? { ...DEFAULT_SEASONAL_PROMO, enabled: false }
+      : DEFAULT_SEASONAL_PROMO;
+  res.json({
+    active: isSeasonalPromoActive(config),
+    promo: config,
   });
 });
