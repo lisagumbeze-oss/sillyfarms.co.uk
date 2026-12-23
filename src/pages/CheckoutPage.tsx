@@ -625,24 +625,33 @@ export function CheckoutPage() {
                   </div>
 
                   {paymentMethod === 'CRYPTO' ? (
-                    <div className="mt-4 flex flex-wrap gap-2 pl-8">
-                      {(['BTC', 'ETH', 'USDT', 'USDC'] as const).map((coin) => (
-                        <button
-                          key={coin}
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setCryptoCurrency(coin);
-                          }}
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
-                            cryptoCurrency === coin
-                              ? 'bg-[#ffd875] text-black'
-                              : 'border border-white/20 bg-black text-white/80 hover:border-white/45'
-                          }`}
-                        >
-                          {coin}
-                        </button>
-                      ))}
+                    <div className="mt-4 space-y-3 pl-8">
+                      <div className="flex flex-wrap gap-2">
+                        {(['BTC', 'ETH', 'USDT', 'USDC'] as const).map((coin) => (
+                          <button
+                            key={coin}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCryptoCurrency(coin);
+                            }}
+                            className={`rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
+                              cryptoCurrency === coin
+                                ? 'bg-[#ffd875] text-black'
+                                : 'border border-white/20 bg-black text-white/80 hover:border-white/45'
+                            }`}
+                          >
+                            {coin}
+                          </button>
+                        ))}
+                      </div>
+                      <Link
+                        to="/how-to-pay-with-crypto"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-block text-[11px] font-semibold text-[#ffd875] underline underline-offset-4 hover:text-[#ffe59c]"
+                      >
+                        New to Crypto? View MoonPay / Coinbase payment guide →
+                      </Link>
                     </div>
                   ) : null}
                 </div>

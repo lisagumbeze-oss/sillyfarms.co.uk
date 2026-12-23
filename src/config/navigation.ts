@@ -40,6 +40,7 @@ export const MORE_MENU_GROUPS = {
   ],
   info: [
     { label: 'Lab reports (COAs)', to: '/pages/coas' },
+    { label: 'Buy Crypto (5% OFF)', to: '/how-to-pay-with-crypto' },
     { label: 'Our Story', to: '/about' },
     { label: 'Contact', to: '/pages/contact' },
   ],
@@ -60,6 +61,7 @@ export const FOOTER_LINK_GROUPS: readonly FooterLinkGroup[] = [
   {
     heading: 'Help',
     links: [
+      { label: 'Buy Crypto (5% OFF)', to: '/how-to-pay-with-crypto' },
       { label: 'FAQs', to: '/#farm-faq' },
       { label: 'Contact us', to: '/pages/contact' },
       { label: 'Lab reports (COAs)', to: '/pages/coas' },
