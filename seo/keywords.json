@@ -1,28 +1,28 @@
 {
   "mode": "provided",
-  "updatedAt": "2026-12-23T04:10:00Z",
+  "updatedAt": "2026-12-23T04:22:00Z",
   "keywords": [
     {
-      "keyword": "magic mushroom chocolates",
-      "variants": ["mushroom chocolate bars", "mushroom chocolate UK", "Silly Farms chocolate"],
-      "priority": 1,
-      "intent": "commercial",
-      "target": "/collections/silly-bars",
-      "source": "provided",
-      "notes": "From seo-baseline-2026-12-23.json (pos 5, vol 140)"
-    },
-    {
-      "keyword": "magic chocolate mushrooms",
-      "variants": ["Silly Farms UK", "mushroom edibles UK", "nootropic mushroom chocolate"],
+      "keyword": "silly farms",
+      "variants": ["silly farms mushrooms", "magic chocolate mushrooms", "silly farms magic mushroom chocolate"],
       "priority": 1,
       "intent": "navigational",
       "target": "/",
       "source": "provided",
-      "notes": "Primary head term mapped to homepage (vol 1300)"
+      "notes": "Top head term (vol 1600, traffic 1280)"
     },
     {
-      "keyword": "magic mushroom chocolate bar",
-      "variants": ["Dubai mushroom chocolate bar", "artisanal mushroom chocolate"],
+      "keyword": "silly farms mushroom chocolate",
+      "variants": ["magic mushroom chocolates", "shroom chocolate bar", "silly farms chocolate bar"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/collections/silly-bars",
+      "source": "provided",
+      "notes": "Top collection term (vol 1600 + 2900)"
+    },
+    {
+      "keyword": "silly farms dubai chocolate",
+      "variants": ["magic mushroom chocolate bar", "Dubai mushroom chocolate bar"],
       "priority": 1,
       "intent": "transactional",
       "target": "/products/dubai-chocolate",
@@ -30,31 +30,49 @@
       "notes": "Hero chocolate bar product"
     },
     {
-      "keyword": "mushroom gummies",
-      "variants": ["star shroom gummies", "fruit mushroom gummies UK", "Silly Farms gummies"],
+      "keyword": "silly farms mushroom gummies",
+      "variants": ["vegan mushroom gummies", "mushroom gummies", "silly farms gummies"],
       "priority": 1,
       "intent": "commercial",
       "target": "/collections/gummies",
       "source": "provided",
-      "notes": "Mapped to Gummies collection"
+      "notes": "Gummies collection (vol 110 + 880)"
+    },
+    {
+      "keyword": "silly tabs",
+      "variants": ["silly farms silly tabs", "mushroom tabs", "shroom tab"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/collections/silly-tabs",
+      "source": "provided",
+      "notes": "Silly Tabs collection (vol 320 + 390 + 170)"
     },
     {
       "keyword": "mushroom gummy side effects",
-      "variants": ["mushroom gummies lab reports", "mushroom gummies COA"],
+      "variants": ["silly's lab", "mushroom gummies COA", "silly farms lab reports"],
       "priority": 2,
       "intent": "informational",
       "target": "/pages/coas",
       "source": "provided",
-      "notes": "Mapped to COAs & safety/ingredient transparency page"
+      "notes": "Mapped to COAs & safety/lab transparency page"
     },
     {
-      "keyword": "Silly Tabs",
-      "variants": ["mushroom tablets UK", "fast-dissolving Silly Tabs"],
+      "keyword": "popmint",
+      "variants": ["silly pills", "popmint mushroom tabs"],
       "priority": 2,
-      "intent": "commercial",
-      "target": "/collections/silly-tabs",
+      "intent": "transactional",
+      "target": "/products/popmint",
       "source": "provided",
-      "notes": "Mapped to Silly Tabs collection"
+      "notes": "Top Silly Tabs product (vol 90, pos 1)"
+    },
+    {
+      "keyword": "buttercup cups",
+      "variants": ["buttercup chocolate", "butter cup chocolate"],
+      "priority": 2,
+      "intent": "transactional",
+      "target": "/products/buttercup",
+      "source": "provided",
+      "notes": "High-volume flavor term (vol 720)"
     },
     {
       "keyword": "wholesale mushroom chocolate",
@@ -85,7 +103,7 @@
     },
     {
       "keyword": "Silly Farms apparel",
-      "variants": ["heavyweight graphic tees", "Silly Farms clothing"],
+      "variants": ["silly stars", "Silly Farms clothing"],
       "priority": 3,
       "intent": "commercial",
       "target": "/collections/clothing",
@@ -93,13 +111,13 @@
       "notes": "Mapped to Clothing collection"
     },
     {
-      "keyword": "about Silly Farms UK",
-      "variants": ["Silly Farms story", "nootropic mushroom blend"],
+      "keyword": "functional mushroom chocolate",
+      "variants": ["silly farms mushroom chocolate review", "about Silly Farms UK"],
       "priority": 3,
       "intent": "informational",
       "target": "/about",
       "source": "provided",
-      "notes": "Mapped to About page"
+      "notes": "Mapped to About & review/ingredients overview (vol 480 + 590)"
     }
   ]
 }

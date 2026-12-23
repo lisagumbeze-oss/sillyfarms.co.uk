@@ -1,5 +1,5 @@
 {
-  "registryHash": "53cef10b83115a7b",
+  "registryHash": "370e4db70f087e61",
   "generatedAt": "2026-12-23T04:10:00Z",
   "mode": "provided",
   "pages": {
@@ -9,17 +9,22 @@
       "internalLinks": [
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "silly farms mushroom chocolate",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "Dubai mushroom chocolate bar",
+          "anchor": "magic mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "fruit mushroom gummies UK",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "shroom tab",
           "type": "related"
         },
         {
@@ -28,13 +33,8 @@
           "type": "related"
         },
         {
-          "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
-          "type": "related"
-        },
-        {
-          "target": "/wholesale",
-          "anchor": "wholesale Silly Farms UK",
+          "target": "/products/popmint",
+          "anchor": "popmint mushroom tabs",
           "type": "related"
         }
       ],
@@ -57,32 +57,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "Silly Farms UK",
+          "anchor": "silly farms mushrooms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate UK",
+          "anchor": "shroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "magic mushroom chocolate bar",
+          "anchor": "silly farms dubai chocolate",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
+          "anchor": "silly farms mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "silly farms silly tabs",
           "type": "related"
         },
         {
           "target": "/pages/coas",
           "anchor": "mushroom gummies COA",
-          "type": "related"
-        },
-        {
-          "target": "/collections/silly-tabs",
-          "anchor": "Silly Tabs",
           "type": "related"
         }
       ],
@@ -105,17 +105,22 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "mushroom edibles UK",
+          "anchor": "magic chocolate mushrooms",
           "type": "core"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "magic mushroom chocolate bar",
+          "anchor": "silly farms dubai chocolate",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
+          "anchor": "silly farms mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "silly farms silly tabs",
           "type": "related"
         },
         {
@@ -124,13 +129,8 @@
           "type": "related"
         },
         {
-          "target": "/collections/silly-tabs",
-          "anchor": "Silly Tabs",
-          "type": "related"
-        },
-        {
-          "target": "/wholesale",
-          "anchor": "bulk mushroom chocolate",
+          "target": "/products/popmint",
+          "anchor": "silly pills",
           "type": "related"
         }
       ],
@@ -153,32 +153,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "nootropic mushroom chocolate",
+          "anchor": "silly farms magic mushroom chocolate",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "silly farms mushroom chocolate",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "artisanal mushroom chocolate",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummy side effects",
+          "anchor": "Dubai mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
+          "anchor": "mushroom tabs",
           "type": "related"
         },
         {
-          "target": "/wholesale",
-          "anchor": "wholesale Silly Farms UK",
+          "target": "/pages/coas",
+          "anchor": "silly farms lab reports",
+          "type": "related"
+        },
+        {
+          "target": "/products/popmint",
+          "anchor": "popmint mushroom tabs",
           "type": "related"
         }
       ],
@@ -201,32 +201,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "magic chocolate mushrooms",
+          "anchor": "silly farms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate bars",
+          "anchor": "magic mushroom chocolates",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "magic mushroom chocolate bar",
+          "anchor": "silly farms dubai chocolate",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "Silly Farms gummies",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
           "target": "/pages/coas",
-          "anchor": "mushroom gummies COA",
+          "anchor": "mushroom gummy side effects",
           "type": "related"
         },
         {
-          "target": "/wholesale",
-          "anchor": "wholesale mushroom chocolate",
+          "target": "/products/popmint",
+          "anchor": "popmint",
           "type": "related"
         }
       ],
@@ -249,32 +249,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "Silly Farms UK",
+          "anchor": "silly farms mushrooms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate UK",
+          "anchor": "shroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "Dubai mushroom chocolate bar",
+          "anchor": "magic mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummy side effects",
+          "anchor": "silly farms mushroom gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
+          "anchor": "silly farms silly tabs",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
           "type": "related"
         }
       ],
@@ -297,32 +297,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "mushroom edibles UK",
+          "anchor": "magic chocolate mushrooms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "Silly Farms chocolate",
+          "anchor": "silly farms chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummy side effects",
+          "anchor": "silly farms mushroom gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
+          "anchor": "silly farms silly tabs",
           "type": "related"
         },
         {
-          "target": "/wholesale",
-          "anchor": "wholesale Silly Farms UK",
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
+          "type": "related"
+        },
+        {
+          "target": "/products/popmint",
+          "anchor": "popmint mushroom tabs",
           "type": "related"
         }
       ],
@@ -345,32 +345,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "nootropic mushroom chocolate",
+          "anchor": "silly farms magic mushroom chocolate",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "silly farms mushroom chocolate",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "magic mushroom chocolate bar",
+          "anchor": "silly farms dubai chocolate",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "fruit mushroom gummies UK",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummies COA",
+          "anchor": "mushroom gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "Silly Tabs",
+          "anchor": "shroom tab",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummy side effects",
           "type": "related"
         }
       ],
@@ -393,32 +393,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "magic chocolate mushrooms",
+          "anchor": "silly farms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate bars",
+          "anchor": "magic mushroom chocolates",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "Dubai mushroom chocolate bar",
+          "anchor": "magic mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "Silly Farms gummies",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummy side effects",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
+          "anchor": "silly tabs",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "silly's lab",
           "type": "related"
         }
       ],
@@ -441,32 +441,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "Silly Farms UK",
+          "anchor": "silly farms mushrooms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate UK",
+          "anchor": "shroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "artisanal mushroom chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "mushroom gummies",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummies lab reports",
+          "anchor": "silly farms mushroom gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "fast-dissolving Silly Tabs",
+          "anchor": "silly farms silly tabs",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "mushroom gummies COA",
           "type": "related"
         }
       ],
@@ -489,32 +489,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "mushroom edibles UK",
+          "anchor": "magic chocolate mushrooms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "Silly Farms chocolate",
+          "anchor": "silly farms chocolate bar",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "magic mushroom chocolate bar",
+          "anchor": "silly farms dubai chocolate",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "star shroom gummies",
+          "anchor": "vegan mushroom gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "fast-dissolving Silly Tabs",
+          "anchor": "mushroom tabs",
           "type": "related"
         },
         {
-          "target": "/wholesale",
-          "anchor": "wholesale mushroom chocolate",
+          "target": "/products/popmint",
+          "anchor": "popmint",
           "type": "related"
         }
       ],
@@ -537,32 +537,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "nootropic mushroom chocolate",
+          "anchor": "silly farms magic mushroom chocolate",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "magic mushroom chocolates",
+          "anchor": "silly farms mushroom chocolate",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "Dubai mushroom chocolate bar",
+          "anchor": "magic mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "fruit mushroom gummies UK",
+          "anchor": "mushroom gummies",
+          "type": "related"
+        },
+        {
+          "target": "/collections/silly-tabs",
+          "anchor": "shroom tab",
           "type": "related"
         },
         {
           "target": "/pages/coas",
           "anchor": "mushroom gummy side effects",
-          "type": "related"
-        },
-        {
-          "target": "/collections/silly-tabs",
-          "anchor": "mushroom tablets UK",
           "type": "related"
         }
       ],
@@ -585,32 +585,32 @@
       "internalLinks": [
         {
           "target": "/",
-          "anchor": "magic chocolate mushrooms",
+          "anchor": "silly farms",
           "type": "core"
         },
         {
           "target": "/collections/silly-bars",
-          "anchor": "mushroom chocolate bars",
+          "anchor": "magic mushroom chocolates",
           "type": "related"
         },
         {
           "target": "/products/dubai-chocolate",
-          "anchor": "artisanal mushroom chocolate",
+          "anchor": "Dubai mushroom chocolate bar",
           "type": "related"
         },
         {
           "target": "/collections/gummies",
-          "anchor": "Silly Farms gummies",
-          "type": "related"
-        },
-        {
-          "target": "/pages/coas",
-          "anchor": "mushroom gummies lab reports",
+          "anchor": "silly farms gummies",
           "type": "related"
         },
         {
           "target": "/collections/silly-tabs",
-          "anchor": "fast-dissolving Silly Tabs",
+          "anchor": "silly tabs",
+          "type": "related"
+        },
+        {
+          "target": "/pages/coas",
+          "anchor": "silly's lab",
           "type": "related"
         }
       ],

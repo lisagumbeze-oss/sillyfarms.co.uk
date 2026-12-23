@@ -1,0 +1,27 @@
+{
+  "savedAt": "2026-12-23",
+  "sourceDomain": "https://sillyfarms.co/",
+  "totalRowsInExport": 807,
+  "topKeywordsByTrafficAndVolume": [
+    { "keyword": "silly farms", "volume": 1600, "kd": 29, "traffic": 1280, "intent": "navigational", "recommendedTarget": "/" },
+    { "keyword": "silly farms mushroom chocolate", "volume": 1600, "kd": 14, "traffic": 1280, "intent": "informational", "recommendedTarget": "/collections/silly-bars" },
+    { "keyword": "silly farms mushroom gummies", "volume": 110, "kd": 11, "traffic": 88, "intent": "informational, navigational", "recommendedTarget": "/collections/gummies" },
+    { "keyword": "silly farms mushroom chocolate review", "volume": 590, "kd": 4, "traffic": 77, "intent": "commercial", "recommendedTarget": "/about" },
+    { "keyword": "silly farms mushrooms", "volume": 260, "kd": 5, "traffic": 64, "intent": "navigational", "recommendedTarget": "/" },
+    { "keyword": "silly farms silly tabs", "volume": 170, "kd": 0, "traffic": 42, "intent": "informational, transactional", "recommendedTarget": "/collections/silly-tabs" },
+    { "keyword": "silly farms chocolate bar", "volume": 140, "kd": 21, "traffic": 34, "intent": "informational, transactional", "recommendedTarget": "/collections/silly-bars" },
+    { "keyword": "mushroom tabs", "volume": 390, "kd": 8, "traffic": 31, "intent": "informational", "recommendedTarget": "/collections/silly-tabs" },
+    { "keyword": "silly farm mushroom bars", "volume": 110, "kd": 13, "traffic": 27, "intent": "informational, transactional", "recommendedTarget": "/collections/silly-bars" },
+    { "keyword": "silly farms magic mushroom chocolate", "volume": 110, "kd": 0, "traffic": 27, "intent": "navigational", "recommendedTarget": "/" },
+    { "keyword": "popmint", "volume": 90, "kd": 12, "traffic": 22, "intent": "informational", "recommendedTarget": "/products/popmint" },
+    { "keyword": "silly farms gummies", "volume": 70, "kd": 6, "traffic": 17, "intent": "informational", "recommendedTarget": "/collections/gummies" },
+    { "keyword": "silly tabs", "volume": 320, "kd": 13, "traffic": 14, "intent": "informational", "recommendedTarget": "/collections/silly-tabs" },
+    { "keyword": "magic shroom chocolate bar", "volume": 590, "kd": 18, "traffic": 12, "intent": "commercial", "recommendedTarget": "/collections/silly-bars" },
+    { "keyword": "shroom chocolate bar", "volume": 2900, "kd": 23, "traffic": 4, "intent": "informational", "recommendedTarget": "/collections/silly-bars" },
+    { "keyword": "vegan mushroom gummies", "volume": 880, "kd": 17, "traffic": 1, "intent": "informational", "recommendedTarget": "/collections/gummies" },
+    { "keyword": "buttercup cups", "volume": 720, "kd": 26, "traffic": 0, "intent": "transactional", "recommendedTarget": "/products/buttercup" },
+    { "keyword": "functional mushroom chocolate", "volume": 480, "kd": 17, "traffic": 0, "intent": "informational", "recommendedTarget": "/about" },
+    { "keyword": "silly farms dubai chocolate", "volume": 90, "kd": 15, "traffic": 3, "intent": "informational", "recommendedTarget": "/products/dubai-chocolate" },
+    { "keyword": "silly farms mushroom chocolate ingredients", "volume": 70, "kd": 6, "traffic": 9, "intent": "informational", "recommendedTarget": "/products/milk-chocolate" }
+  ]
+}
