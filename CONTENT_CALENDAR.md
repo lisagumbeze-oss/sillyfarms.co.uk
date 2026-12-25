@@ -1,6 +1,6 @@
 # Silly Farms UK — 12-Week Auto-Blog Content Calendar
 
-Updated: 2026-12-23T16:13:19.533Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
+Updated: 2026-12-25T16:11:15.750Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
 
 | Week | Publish Date | Title | Keyword | Type | Target Page | Status |
 |---|---|---|---|---|---|---|
@@ -10,9 +10,9 @@ Updated: 2026-12-23T16:13:19.533Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09
 | W2 | 2027-01-04 | Silly Farms Mushroom Gummies: How to Choose & Order in the UK | `silly farms mushroom gummies` | buying-guide | `/collections/gummies` | **published** |
 | W2 | 2027-01-06 | Silly Tabs: How to Choose & Order in the UK | `silly tabs` | buying-guide | `/collections/silly-tabs` | **published** |
 | W2 | 2027-01-08 | Mushroom Gummy Side Effects: How to Choose & Order in the UK | `mushroom gummy side effects` | buying-guide | `/pages/coas` | **published** |
-| W3 | 2027-01-11 | Popmint: How to Choose & Order in the UK | `popmint` | buying-guide | `/products/popmint` | **queued** |
-| W3 | 2027-01-13 | Buttercup Cups: How to Choose & Order in the UK | `buttercup cups` | buying-guide | `/products/buttercup` | **queued** |
-| W3 | 2027-01-15 | Wholesale Mushroom Chocolate: How to Choose & Order in the UK | `wholesale mushroom chocolate` | buying-guide | `/wholesale` | **queued** |
+| W3 | 2027-01-11 | Popmint: How to Choose & Order in the UK | `popmint` | buying-guide | `/products/popmint` | **published** |
+| W3 | 2027-01-13 | Buttercup Cups: How to Choose & Order in the UK | `buttercup cups` | buying-guide | `/products/buttercup` | **published** |
+| W3 | 2027-01-15 | Wholesale Mushroom Chocolate: How to Choose & Order in the UK | `wholesale mushroom chocolate` | buying-guide | `/wholesale` | **published** |
 | W4 | 2027-01-18 | Winter Mushroom Deals: How to Choose & Order in the UK | `winter mushroom deals` | buying-guide | `/deals` | **queued** |
 | W4 | 2027-01-20 | Buy Mushroom Chocolate With Crypto: How to Choose & Order in the UK | `buy mushroom chocolate with crypto` | buying-guide | `/how-to-pay-with-crypto` | **queued** |
 | W4 | 2027-01-22 | Silly Farms Apparel: How to Choose & Order in the UK | `Silly Farms apparel` | buying-guide | `/collections/clothing` | **queued** |
