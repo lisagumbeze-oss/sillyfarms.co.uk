@@ -37,6 +37,13 @@ import {
   updatePaymentSettings,
 } from '../db/repositories/orderRepository.ts';
 import {
+  isAdminOrderUpdatesEnabled,
+  listOrderCommunications,
+  previewOrderUpdate,
+  sendConfirmedOrderUpdate,
+  sendTestOrderUpdate,
+} from '../services/orderUpdateService.ts';
+import {
   getSocialProofEventCounters,
   getSocialProofFeed,
   loadSocialProofConfig,
@@ -1538,6 +1545,176 @@ adminRouter.delete(
         return;
       }
       res.json({ deletedId: deleted.id, orderNumber: deleted.orderNumber });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+// Admin Order Update Emails (Preview-to-Send Integrity + Audit + Linked Status)
+adminRouter.get(
+  '/orders/:id/updates',
+  requirePermission('products:read'),
+  async (req, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const data = await listOrderCommunications(idCheck.data);
+      res.json({
+        enabled: isAdminOrderUpdatesEnabled(),
+        ...data,
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const orderUpdatePreviewSchema = z.object({
+  type: z.enum(['payment', 'tracking', 'message', 'request']),
+  subtype: z.string().trim().min(1).max(64),
+  subjectOverride: z.string().trim().max(180).optional(),
+  note: z.string().trim().max(1000).optional(),
+  hasAttachments: z.boolean().optional(),
+  linkedStatusChange: z
+    .enum([
+      'AWAITING_PAYMENT',
+      'PAYMENT_SUBMITTED',
+      'PAID',
+      'PROCESSING',
+      'DISPATCHED',
+      'DELIVERED',
+      'CANCELLED',
+      'REFUNDED',
+    ])
+    .nullable()
+    .optional(),
+  fields: z.record(z.string(), z.unknown()).default({}),
+});
+
+adminRouter.post(
+  '/orders/:id/updates/preview',
+  requirePermission('orders:email_customer'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      if (!isAdminOrderUpdatesEnabled()) {
+        res.status(503).json({ error: 'Admin order update emails are currently disabled.' });
+        return;
+      }
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const parsed = orderUpdatePreviewSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid order update preview payload.' });
+        return;
+      }
+
+      const preview = await previewOrderUpdate({
+        orderId: idCheck.data,
+        adminUserId: req.adminUser!.id,
+        type: parsed.data.type,
+        subtype: parsed.data.subtype,
+        subjectOverride: parsed.data.subjectOverride,
+        note: parsed.data.note,
+        hasAttachments: parsed.data.hasAttachments,
+        linkedStatusChange: parsed.data.linkedStatusChange ?? null,
+        fields: parsed.data.fields as Record<string, never>,
+      });
+      res.json(preview);
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const orderUpdateTestSchema = z.object({
+  previewId: z.string().uuid(),
+});
+
+adminRouter.post(
+  '/orders/:id/updates/send-test',
+  requirePermission('orders:email_customer'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const parsed = orderUpdateTestSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid previewId.' });
+        return;
+      }
+      const result = await sendTestOrderUpdate({
+        previewId: parsed.data.previewId,
+        orderId: idCheck.data,
+        adminUserId: req.adminUser!.id,
+        adminEmail: req.adminUser!.email,
+      });
+      res.json({ result });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+const orderUpdateSendSchema = z.object({
+  previewId: z.string().uuid(),
+  updateId: z.string().uuid(),
+  renderedHtmlHash: z.string().length(64),
+  copyToAdmin: z.boolean().optional(),
+  attachOrderSummaryPdf: z.boolean().optional(),
+  attachments: z
+    .array(
+      z.object({
+        filename: z.string().trim().min(1).max(120),
+        contentBase64: z.string().min(1),
+      })
+    )
+    .max(5)
+    .optional(),
+});
+
+adminRouter.post(
+  '/orders/:id/updates/send',
+  requirePermission('orders:email_customer'),
+  async (req: AuthenticatedAdminRequest, res, next) => {
+    try {
+      if (!isAdminOrderUpdatesEnabled()) {
+        res.status(503).json({ error: 'Admin order update emails are currently disabled.' });
+        return;
+      }
+      const idCheck = uuidParamSchema.safeParse(req.params.id);
+      if (!idCheck.success) {
+        res.status(400).json({ error: 'Invalid order ID format.' });
+        return;
+      }
+      const parsed = orderUpdateSendSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({ error: 'Invalid order update send payload.' });
+        return;
+      }
+
+      const result = await sendConfirmedOrderUpdate({
+        orderId: idCheck.data,
+        previewId: parsed.data.previewId,
+        updateId: parsed.data.updateId,
+        renderedHtmlHash: parsed.data.renderedHtmlHash,
+        adminUserId: req.adminUser!.id,
+        adminEmail: req.adminUser!.email,
+        ipAddress: getClientIp(req),
+        copyToAdmin: parsed.data.copyToAdmin,
+        attachOrderSummaryPdf: parsed.data.attachOrderSummaryPdf,
+        attachments: parsed.data.attachments,
+      });
+      res.json(result);
     } catch (err) {
       next(err);
     }

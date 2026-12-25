@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Pencil, Trash2, Mail, X } from 'lucide-react';
+import { Pencil, Trash2, Mail, Send, Clock, X } from 'lucide-react';
 import { AdminApiError, adminFetch } from '../../features/admin/adminApi.ts';
 import { useAdminAuth } from '../../features/admin/AdminAuthContext.tsx';
 import { AdminLayout } from '../../features/admin/AdminLayout.tsx';
+import { OrderUpdateComposerModal } from '../../features/admin/OrderUpdateComposerModal.tsx';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.ts';
 import { formatMinorGBP } from '../../utils/currency.ts';
 
@@ -65,6 +66,10 @@ export function AdminOrdersPage() {
   const [error, setError] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [composerOrder, setComposerOrder] = useState<{
+    order: AdminOrderItem;
+    tab: 'compose' | 'timeline';
+  } | null>(null);
 
   // Edit modal state
   const [editingOrder, setEditingOrder] = useState<AdminOrderItem | null>(null);
@@ -324,6 +329,26 @@ export function AdminOrdersPage() {
                           <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Resend</span>
                         </button>
+                        {hasPermission('orders:email_customer') ? (
+                          <button
+                            type="button"
+                            onClick={() => setComposerOrder({ order, tab: 'compose' })}
+                            disabled={updatingId === order.id}
+                            className="inline-flex min-h-[34px] items-center gap-1 rounded-[var(--sf-radius-sm)] bg-[var(--sf-accent-primary)] px-2.5 text-xs font-semibold text-black hover:opacity-90 cursor-pointer"
+                          >
+                            <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Send Update</span>
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => setComposerOrder({ order, tab: 'timeline' })}
+                          disabled={updatingId === order.id}
+                          className="inline-flex min-h-[34px] items-center gap-1 rounded-[var(--sf-radius-sm)] border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)] px-2.5 text-xs font-medium hover:bg-[var(--sf-bg-subtle)] cursor-pointer"
+                        >
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Timeline</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteOrder(order)}
@@ -528,6 +553,19 @@ export function AdminOrdersPage() {
             </form>
           </div>
         </div>
+      ) : null}
+
+      {composerOrder ? (
+        <OrderUpdateComposerModal
+          order={composerOrder.order}
+          initialTab={composerOrder.tab}
+          onClose={() => setComposerOrder(null)}
+          onSent={async (msg) => {
+            setComposerOrder(null);
+            setActionNotice(msg);
+            await loadOrders();
+          }}
+        />
       ) : null}
     </AdminLayout>
   );

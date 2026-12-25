@@ -16,7 +16,11 @@ export type ActiveEmailTemplateName =
   | 'system_admin_notification'
   | 'wholesale_invoice'
   | 'wholesale_lead'
-  | 'wholesale_inquiry';
+  | 'wholesale_inquiry'
+  | 'admin_order_payment_update'
+  | 'admin_order_tracking_update'
+  | 'admin_order_custom_message'
+  | 'admin_order_info_request';
 
 export type FutureOrderTemplateName =
   | 'order_confirmation'

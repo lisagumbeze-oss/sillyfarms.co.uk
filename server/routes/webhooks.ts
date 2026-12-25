@@ -4,6 +4,7 @@ import { Resend } from 'resend';
 import { getServerEnv } from '../config/env.ts';
 import { getDb } from '../db/client.ts';
 import { emailDeliveryLogs } from '../db/schema/emailLogs.ts';
+import { orderUpdates } from '../db/schema/orders.ts';
 import type { EmailDeliveryStatus } from '../services/email/emailTypes.ts';
 
 export const webhooksRouter = Router();
@@ -123,6 +124,17 @@ export async function recordVerifiedResendWebhookEvent(input: {
         updatedAt: new Date(),
       })
       .where(eq(emailDeliveryLogs.id, existing.id));
+
+    if (input.providerMessageId) {
+      await tx
+        .update(orderUpdates)
+        .set({
+          status: nextStatus,
+          lastError: mapped?.errorCode ?? null,
+          updatedAt: new Date(),
+        })
+        .where(eq(orderUpdates.resendEmailId, input.providerMessageId));
+    }
 
     return {
       received: true,

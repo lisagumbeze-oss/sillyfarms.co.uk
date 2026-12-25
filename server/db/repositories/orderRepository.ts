@@ -676,6 +676,7 @@ export async function updateAdminOrderStatus(input: {
   ipAddress?: string | null;
   reason?: string | null;
   trackingNumber?: string | null;
+  emailMode?: 'auto' | 'linked-update';
 }): Promise<OrderRow | null> {
   const db = requireDb();
 
@@ -726,22 +727,26 @@ export async function updateAdminOrderStatus(input: {
   });
 
   // Strict rule: status-change emails go to the CUSTOMER ONLY (never admin, never CC/BCC)
+  // When triggered via linked-update from Admin Order Update Emails, suppress the automatic email
+  // so only ONE customer email is sent.
   try {
-    const statusEmail = buildCustomerOrderStatusEmail({
-      order: updated,
-      newStatus: input.status,
-      trackingNumber: input.trackingNumber,
-      reason: input.reason,
-    });
-    if (statusEmail) {
-      await emailService.sendTransactionalEmail({
-        to: updated.customerEmail,
-        templateName: statusEmail.templateName,
-        idempotencyKey: `order:${updated.id}:${input.status}:customer`,
-        subject: statusEmail.subject,
-        html: statusEmail.html,
-        text: statusEmail.text,
+    if (input.emailMode !== 'linked-update') {
+      const statusEmail = buildCustomerOrderStatusEmail({
+        order: updated,
+        newStatus: input.status,
+        trackingNumber: input.trackingNumber,
+        reason: input.reason,
       });
+      if (statusEmail) {
+        await emailService.sendTransactionalEmail({
+          to: updated.customerEmail,
+          templateName: statusEmail.templateName,
+          idempotencyKey: `order:${updated.id}:${input.status}:customer`,
+          subject: statusEmail.subject,
+          html: statusEmail.html,
+          text: statusEmail.text,
+        });
+      }
     }
 
     const env = getServerEnv();

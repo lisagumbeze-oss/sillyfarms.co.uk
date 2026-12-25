@@ -19,6 +19,7 @@ export type AdminPermission =
   | 'documents:read'
   | 'documents:write'
   | 'audit:read'
+  | 'orders:email_customer'
   | 'users:manage'
   | 'settings:read';
 
@@ -34,6 +35,7 @@ const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
     'documents:read',
     'documents:write',
     'audit:read',
+    'orders:email_customer',
     'users:manage',
     'settings:read',
   ],
@@ -47,6 +49,7 @@ const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
     'documents:read',
     'documents:write',
     'audit:read',
+    'orders:email_customer',
     'settings:read',
   ],
   COMPLIANCE_REVIEWER: [
@@ -74,6 +77,7 @@ const ROLE_PERMISSIONS: Record<AdminRole, readonly AdminPermission[]> = {
     'products:read',
     'suppliers:read',
     'compliance:read',
+    'orders:email_customer',
     'settings:read',
   ],
 };

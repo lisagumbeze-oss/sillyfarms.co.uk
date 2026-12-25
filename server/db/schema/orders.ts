@@ -92,5 +92,68 @@ export const orders = pgTable(
   ]
 );
 
+export const orderShipments = pgTable(
+  'order_shipments',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    carrier: varchar('carrier', { length: 80 }).notNull(),
+    trackingNumber: varchar('tracking_number', { length: 140 }).notNull(),
+    trackingUrl: varchar('tracking_url', { length: 500 }),
+    shippedDate: varchar('shipped_date', { length: 40 }),
+    estimatedDelivery: varchar('estimated_delivery', { length: 80 }),
+    itemsJson: jsonb('items_json').$type<OrderItemSnapshot[]>().notNull().default([]),
+    createdByAdminId: uuid('created_by_admin_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [index('order_shipments_order_idx').on(table.orderId, table.createdAt)]
+);
+
+export interface OrderUpdateAttachmentMeta {
+  readonly name: string;
+  readonly type: string;
+  readonly size: number;
+}
+
+export const orderUpdates = pgTable(
+  'order_updates',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    orderId: uuid('order_id')
+      .notNull()
+      .references(() => orders.id, { onDelete: 'cascade' }),
+    adminUserId: uuid('admin_user_id').notNull(),
+    adminEmail: varchar('admin_email', { length: 255 }).notNull(),
+    type: varchar('type', { length: 32 }).notNull(),
+    subtype: varchar('subtype', { length: 64 }).notNull(),
+    structuredFields: jsonb('structured_fields').$type<Record<string, unknown>>().notNull().default({}),
+    note: text('note'),
+    subject: varchar('subject', { length: 200 }).notNull(),
+    recipient: varchar('recipient', { length: 255 }).notNull(),
+    locale: varchar('locale', { length: 16 }).notNull().default('en-GB'),
+    attachments: jsonb('attachments').$type<OrderUpdateAttachmentMeta[]>().notNull().default([]),
+    linkedStatusChange: varchar('linked_status_change', { length: 32 }),
+    copyToAdmin: boolean('copy_to_admin').notNull().default(false),
+    renderedHtmlHash: varchar('rendered_html_hash', { length: 64 }).notNull(),
+    renderedHtml: text('rendered_html').notNull(),
+    renderedText: text('rendered_text').notNull(),
+    status: varchar('status', { length: 32 }).notNull().default('QUEUED'),
+    resendEmailId: varchar('resend_email_id', { length: 160 }),
+    idempotencyKey: varchar('idempotency_key', { length: 180 }).notNull(),
+    attempts: integer('attempts').notNull().default(1),
+    lastError: text('last_error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    index('order_updates_order_created_idx').on(table.orderId, table.createdAt),
+    index('order_updates_resend_id_idx').on(table.resendEmailId),
+  ]
+);
+
 export type PaymentSettingsRow = typeof paymentSettings.$inferSelect;
 export type OrderRow = typeof orders.$inferSelect;
+export type OrderShipmentRow = typeof orderShipments.$inferSelect;
+export type OrderUpdateRow = typeof orderUpdates.$inferSelect;
