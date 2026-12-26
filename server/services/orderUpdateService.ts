@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { and, desc, eq, gte } from 'drizzle-orm';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import { getServerEnv } from '../config/env.ts';
 import { requireDb } from '../db/client.ts';
 import { appendAuditLog } from '../db/repositories/adminRepository.ts';
 import {
@@ -35,16 +36,13 @@ export function isAdminOrderUpdatesEnabled(): boolean {
 }
 
 interface StoredPreview {
-  readonly previewId: string;
   readonly orderId: string;
   readonly adminUserId: string;
   readonly renderedHtmlHash: string;
   readonly subject: string;
   readonly html: string;
   readonly text: string;
-  readonly templateName: RenderOrderUpdateInput['type'] extends string
-    ? ReturnType<typeof renderAdminOrderUpdateEmail>['templateName']
-    : never;
+  readonly templateName: ReturnType<typeof renderAdminOrderUpdateEmail>['templateName'];
   readonly type: OrderUpdateType;
   readonly subtype: string;
   readonly fields: RenderOrderUpdateInput['fields'];
@@ -53,14 +51,47 @@ interface StoredPreview {
   readonly expiresAt: number;
 }
 
-const previewStore = new Map<string, StoredPreview>();
+function getPreviewSigningKey(): string {
+  const env = getServerEnv();
+  return (
+    env.adminBootstrapSecret ||
+    env.resendWebhookSecret ||
+    process.env.SESSION_SECRET ||
+    'sf-preview-fallback-dev-key'
+  );
+}
 
-function pruneExpiredPreviews(): void {
-  const now = Date.now();
-  for (const [key, val] of previewStore.entries()) {
-    if (val.expiresAt < now) {
-      previewStore.delete(key);
+function signPreviewPayload(payload: StoredPreview): string {
+  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto
+    .createHmac('sha256', getPreviewSigningKey())
+    .update(encoded)
+    .digest('base64url');
+  return `${encoded}.${sig}`;
+}
+
+function verifyPreviewToken(token: string): StoredPreview | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [encoded, sig] = parts;
+  if (!encoded || !sig) return null;
+  const expectedSig = crypto
+    .createHmac('sha256', getPreviewSigningKey())
+    .update(encoded)
+    .digest('base64url');
+  const sigBuf = Buffer.from(sig);
+  const expectedBuf = Buffer.from(expectedSig);
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+  try {
+    const parsed = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8')) as StoredPreview;
+    if (!parsed || typeof parsed.expiresAt !== 'number' || parsed.expiresAt < Date.now()) {
+      return null;
     }
+    return parsed;
+  } catch {
+    return null;
   }
 }
 
@@ -182,7 +213,6 @@ export interface PreviewOrderUpdateRequest {
 
 export async function previewOrderUpdate(input: PreviewOrderUpdateRequest) {
   const db = requireDb();
-  pruneExpiredPreviews();
 
   const [order] = await db
     .select()
@@ -299,10 +329,7 @@ export async function previewOrderUpdate(input: PreviewOrderUpdateRequest) {
   });
 
   const renderedHtmlHash = sha256Hex(`${rendered.subject}\n${rendered.html}`);
-  const previewId = crypto.randomUUID();
-
-  previewStore.set(previewId, {
-    previewId,
+  const previewId = signPreviewPayload({
     orderId: order.id,
     adminUserId: input.adminUserId,
     renderedHtmlHash,
@@ -337,8 +364,7 @@ export async function sendTestOrderUpdate(input: {
   adminUserId: string;
   adminEmail: string;
 }) {
-  pruneExpiredPreviews();
-  const stored = previewStore.get(input.previewId);
+  const stored = verifyPreviewToken(input.previewId);
   if (!stored || stored.orderId !== input.orderId || stored.adminUserId !== input.adminUserId) {
     const err = new Error('Preview expired or invalid. Please preview again.') as Error & {
       status?: number;
@@ -350,7 +376,7 @@ export async function sendTestOrderUpdate(input: {
   const result = await emailService.sendTransactionalEmail({
     to: input.adminEmail,
     templateName: stored.templateName,
-    idempotencyKey: `order-update-test:${stored.previewId}:${Date.now()}`,
+    idempotencyKey: `order-update-test:${stored.renderedHtmlHash}:${Date.now()}`,
     subject: sanitizeEmailHeader(`[TEST] ${stored.subject}`, 180),
     html: stored.html,
     text: stored.text,
@@ -363,7 +389,7 @@ export async function sendTestOrderUpdate(input: {
     action: 'ORDER_UPDATE_TEST_SENT',
     targetType: 'order',
     targetId: input.orderId,
-    details: { previewId: input.previewId, status: result.status },
+    details: { renderedHtmlHash: stored.renderedHtmlHash, status: result.status },
     ipAddress: null,
   });
 
@@ -383,9 +409,8 @@ export async function sendConfirmedOrderUpdate(input: {
   attachments?: readonly { filename: string; contentBase64: string }[];
 }) {
   const db = requireDb();
-  pruneExpiredPreviews();
 
-  const stored = previewStore.get(input.previewId);
+  const stored = verifyPreviewToken(input.previewId);
   if (
     !stored ||
     stored.orderId !== input.orderId ||
@@ -607,8 +632,6 @@ export async function sendConfirmedOrderUpdate(input: {
     },
     ipAddress: input.ipAddress ?? null,
   });
-
-  previewStore.delete(input.previewId);
 
   return {
     update: createdUpdate,

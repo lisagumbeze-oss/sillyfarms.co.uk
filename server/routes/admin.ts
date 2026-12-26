@@ -1634,7 +1634,7 @@ adminRouter.post(
 );
 
 const orderUpdateTestSchema = z.object({
-  previewId: z.string().uuid(),
+  previewId: z.string().min(10).max(20000),
 });
 
 adminRouter.post(
@@ -1666,7 +1666,7 @@ adminRouter.post(
 );
 
 const orderUpdateSendSchema = z.object({
-  previewId: z.string().uuid(),
+  previewId: z.string().min(10).max(20000),
   updateId: z.string().uuid(),
   renderedHtmlHash: z.string().length(64),
   copyToAdmin: z.boolean().optional(),
