@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T16:11:15.750Z",
+  "updatedAt": "2026-12-28T19:39:54.170Z",
   "totalWeeks": 12,
   "entries": [
     {
@@ -190,12 +190,12 @@
       "keyword": "winter mushroom deals",
       "contentType": "buying-guide",
       "targetPage": "/deals",
-      "status": "queued",
+      "status": "published",
       "url": "/blog/winter-mushroom-deals-how-to-choose-order-in-the-uk",
-      "wordCount": 0,
+      "wordCount": 597,
       "gatePassed": true,
       "gateErrors": [],
-      "imageUrl": "/images/brand/hero-desktop.webp",
+      "imageUrl": "/images/collections/silly-bars.webp",
       "promotionChecklist": [
         "Share link on Silly Farms UK dispatch newsletter",
         "Post snippet & CTA on WhatsApp broadcast",
@@ -230,12 +230,12 @@
       "keyword": "Silly Farms apparel",
       "contentType": "buying-guide",
       "targetPage": "/collections/clothing",
-      "status": "queued",
+      "status": "published",
       "url": "/blog/silly-farms-apparel-how-to-choose-order-in-the-uk",
-      "wordCount": 0,
+      "wordCount": 597,
       "gatePassed": true,
       "gateErrors": [],
-      "imageUrl": "/images/brand/hero-desktop.webp",
+      "imageUrl": "/images/collections/clothing.webp",
       "promotionChecklist": [
         "Share link on Silly Farms UK dispatch newsletter",
         "Post snippet & CTA on WhatsApp broadcast",
