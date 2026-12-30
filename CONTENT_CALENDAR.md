@@ -1,6 +1,6 @@
 # Silly Farms UK — 12-Week Auto-Blog Content Calendar
 
-Updated: 2026-12-28T19:39:54.171Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
+Updated: 2026-12-30T16:45:04.705Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
 
 | Week | Publish Date | Title | Keyword | Type | Target Page | Status |
 |---|---|---|---|---|---|---|
@@ -16,20 +16,20 @@ Updated: 2026-12-28T19:39:54.171Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09
 | W4 | 2027-01-18 | Winter Mushroom Deals: How to Choose & Order in the UK | `winter mushroom deals` | buying-guide | `/deals` | **published** |
 | W4 | 2027-01-20 | Buy Mushroom Chocolate With Crypto: How to Choose & Order in the UK | `buy mushroom chocolate with crypto` | buying-guide | `/how-to-pay-with-crypto` | **queued** |
 | W4 | 2027-01-22 | Silly Farms Apparel: How to Choose & Order in the UK | `Silly Farms apparel` | buying-guide | `/collections/clothing` | **published** |
-| W5 | 2027-01-25 | Functional Mushroom Chocolate: How to Choose & Order in the UK | `functional mushroom chocolate` | buying-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
-| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom Chocolate | `functional mushroom chocolate` | how-to-guide | `/about` | **queued** |
+| W5 | 2027-01-25 | Functional Mushroom Chocolate: How to Choose & Order in the UK | `functional mushroom chocolate` | buying-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
+| W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
 | W9 | 2027-02-26 | Silly Farms: Delivery, Pricing & Bundle Guide | `silly farms` | comparison-faq | `/` | **queued** |
 | W10 | 2027-03-01 | Silly Farms Mushroom Chocolate: Delivery, Pricing & Bundle Guide | `silly farms mushroom chocolate` | comparison-faq | `/collections/silly-bars` | **queued** |
 | W10 | 2027-03-03 | Silly Farms Dubai Chocolate: Delivery, Pricing & Bundle Guide | `silly farms dubai chocolate` | comparison-faq | `/products/dubai-chocolate` | **queued** |
