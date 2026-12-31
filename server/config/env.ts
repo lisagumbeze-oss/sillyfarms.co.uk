@@ -29,6 +29,9 @@ export interface ServerEnvironmentConfig {
   readonly emailNotificationsEnabled: boolean;
   readonly blobReadWriteToken: string | null;
   readonly catalogueProvider: 'postgres' | 'mock';
+  readonly whatsappNumber: string | null;
+  readonly telegramUsername: string | null;
+  readonly contactTokenSecret: string;
 }
 
 function parsePort(rawPort: string | undefined): number {
@@ -96,6 +99,30 @@ function resolveCatalogueProvider(options: {
   }
 
   return 'postgres';
+}
+
+function normalizeWhatsAppNumber(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const digits = raw.replace(/[\s\-()+]/g, '').trim();
+  if (!/^[1-9]\d{7,14}$/.test(digits)) {
+    return null;
+  }
+  return digits;
+}
+
+function normalizeTelegramUsername(raw: string | undefined): string | null {
+  if (!raw) return null;
+  const cleaned = raw
+    .trim()
+    .replace(/^https?:\/\/t\.me\//i, '')
+    .replace(/^t\.me\//i, '')
+    .replace(/^@/, '')
+    .split(/[/?#]/)[0]
+    ?.trim();
+  if (!cleaned || !/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(cleaned)) {
+    return null;
+  }
+  return cleaned;
 }
 
 export function getServerEnv(): ServerEnvironmentConfig {
@@ -166,5 +193,11 @@ export function getServerEnv(): ServerEnvironmentConfig {
       isVercel,
       vercelEnv,
     }),
+    whatsappNumber: normalizeWhatsAppNumber(process.env.WHATSAPP_NUMBER),
+    telegramUsername: normalizeTelegramUsername(process.env.TELEGRAM_USERNAME),
+    contactTokenSecret:
+      process.env.CONTACT_TOKEN_SECRET?.trim() ||
+      rawBootstrapSecret ||
+      'sf-uk-contact-order-token-dev-secret',
   };
 }

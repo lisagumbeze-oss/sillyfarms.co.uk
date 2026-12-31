@@ -68,6 +68,8 @@ seoRouter.get('/robots.txt', (_req, res) => {
     'Disallow: /admin/',
     'Disallow: /api/',
     'Disallow: /checkout',
+    'Disallow: /contact/whatsapp',
+    'Disallow: /contact/telegram',
     '',
     `Sitemap: ${env.appUrl}/sitemap.xml`,
   ];

@@ -1,5 +1,6 @@
 import { ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ContactChannelButtons } from '../../components/contact/ContactChannelButtons.tsx';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
 import { DEFAULT_WHOLESALE_CONFIG, isWholesaleEligible } from '../../config/wholesale.ts';
 import { REFERENCE_FLAVOR_META } from '../../data/referenceContent.ts';
@@ -123,6 +124,24 @@ export function ProductCard({ product, compactMobile = false }: ProductCardProps
               Details
             </Link>
           </div>
+        </div>
+
+        {/* Reserved compact chat enquiry icon row (always visible, 44px touch targets) */}
+        <div className="mt-2 flex min-h-[44px] items-center justify-between gap-2 border-t border-white/8 pt-1.5">
+          <span className="text-[11px] font-medium text-white/50">Ask about this</span>
+          <ContactChannelButtons
+            variant="card"
+            location="shop_card"
+            productId={product.id}
+            productName={product.name}
+            category={product.category}
+            pageType="shop_card"
+            linkParams={{
+              productSlug: product.slug,
+              variantId: primaryVariant?.id,
+              quantity: 1,
+            }}
+          />
         </div>
       </div>
     </article>

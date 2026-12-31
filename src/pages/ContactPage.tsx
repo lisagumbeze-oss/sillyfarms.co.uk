@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Globe, Mail, MapPin } from 'lucide-react';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
-import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 
@@ -158,21 +158,20 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5 p-5">
-                <WhatsAppIcon className="mt-0.5 h-5 w-5 text-[#25D366] shrink-0" />
-                <div>
-                  <p className="text-xs font-medium text-[var(--sf-text-muted)]">
-                    WhatsApp Support
-                  </p>
-                  <a
-                    href={STORE_CONFIG.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-0.5 inline-block text-sm font-semibold text-[#25D366] hover:underline underline-offset-4"
-                  >
-                    Chat with us on WhatsApp →
-                  </a>
-                </div>
+              <div className="space-y-3 p-5">
+                <p className="text-xs font-medium text-[var(--sf-text-muted)]">
+                  Instant Messaging Support
+                </p>
+                <ContactChannelButtons
+                  variant="labelled"
+                  location="contact_page"
+                  pageType="contact"
+                  linkParams={{
+                    context: 'contact',
+                    path: '/contact',
+                    pageTitle: 'Contact Silly Farms UK',
+                  }}
+                />
               </div>
             </div>
           </div>

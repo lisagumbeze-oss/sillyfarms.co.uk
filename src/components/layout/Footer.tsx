@@ -2,8 +2,8 @@ import { Mail, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { FOOTER_LINK_GROUPS } from '../../config/navigation.ts';
 import { STORE_CONFIG } from '../../config/store.ts';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons.tsx';
 import { Container } from '../ui/Container.tsx';
-import { WhatsAppIcon } from '../ui/WhatsAppIcon.tsx';
 
 export function Footer() {
   return (
@@ -31,7 +31,7 @@ export function Footer() {
             </p>
 
             <div className="pt-1 space-y-2 text-sm">
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${STORE_CONFIG.email}`}
                   className="inline-flex items-center gap-2 font-medium text-[#ffd875] hover:underline underline-offset-4"
@@ -39,16 +39,12 @@ export function Footer() {
                   <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{STORE_CONFIG.email}</span>
                 </a>
-                <a
-                  href={STORE_CONFIG.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat with Silly Farms UK on WhatsApp"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#25D366] hover:underline underline-offset-4"
-                >
-                  <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                  <span>WhatsApp</span>
-                </a>
+                <ContactChannelButtons
+                  variant="card"
+                  location="footer"
+                  linkParams={{ context: 'general', path: '/' }}
+                  pageType="footer"
+                />
               </div>
               <p className="text-xs text-white/45">
                 {STORE_CONFIG.baseUrl} · United Kingdom (GBP £)

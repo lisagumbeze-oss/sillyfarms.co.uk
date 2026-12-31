@@ -340,7 +340,7 @@ export function SocialProofToast() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={`fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-[336px] z-40 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity motion-reduce:translate-y-0 ${
+      className={`fixed bottom-[calc(env(safe-area-inset-bottom,0px)+176px)] left-3 right-3 sm:bottom-5 sm:left-[84px] sm:right-auto sm:w-[336px] z-40 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity motion-reduce:translate-y-0 ${
         visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
       }`}
     >

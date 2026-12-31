@@ -16,9 +16,11 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
+import { useContactPageContext } from '../components/contact/ContactPageContext.tsx';
 import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
-import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
+import { encodeContactItemsParam } from '../config/contactChannels.ts';
 import { STORE_CONFIG } from '../config/store.ts';
 import {
   calculateWholesaleBasketSummary,
@@ -480,9 +482,29 @@ export function WholesalePage() {
   };
 
   const sampleBaseMinor = allVariantRows[0]?.basePriceMinorUnits ?? 1999;
-  const whatsappHref = `${STORE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-    `Hi ${STORE_CONFIG.name}, I'd like to discuss a wholesale / bulk order on ${STORE_CONFIG.domain}.`
-  )}`;
+  const { setActiveContext } = useContactPageContext();
+
+  const wholesaleItemsParam = encodeContactItemsParam(
+    summary.lines.map((l) => ({
+      productSlug: l.productSlug,
+      variantId: l.variantId,
+      quantity: l.quantity,
+    }))
+  );
+  const wholesaleLinkParams = {
+    context: 'wholesale' as const,
+    items: wholesaleItemsParam || undefined,
+    category: categoryFilter !== 'ALL' ? categoryFilter : undefined,
+    path: '/wholesale',
+  };
+
+  useEffect(() => {
+    setActiveContext({
+      linkParams: wholesaleLinkParams,
+      pageType: 'wholesale',
+    });
+    return () => setActiveContext(null);
+  }, [wholesaleItemsParam, categoryFilter, setActiveContext]);
 
   return (
     <div className="bg-black py-10 lg:py-14 text-white">
@@ -888,6 +910,18 @@ export function WholesalePage() {
                     <span>Send invoice by email</span>
                   </button>
 
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/60 px-3.5 py-2">
+                    <span className="text-[11px] font-medium text-white/65">
+                      Ask wholesale desk
+                    </span>
+                    <ContactChannelButtons
+                      variant="card"
+                      location="wholesale"
+                      pageType="wholesale"
+                      linkParams={wholesaleLinkParams}
+                    />
+                  </div>
+
                   {summary.lines.length > 0 ? (
                     <div className="flex items-center justify-between pt-1 text-[11px]">
                       <button
@@ -970,15 +1004,14 @@ export function WholesalePage() {
             <p className="text-sm leading-relaxed text-white/70">
               Ordering 500+ units or recurring monthly stock? Send our UK wholesale desk your target quantities and we will reply with lead times and pallet/carton scheduling.
             </p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sf-btn-press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 text-xs font-bold text-white hover:bg-[#1ebe5d]"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-white" />
-              <span>Chat Wholesale Desk on WhatsApp</span>
-            </a>
+            <ContactChannelButtons
+              variant="labelled"
+              location="wholesale"
+              pageType="wholesale"
+              whatsappLabel="Wholesale on WhatsApp"
+              telegramLabel="Wholesale on Telegram"
+              linkParams={wholesaleLinkParams}
+            />
           </div>
 
           <form onSubmit={handleInquirySubmit} className="lg:col-span-7 space-y-3">

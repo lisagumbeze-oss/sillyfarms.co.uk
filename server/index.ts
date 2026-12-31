@@ -6,6 +6,7 @@ import { catalogueRouter } from './routes/catalogue.ts';
 import { catalogueImportRouter } from './routes/catalogueImport.ts';
 import { checkoutRouter } from './routes/checkout.ts';
 import { contactRouter } from './routes/contact.ts';
+import { contactChannelsRouter } from './routes/contactChannels.ts';
 import { mediaRouter } from './routes/media.ts';
 import { seoRouter } from './routes/seo.ts';
 import { socialProofRouter } from './routes/socialProof.ts';
@@ -46,6 +47,7 @@ export function createApiApp(): express.Express {
   app.use('/api', storeRouter);
   app.use('/api', catalogueRouter);
   app.use('/api', contactRouter);
+  app.use('/', contactChannelsRouter);
   app.use('/', seoRouter);
 
   app.use('/api', (_req, res) => {

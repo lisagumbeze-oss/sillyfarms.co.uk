@@ -2,6 +2,9 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AgeGateModal } from '../components/layout/AgeGateModal.tsx';
 import { AnnouncementBar } from '../components/layout/AnnouncementBar.tsx';
+import { ContactIconSprite } from '../components/contact/ContactIconSprite.tsx';
+import { ContactPageProvider } from '../components/contact/ContactPageContext.tsx';
+import { FloatingContactDock } from '../components/contact/FloatingContactDock.tsx';
 import { Footer } from '../components/layout/Footer.tsx';
 import { Header } from '../components/layout/Header.tsx';
 import { InternalLinkMesh } from '../components/seo/InternalLinkMesh.tsx';
@@ -79,13 +82,16 @@ function StorefrontRoutes() {
   const showLinkMesh = !['/checkout', '/cart', '/search'].some((p) => pathname.startsWith(p));
 
   return (
-    <div className="sf-storefront flex min-h-screen flex-col bg-[var(--sf-bg-canvas)] text-[var(--sf-text-primary)]">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--sf-radius-md)] focus:bg-[var(--sf-accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black"
-      >
-        Skip to main content
-      </a>
+    <ContactPageProvider>
+      <div className="sf-storefront relative flex min-h-screen flex-col bg-[var(--sf-bg-canvas)] text-[var(--sf-text-primary)]">
+        <ContactIconSprite />
+        <div id="page-top-anchor" tabIndex={-1} className="sr-only outline-none" />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--sf-radius-md)] focus:bg-[var(--sf-accent-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-black"
+        >
+          Skip to main content
+        </a>
 
       <AnnouncementBar />
       <Header />
@@ -139,10 +145,12 @@ function StorefrontRoutes() {
 
       {showLinkMesh ? <InternalLinkMesh currentPath={pathname} /> : null}
       <Footer />
+      <FloatingContactDock />
       <CartDrawer />
       <SocialProofToast />
       <AgeGateModal />
-    </div>
+      </div>
+    </ContactPageProvider>
   );
 }
 

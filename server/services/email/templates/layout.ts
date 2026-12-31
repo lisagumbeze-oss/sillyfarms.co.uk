@@ -68,7 +68,11 @@ export function renderBrandedEmailLayout(options: {
             </tr>
             <tr>
               <td style="background-color:#F2F0EA;border-top:1px solid #E2DFD6;padding:18px 28px;">
-                <p style="margin:0;font-size:12px;line-height:1.5;color:#637068;">${safeFooter}</p>
+                <p style="margin:0 0 10px 0;font-size:12px;line-height:1.5;color:#637068;">${safeFooter}</p>
+                <p style="margin:0;font-size:12px;line-height:1.5;">
+                  <a href="https://sillyfarms.co.uk/contact/whatsapp?ctx=email&amp;loc=email" rel="noopener noreferrer nofollow" style="display:inline-block;margin-right:10px;padding:6px 12px;border-radius:999px;background-color:#25D366;color:#FFFFFF;font-weight:600;text-decoration:none;">WhatsApp Support</a>
+                  <a href="https://sillyfarms.co.uk/contact/telegram?ctx=email&amp;loc=email" rel="noopener noreferrer nofollow" style="display:inline-block;padding:6px 12px;border-radius:999px;background-color:#229ED9;color:#FFFFFF;font-weight:600;text-decoration:none;">Telegram Support</a>
+                </p>
               </td>
             </tr>
           </table>

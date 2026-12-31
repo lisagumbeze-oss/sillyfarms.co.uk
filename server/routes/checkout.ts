@@ -12,6 +12,7 @@ import {
 } from '../db/repositories/orderRepository.ts';
 import { getClientIp } from '../middleware/adminAuth.ts';
 import { sanitizePlainText } from '../middleware/security.ts';
+import { signOrderContactToken } from '../services/contactChannelsService.ts';
 import { checkPersistentRateLimit, recordRateLimitFailure } from '../services/rateLimiter.ts';
 
 export const checkoutRouter = Router();
@@ -157,6 +158,7 @@ checkoutRouter.post('/orders', async (req, res, next) => {
         currency: result.order.currency,
         items: result.order.itemsJson,
         createdAt: result.order.createdAt,
+        contactOrderToken: signOrderContactToken(result.order.orderNumber),
       },
       paymentInstructions: result.paymentInstructions,
     });

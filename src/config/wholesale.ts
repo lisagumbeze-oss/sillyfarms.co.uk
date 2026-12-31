@@ -24,7 +24,6 @@ export interface WholesaleConfig {
     readonly sellerName: string;
     readonly sellerEmail: string;
     readonly sellerWebsite: string;
-    readonly whatsappUrl: string;
     readonly terms: string;
   };
 }
@@ -53,7 +52,6 @@ export const DEFAULT_WHOLESALE_CONFIG: WholesaleConfig = {
     sellerName: 'Silly Farms UK',
     sellerEmail: 'info@sillyfarms.co.uk',
     sellerWebsite: 'https://sillyfarms.co.uk',
-    whatsappUrl: 'https://wa.me/447456046099',
     terms:
       'Proforma invoice valid for 7 days. Stock is subject to availability at checkout. This is a price quote and not a receipt or tax invoice.',
   },

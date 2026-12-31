@@ -4,7 +4,7 @@ import { ArrowRight, Search, X } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { MORE_MENU_GROUPS, PRIMARY_NAV_LINKS } from '../../config/navigation.ts';
 import { STORE_CONFIG } from '../../config/store.ts';
-import { WhatsAppIcon } from '../ui/WhatsAppIcon.tsx';
+import { ContactChannelButtons } from '../contact/ContactChannelButtons.tsx';
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -158,15 +158,12 @@ export function MobileNavigation({ isOpen, onClose }: MobileNavigationProps) {
               <p>https://{STORE_CONFIG.domain}</p>
               <p>{STORE_CONFIG.email}</p>
             </div>
-            <a
-              href={STORE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Chat with us on WhatsApp"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#25D366] hover:bg-white/15"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-            </a>
+            <ContactChannelButtons
+              variant="card"
+              location="mobile_menu"
+              linkParams={{ context: 'general', path: pathname }}
+              pageType="mobile_menu"
+            />
           </div>
         </div>
       </div>

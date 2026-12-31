@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /contact/whatsapp
+Disallow: /contact/telegram
 
 Sitemap: https://www.sillyfarms.co.uk/sitemap.xml

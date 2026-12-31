@@ -40,6 +40,16 @@
   }
 }
 
+:root {
+  --floating-bottom-offset: 16px;
+}
+
+@media (max-width: 1023px) {
+  .sf-has-mobile-bar {
+    --floating-bottom-offset: 72px;
+  }
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }

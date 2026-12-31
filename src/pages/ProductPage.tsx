@@ -5,11 +5,15 @@ import {
   ChevronRight,
   ExternalLink,
   FlaskConical,
+  Minus,
+  Plus,
   ShieldAlert,
   ShieldCheck,
   ShoppingBag,
 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
+import { useContactPageContext } from '../components/contact/ContactPageContext.tsx';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Accordion } from '../components/ui/Accordion.tsx';
@@ -62,12 +66,14 @@ function formatVariantPrice(variant: { price: number; priceMinorUnits?: number }
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const { addItem } = useCart();
+  const { setActiveContext } = useContactPageContext();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [collections, setCollections] = useState<readonly CollectionWithCount[]>([]);
   const [related, setRelated] = useState<readonly Product[]>([]);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState<string>('');
+  const [quantity, setQuantity] = useState<number>(1);
   const [eligibilityCheck, setEligibilityCheck] =
     useState<PurchaseEligibilityResult | null>(null);
   const [loading, setLoading] = useState(true);
@@ -89,6 +95,7 @@ export function ProductPage() {
     setLoadError(false);
     setEligibilityCheck(null);
     setSelectedImageIndex(0);
+    setQuantity(1);
 
     commerceProvider
       .getProductBySlug(slug)
@@ -135,6 +142,27 @@ export function ProductPage() {
   const selectedVariant =
     product?.variants.find((v) => v.id === selectedVariantId) ??
     product?.variants[0];
+
+  // Keep the floating dock synced with the live product, variant, and quantity
+  useEffect(() => {
+    if (!product) {
+      setActiveContext(null);
+      return;
+    }
+    setActiveContext({
+      linkParams: {
+        productSlug: product.slug,
+        variantId: selectedVariant?.id,
+        quantity,
+      },
+      productId: product.id,
+      productName: product.name,
+      category: product.category,
+      pageType: 'product',
+      mobileBottomOffsetPx: 72,
+    });
+    return () => setActiveContext(null);
+  }, [product, quantity, selectedVariant?.id, setActiveContext]);
 
   const handleRunEligibilityCheck = async () => {
     if (!product || !selectedVariant) return;
@@ -638,19 +666,66 @@ export function ProductPage() {
                   </div>
                 ) : null}
 
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="lg"
-                  disabled={!selectedVariant}
-                  onClick={() => selectedVariant && addItem(product, selectedVariant, 1)}
-                  className="w-full rounded-full font-semibold"
-                >
-                  <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    Add to Bag{selectedVariant ? ` · ${formatVariantPrice(selectedVariant)}` : ''}
+                <div className="flex items-center gap-3">
+                  <div className="inline-flex min-h-[46px] items-center rounded-full border border-[var(--sf-border-strong)] bg-[var(--sf-bg-canvas)]">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="flex h-11 w-10 items-center justify-center text-[var(--sf-text-secondary)] hover:text-[var(--sf-text-primary)] cursor-pointer"
+                    >
+                      <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <span
+                      aria-live="polite"
+                      className="w-8 text-center text-sm font-semibold tabular-nums text-[var(--sf-text-primary)]"
+                    >
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                      aria-label="Increase quantity"
+                      className="flex h-11 w-10 items-center justify-center text-[var(--sf-text-secondary)] hover:text-[var(--sf-text-primary)] cursor-pointer"
+                    >
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    disabled={!selectedVariant}
+                    onClick={() => selectedVariant && addItem(product, selectedVariant, quantity)}
+                    className="flex-1 rounded-full font-semibold"
+                  >
+                    <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      Add to Bag{selectedVariant ? ` · ${formatVariantPrice(selectedVariant)}` : ''}
+                    </span>
+                  </Button>
+                </div>
+
+                {/* Product-aware WhatsApp & Telegram enquiry icons */}
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--sf-border-hairline)] bg-[var(--sf-bg-canvas)]/70 px-4 py-2.5">
+                  <span className="text-xs font-medium text-[var(--sf-text-secondary)]">
+                    Ask about this product
                   </span>
-                </Button>
+                  <ContactChannelButtons
+                    variant="product"
+                    location="product_page"
+                    productId={product.id}
+                    productName={product.name}
+                    category={product.category}
+                    pageType="product"
+                    linkParams={{
+                      productSlug: product.slug,
+                      variantId: selectedVariant?.id,
+                      quantity,
+                    }}
+                  />
+                </div>
 
                 {REFERENCE_FLAVOR_META[product.slug]?.coaPdfUrl ? (
                   <a

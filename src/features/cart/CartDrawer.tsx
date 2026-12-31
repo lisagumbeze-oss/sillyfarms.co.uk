@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ContactChannelButtons } from '../../components/contact/ContactChannelButtons.tsx';
 import { MediaFrame } from '../../components/ui/MediaFrame.tsx';
+import { encodeContactItemsParam } from '../../config/contactChannels.ts';
 import { getActiveTierForQuantity, getNextTier } from '../../config/wholesale.ts';
 import {
   calculateSeasonalPromoDiscount,
@@ -267,6 +269,28 @@ export function CartDrawer() {
 
         {/* Footer */}
         <div className="border-t border-white/12 bg-black px-6 py-5 space-y-4">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#111111] px-3.5 py-2">
+            <span className="text-xs font-medium text-white/70">
+              Need help with your order?
+            </span>
+            <ContactChannelButtons
+              variant="card"
+              location="cart"
+              pageType="cart"
+              linkParams={{
+                context: 'cart',
+                items: encodeContactItemsParam(
+                  summary.items.map((i) => ({
+                    productSlug: i.productSlug,
+                    variantId: i.variantId,
+                    quantity: i.quantity,
+                  }))
+                ),
+                path: '/checkout',
+              }}
+            />
+          </div>
+
           <div className="flex items-center justify-between text-sm">
             <span className="text-white/70">Estimated Subtotal (GBP)</span>
             <span className="text-base font-semibold tabular-nums text-white">

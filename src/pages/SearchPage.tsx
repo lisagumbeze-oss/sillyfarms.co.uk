@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
 import { Button } from '../components/ui/Button.tsx';
 import { Container } from '../components/ui/Container.tsx';
 import { EmptyState } from '../components/ui/EmptyState.tsx';
@@ -137,19 +138,34 @@ export function SearchPage() {
                   : 'All catalogue items are currently awaiting compliance verification before public release. Browse our departments or review our publication standards.'
               }
               action={
-                <div className="flex flex-wrap justify-center gap-3">
-                  {activeQuery ? (
-                    <Button variant="outline" onClick={clearSearch}>
-                      Clear Search
-                    </Button>
-                  ) : null}
-                  <Link
-                    to="/collections"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--sf-radius-md)] bg-[var(--sf-accent-primary)] px-5 text-sm font-medium text-[var(--sf-text-inverse)] hover:bg-[var(--sf-accent-primary-hover)] transition-colors"
-                  >
-                    <span>Browse Departments</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
+                <div className="flex flex-col items-center gap-4">
+                  <div className="flex flex-wrap justify-center gap-3">
+                    {activeQuery ? (
+                      <Button variant="outline" onClick={clearSearch}>
+                        Clear Search
+                      </Button>
+                    ) : null}
+                    <Link
+                      to="/collections"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--sf-radius-md)] bg-[var(--sf-accent-primary)] px-5 text-sm font-medium text-[var(--sf-text-inverse)] hover:bg-[var(--sf-accent-primary-hover)] transition-colors"
+                    >
+                      <span>Browse Departments</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <div className="flex items-center gap-3 pt-1">
+                    <span className="text-xs text-[var(--sf-text-muted)]">Can&apos;t find it? Ask our team:</span>
+                    <ContactChannelButtons
+                      variant="card"
+                      location="search_empty"
+                      pageType="search"
+                      linkParams={{
+                        context: 'search',
+                        path: '/search',
+                        pageTitle: activeQuery ? `Search: ${activeQuery}` : 'Storefront Search',
+                      }}
+                    />
+                  </div>
                 </div>
               }
             />

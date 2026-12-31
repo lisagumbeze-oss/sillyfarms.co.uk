@@ -8,10 +8,10 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
 import { QuestionFaqSection } from '../components/seo/QuestionFaqSection.tsx';
 import { QuickAnswer } from '../components/seo/QuickAnswer.tsx';
 import { Container } from '../components/ui/Container.tsx';
-import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { STORE_CONFIG } from '../config/store.ts';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.ts';
 
@@ -85,9 +85,11 @@ export function HowToPayCryptoPage() {
   const activeProvider =
     CRYPTO_PROVIDER_OPTIONS.find((opt) => opt.id === selectedId) ?? CRYPTO_PROVIDER_OPTIONS[0];
 
-  const whatsappHref = `${STORE_CONFIG.whatsappUrl}?text=${encodeURIComponent(
-    `Hi ${STORE_CONFIG.name}, I'm ready to send my completed crypto payment screenshot for my order on ${STORE_CONFIG.domain}.`
-  )}`;
+  const cryptoLinkParams = {
+    context: 'crypto' as const,
+    path: '/how-to-pay-with-crypto',
+    pageTitle: 'How to Pay with Crypto',
+  };
 
   useDocumentMeta({
     title: 'How to Buy & Pay with Crypto (Save 5%) | Silly Farms UK',
@@ -124,15 +126,14 @@ export function HowToPayCryptoPage() {
               <span>Shop &amp; Save 5%</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sf-btn-press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-bold text-white hover:bg-[#1ebe5d]"
-            >
-              <WhatsAppIcon className="h-4 w-4 text-white" />
-              <span>Need Help? Chat on WhatsApp</span>
-            </a>
+            <ContactChannelButtons
+              variant="labelled"
+              location="crypto"
+              pageType="crypto"
+              whatsappLabel="Help on WhatsApp"
+              telegramLabel="Help on Telegram"
+              linkParams={cryptoLinkParams}
+            />
           </div>
         </section>
 
@@ -248,16 +249,15 @@ export function HowToPayCryptoPage() {
               </div>
             </div>
 
-            <div className="flex shrink-0 flex-wrap gap-2.5">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sf-btn-press inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 text-xs font-bold text-white hover:bg-[#1ebe5d]"
-              >
-                <WhatsAppIcon className="h-4 w-4 text-white" />
-                <span>Send via WhatsApp</span>
-              </a>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <ContactChannelButtons
+                variant="labelled"
+                location="crypto"
+                pageType="crypto"
+                whatsappLabel="Send via WhatsApp"
+                telegramLabel="Send via Telegram"
+                linkParams={cryptoLinkParams}
+              />
               <a
                 href={`mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent(
                   'Crypto Payment Screenshot — Silly Farms UK'

@@ -13,8 +13,8 @@ import {
   Truck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { ContactChannelButtons } from '../components/contact/ContactChannelButtons.tsx';
 import { Container } from '../components/ui/Container.tsx';
-import { WhatsAppIcon } from '../components/ui/WhatsAppIcon.tsx';
 import { CHECKOUT_COUNTRIES, resolveShippingOption } from '../config/shipping.ts';
 import { STORE_CONFIG } from '../config/store.ts';
 import { useCart } from '../features/cart/CartContext.tsx';
@@ -60,6 +60,7 @@ interface PlacedOrderResponse {
     readonly cryptoDiscountMinorUnits: number;
     readonly shippingMinorUnits: number;
     readonly totalMinorUnits: number;
+    readonly contactOrderToken?: string;
   };
   readonly paymentInstructions: {
     readonly paymentMethod: PaymentMethod;
@@ -413,16 +414,19 @@ export function CheckoutPage() {
             </form>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <a
-              href={STORE_CONFIG.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#25D366] hover:underline"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Need help? Chat on WhatsApp</span>
-            </a>
+          <div className="flex flex-col items-center justify-center gap-4">
+            <ContactChannelButtons
+              variant="labelled"
+              location="order"
+              pageType="order"
+              whatsappLabel="Order Help on WhatsApp"
+              telegramLabel="Order Help on Telegram"
+              linkParams={{
+                context: 'order',
+                orderToken: order.contactOrderToken,
+                path: '/checkout',
+              }}
+            />
             <Link
               to="/collections/all"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#ffd875] hover:underline"
