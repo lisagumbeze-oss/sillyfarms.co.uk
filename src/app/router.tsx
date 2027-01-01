@@ -154,10 +154,38 @@ function StorefrontRoutes() {
   );
 }
 
+function SmartsuppRouteGuard() {
+  const { pathname } = useLocation();
+  const isAdminRoute = /^(\/[a-z]{2})?\/admin(\/|$)/i.test(pathname);
+
+  useEffect(() => {
+    const smartsupp = (window as unknown as { smartsupp?: (...args: unknown[]) => void }).smartsupp;
+    if (isAdminRoute) {
+      document.documentElement.setAttribute('data-hide-smartsupp', 'true');
+      try {
+        smartsupp?.('chat:close');
+        smartsupp?.('chat:hide');
+      } catch {
+        // ignore if Smartsupp is still initializing
+      }
+    } else {
+      document.documentElement.removeAttribute('data-hide-smartsupp');
+      try {
+        smartsupp?.('chat:show');
+      } catch {
+        // ignore if Smartsupp is still initializing
+      }
+    }
+  }, [isAdminRoute]);
+
+  return null;
+}
+
 export function AppRouter() {
   return (
     <>
       <ScrollToTopOnNavigate />
+      <SmartsuppRouteGuard />
       <Suspense fallback={<div className="min-h-screen bg-[#faf9f6]" />}>
         <Routes>
           <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />

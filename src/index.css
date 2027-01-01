@@ -71,6 +71,16 @@
   color: var(--sf-text-muted);
 }
 
+/* Hide Smartsupp live chat completely on admin routes */
+html[data-hide-smartsupp="true"] #chat-application,
+html[data-hide-smartsupp="true"] [id*="smartsupp" i],
+html[data-hide-smartsupp="true"] iframe[title*="Smartsupp" i],
+html[data-hide-smartsupp="true"] iframe[src*="smartsupp" i] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
