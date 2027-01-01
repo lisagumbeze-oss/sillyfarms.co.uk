@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:45:04.705Z",
+  "updatedAt": "2027-01-01T17:02:30.685Z",
   "totalWeeks": 12,
   "entries": [
     {
@@ -530,12 +530,12 @@
       "keyword": "silly farms",
       "contentType": "comparison-faq",
       "targetPage": "/",
-      "status": "queued",
+      "status": "published",
       "url": "/blog/silly-farms-delivery-pricing-bundle-guide",
-      "wordCount": 0,
+      "wordCount": 592,
       "gatePassed": true,
       "gateErrors": [],
-      "imageUrl": "/images/brand/hero-desktop.webp",
+      "imageUrl": "/images/collections/silly-bars.webp",
       "promotionChecklist": [
         "Share link on Silly Farms UK dispatch newsletter",
         "Post snippet & CTA on WhatsApp broadcast",
@@ -550,12 +550,12 @@
       "keyword": "silly farms mushroom chocolate",
       "contentType": "comparison-faq",
       "targetPage": "/collections/silly-bars",
-      "status": "queued",
+      "status": "published",
       "url": "/blog/silly-farms-mushroom-chocolate-delivery-pricing-bundle-guide",
-      "wordCount": 0,
+      "wordCount": 602,
       "gatePassed": true,
       "gateErrors": [],
-      "imageUrl": "/images/brand/hero-desktop.webp",
+      "imageUrl": "/images/collections/silly-bars.webp",
       "promotionChecklist": [
         "Share link on Silly Farms UK dispatch newsletter",
         "Post snippet & CTA on WhatsApp broadcast",

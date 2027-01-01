@@ -1,6 +1,6 @@
 # Silly Farms UK — 12-Week Auto-Blog Content Calendar
 
-Updated: 2026-12-30T16:45:04.705Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
+Updated: 2027-01-01T17:02:30.685Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09:00 Europe/London)
 
 | Week | Publish Date | Title | Keyword | Type | Target Page | Status |
 |---|---|---|---|---|---|---|
@@ -30,8 +30,8 @@ Updated: 2026-12-30T16:45:04.705Z | Cadence: 3 posts/week (Mon / Wed / Fri · 09
 | W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
 | W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
 | W9 | 2027-02-24 | How to Verify Lab Reports & Ingredients for Functional Mushroom  | `functional mushroom chocolate` | how-to-guide | `/about` | **published** |
-| W9 | 2027-02-26 | Silly Farms: Delivery, Pricing & Bundle Guide | `silly farms` | comparison-faq | `/` | **queued** |
-| W10 | 2027-03-01 | Silly Farms Mushroom Chocolate: Delivery, Pricing & Bundle Guide | `silly farms mushroom chocolate` | comparison-faq | `/collections/silly-bars` | **queued** |
+| W9 | 2027-02-26 | Silly Farms: Delivery, Pricing & Bundle Guide | `silly farms` | comparison-faq | `/` | **published** |
+| W10 | 2027-03-01 | Silly Farms Mushroom Chocolate: Delivery, Pricing & Bundle Guide | `silly farms mushroom chocolate` | comparison-faq | `/collections/silly-bars` | **published** |
 | W10 | 2027-03-03 | Silly Farms Dubai Chocolate: Delivery, Pricing & Bundle Guide | `silly farms dubai chocolate` | comparison-faq | `/products/dubai-chocolate` | **queued** |
 | W10 | 2027-03-05 | Silly Farms Mushroom Gummies: Delivery, Pricing & Bundle Guide | `silly farms mushroom gummies` | comparison-faq | `/collections/gummies` | **queued** |
 | W11 | 2027-03-08 | Silly Tabs: Delivery, Pricing & Bundle Guide | `silly tabs` | comparison-faq | `/collections/silly-tabs` | **queued** |
