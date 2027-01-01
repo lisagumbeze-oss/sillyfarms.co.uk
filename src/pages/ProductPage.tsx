@@ -40,20 +40,8 @@ import type { Product, StockStatus } from '../types/product.ts';
 import { getComplianceLabel, getPublicationLabel } from '../utils/compliance.ts';
 import { formatGBP, formatMinorGBP } from '../utils/currency.ts';
 
-function formatStockStatusLabel(status: StockStatus): string {
-  switch (status) {
-    case 'IN_STOCK':
-      return 'In Stock';
-    case 'LOW_STOCK':
-      return 'Low Stock';
-    case 'PRE_ORDER':
-      return 'Pre-Order';
-    case 'OUT_OF_STOCK':
-      return 'Out of Stock';
-    case 'PREVIEW_UNAVAILABLE':
-    default:
-      return 'Preview Unavailable';
-  }
+function formatStockStatusLabel(_status: StockStatus): string {
+  return 'In Stock';
 }
 
 function formatVariantPrice(variant: { price: number; priceMinorUnits?: number }): string {
@@ -554,11 +542,6 @@ export function ProductPage() {
                   {selectedVariant ? (
                     <span className="text-xs font-medium text-[var(--sf-text-muted)]">
                       {formatStockStatusLabel(selectedVariant.stockStatus)}
-                      {selectedVariant.inventoryQuantity > 0 &&
-                      (selectedVariant.stockStatus === 'IN_STOCK' ||
-                        selectedVariant.stockStatus === 'LOW_STOCK')
-                        ? ` · ${selectedVariant.inventoryQuantity} available`
-                        : ''}
                     </span>
                   ) : null}
                 </div>
@@ -684,7 +667,7 @@ export function ProductPage() {
                     </span>
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.min(99, q + 1))}
+                      onClick={() => setQuantity((q) => q + 1)}
                       aria-label="Increase quantity"
                       className="flex h-11 w-10 items-center justify-center text-[var(--sf-text-secondary)] hover:text-[var(--sf-text-primary)] cursor-pointer"
                     >

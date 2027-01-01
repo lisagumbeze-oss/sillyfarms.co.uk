@@ -1878,10 +1878,9 @@ export async function checkProductEligibilityInDb(productId: string, variantId?:
   }
   if (
     !selectedVariant ||
-    selectedVariant.variantStatus === 'ARCHIVED' ||
-    selectedVariant.inventoryQuantity <= 0
+    selectedVariant.variantStatus === 'ARCHIVED'
   ) {
-    reasons.push('OUT_OF_STOCK');
+    reasons.push('VARIANT_NOT_FOUND');
   }
 
   return {

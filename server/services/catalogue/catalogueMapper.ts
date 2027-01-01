@@ -121,8 +121,8 @@ function mapVariants(rows: readonly ProductVariantRow[]): ProductVariant[] {
       price: Number((v.priceMinorUnits / 100).toFixed(2)),
       compareAtPrice: null,
       currency: 'GBP',
-      stockStatus: v.availabilityStatus,
-      inventoryQuantity: Math.max(0, v.inventoryQuantity),
+      stockStatus: 'IN_STOCK',
+      inventoryQuantity: Math.max(999, v.inventoryQuantity),
     }));
 }
 

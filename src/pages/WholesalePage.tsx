@@ -274,7 +274,7 @@ export function WholesalePage() {
   );
 
   const setQty = (variantId: string, nextVal: number) => {
-    const clamped = Math.max(0, Math.min(500, Math.floor(Number.isFinite(nextVal) ? nextVal : 0)));
+    const clamped = Math.max(0, Math.floor(Number.isFinite(nextVal) ? nextVal : 0));
     setQuantities((prev) => ({ ...prev, [variantId]: clamped }));
   };
 
@@ -291,12 +291,12 @@ export function WholesalePage() {
     for (const line of lines) {
       const [rawSku, rawQty] = line.split(/[:,=\s]+/);
       if (!rawSku) continue;
-      const qty = Math.max(1, Math.min(500, Number.parseInt(rawQty ?? '6', 10) || 6));
+      const qty = Math.max(1, Number.parseInt(rawQty ?? '6', 10) || 6);
       const matched = allVariantRows.find(
         (r) => r.sku.toLowerCase() === rawSku.trim().toLowerCase()
       );
       if (matched) {
-        next[matched.variantId] = Math.min(500, (next[matched.variantId] ?? 0) + qty);
+        next[matched.variantId] = (next[matched.variantId] ?? 0) + qty;
         added += 1;
       }
     }
@@ -724,7 +724,6 @@ export function WholesalePage() {
                             <input
                               type="number"
                               min={0}
-                              max={500}
                               value={qty}
                               aria-label={`${row.product.name} (${row.variantTitle}) quantity`}
                               onChange={(e) =>

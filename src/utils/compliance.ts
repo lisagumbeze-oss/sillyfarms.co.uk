@@ -53,12 +53,6 @@ export function evaluateProductLaunchEligibility(
 
   if (!variant) {
     reasons.push('VARIANT_NOT_FOUND');
-  } else if (
-    variant.stockStatus === 'OUT_OF_STOCK' ||
-    variant.stockStatus === 'PREVIEW_UNAVAILABLE' ||
-    variant.inventoryQuantity <= 0
-  ) {
-    reasons.push('OUT_OF_STOCK');
   }
 
   const purchasable = reasons.length === 0;

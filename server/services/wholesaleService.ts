@@ -176,25 +176,6 @@ export async function computeServerWholesaleQuote(
       throw err;
     }
 
-    if (variant.availabilityStatus === 'OUT_OF_STOCK') {
-      const err = new Error(`${prod.name} (${variant.variantName}) is currently out of stock.`) as Error & {
-        status?: number;
-      };
-      err.status = 400;
-      throw err;
-    }
-
-    if (
-      variant.inventoryQuantity > 0 &&
-      item.quantity > variant.inventoryQuantity
-    ) {
-      const err = new Error(
-        `Requested quantity (${item.quantity}) for ${prod.name} exceeds available stock (${variant.inventoryQuantity}).`
-      ) as Error & { status?: number };
-      err.status = 400;
-      throw err;
-    }
-
     basketInputs.push({
       productId: prod.id,
       productSlug: prod.slug,
@@ -210,7 +191,7 @@ export async function computeServerWholesaleQuote(
     metaByVariantId.set(variant.id, {
       size: variant.size ?? null,
       packaging: variant.packaging ?? null,
-      availabilityStatus: variant.availabilityStatus,
+      availabilityStatus: 'IN_STOCK',
     });
   }
 

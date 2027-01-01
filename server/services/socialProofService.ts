@@ -509,24 +509,7 @@ export function buildSocialProofFromData(input: {
     }
   }
 
-  if (config.fallbackTypesEnabled.lowStock) {
-    for (const prod of eligibleList) {
-      if (prod.lowStockCount !== null && prod.lowStockCount > 0 && prod.lowStockCount <= 5) {
-        fallbackItems.push({
-          id: buildEphemeralNoticeId(`lowstock:${prod.id}`),
-          type: 'low_stock',
-          productId: prod.id,
-          productName: prod.name,
-          productImage: prod.imageUrl,
-          productUrl: `/products/${prod.slug}`,
-          productKind: 'retail',
-          locationLabel: 'UK Stock',
-          timeBucket: `Only ${prod.lowStockCount} left`,
-          subtitle: `Low stock · Only ${prod.lowStockCount} remaining`,
-        });
-      }
-    }
-  }
+  // Low-stock / scarcity notices disabled: inventory is unlimited and always in stock.
 
   if (config.fallbackTypesEnabled.deliveryInfo && eligibleList.length > 0) {
     const leadProd = bySlug.get(BEST_SELLER_SLUGS[0]) ?? eligibleList[0];
@@ -628,12 +611,7 @@ export async function getSocialProofFeed(options?: {
         inventoryQuantity: productVariants.inventoryQuantity,
       })
       .from(productVariants)
-      .where(
-        and(
-          eq(productVariants.variantStatus, 'ACTIVE'),
-          inArray(productVariants.availabilityStatus, ['IN_STOCK', 'LOW_STOCK'])
-        )
-      ),
+      .where(eq(productVariants.variantStatus, 'ACTIVE')),
     db
       .select({
         productId: productCollections.productId,
@@ -645,17 +623,9 @@ export async function getSocialProofFeed(options?: {
 
   const stockByProductId = new Map<string, { inStock: boolean; lowStockCount: number | null }>();
   for (const v of variantRows) {
-    const prev = stockByProductId.get(v.productId);
-    const lowCount =
-      v.availabilityStatus === 'LOW_STOCK' && v.inventoryQuantity > 0
-        ? v.inventoryQuantity
-        : null;
     stockByProductId.set(v.productId, {
       inStock: true,
-      lowStockCount:
-        prev?.lowStockCount !== null && prev?.lowStockCount !== undefined
-          ? prev.lowStockCount
-          : lowCount,
+      lowStockCount: null,
     });
   }
 
@@ -676,8 +646,8 @@ export async function getSocialProofFeed(options?: {
       category: p.category,
       imageUrl: firstImg,
       collectionSlug: collectionByProductId.get(p.id) ?? 'all',
-      inStock: Boolean(stock?.inStock),
-      lowStockCount: stock?.lowStockCount ?? null,
+      inStock: true,
+      lowStockCount: null,
     };
   });
 

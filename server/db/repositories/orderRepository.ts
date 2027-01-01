@@ -259,13 +259,13 @@ export async function calculateManualCheckoutQuote(
     }
   }
 
-  // Merge duplicate variants
+  // Merge duplicate variants (unlimited inventory)
   const qtyByVariant = new Map<string, { productId: string; variantId: string; quantity: number }>();
   for (const item of rawItems) {
-    const safeQty = Math.max(1, Math.min(500, Math.floor(item.quantity)));
+    const safeQty = Math.max(1, Math.floor(item.quantity));
     const existing = qtyByVariant.get(item.variantId);
     if (existing) {
-      existing.quantity = Math.min(500, existing.quantity + safeQty);
+      existing.quantity = existing.quantity + safeQty;
     } else {
       qtyByVariant.set(item.variantId, {
         productId: item.productId,

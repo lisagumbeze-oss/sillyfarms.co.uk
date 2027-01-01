@@ -59,14 +59,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const targetVariant = variant ?? product.variants[0];
       if (!targetVariant) return;
       const primaryImg = product.images.find((i) => i.isPrimary) ?? product.images[0];
-      const safeQty = Math.max(1, Math.min(500, quantity));
+      const safeQty = Math.max(1, quantity);
 
       setItems((prev) => {
         const existing = prev.find((i) => i.variantId === targetVariant.id);
         if (existing) {
           return prev.map((i) =>
             i.variantId === targetVariant.id
-              ? { ...i, quantity: Math.min(500, i.quantity + safeQty) }
+              ? { ...i, quantity: i.quantity + safeQty }
               : i
           );
         }
@@ -106,7 +106,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (existingIdx >= 0) {
             next[existingIdx] = {
               ...next[existingIdx],
-              quantity: Math.min(500, next[existingIdx].quantity + entry.quantity),
+              quantity: next[existingIdx].quantity + entry.quantity,
             };
           } else {
             next.push({
@@ -118,7 +118,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
               sku: v.sku,
               unitPrice: v.price,
               currency: 'GBP',
-              quantity: Math.min(500, entry.quantity),
+              quantity: entry.quantity,
               imageUrl: img?.url ?? '',
               imageAlt: img?.alt ?? entry.product.name,
               isPreviewReservationOnly: true,
@@ -142,7 +142,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           if (!v || entry.quantity <= 0) continue;
           const img = entry.product.images.find((i) => i.isPrimary) ?? entry.product.images[0];
           const existingIdx = next.findIndex((i) => i.variantId === v.id);
-          const safeQty = Math.min(500, Math.max(1, Math.floor(entry.quantity)));
+          const safeQty = Math.max(1, Math.floor(entry.quantity));
           if (existingIdx >= 0) {
             next[existingIdx] = {
               ...next[existingIdx],
@@ -177,7 +177,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       prev
         .map((item) =>
           item.variantId === variantId
-            ? { ...item, quantity: Math.max(0, Math.min(500, item.quantity + delta)) }
+            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
             : item
         )
         .filter((item) => item.quantity > 0)

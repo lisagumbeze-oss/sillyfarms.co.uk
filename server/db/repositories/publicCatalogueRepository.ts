@@ -411,7 +411,6 @@ export async function listPublicProductsFromDb(
           WHERE pv.product_id = ${products.id}
             AND pv.variant_status = 'ACTIVE'
             AND pv.price_minor_units > 0
-            AND pv.availability_status IN ('IN_STOCK', 'LOW_STOCK')
         )`
       );
     } else if (filters.availability === 'pre-order') {
@@ -800,12 +799,6 @@ export async function evaluateDbCheckoutItemEligibility(
   }
   if (!selectedVariant || selectedVariant.variantStatus === 'ARCHIVED') {
     reasons.push('VARIANT_NOT_FOUND');
-  } else if (
-    selectedVariant.availabilityStatus === 'OUT_OF_STOCK' ||
-    selectedVariant.availabilityStatus === 'PREVIEW_UNAVAILABLE' ||
-    selectedVariant.inventoryQuantity <= 0
-  ) {
-    reasons.push('OUT_OF_STOCK');
   }
 
   const mappedComplianceStatus =
