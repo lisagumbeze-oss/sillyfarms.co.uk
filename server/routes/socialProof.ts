@@ -58,7 +58,7 @@ socialProofRouter.get('/social-proof', async (req, res, next) => {
     });
 
     const payload = await getSocialProofFeed();
-    res.setHeader('Cache-Control', 'public, max-age=120');
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
     res.json(payload);
   } catch (err) {
     next(err);

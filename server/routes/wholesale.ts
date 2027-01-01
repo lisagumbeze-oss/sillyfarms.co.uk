@@ -63,6 +63,7 @@ const inquirySchema = z.object({
 });
 
 wholesaleRouter.get('/config', (_req, res) => {
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   res.json(loadWholesaleConfig());
 });
 

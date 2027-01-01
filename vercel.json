@@ -6,7 +6,7 @@
   "regions": ["lhr1"],
   "functions": {
     "api/index.ts": {
-      "maxDuration": 30
+      "maxDuration": 10
     }
   },
   "rewrites": [

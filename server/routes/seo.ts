@@ -73,6 +73,7 @@ seoRouter.get('/robots.txt', (_req, res) => {
     '',
     `Sitemap: ${env.appUrl}/sitemap.xml`,
   ];
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.type('text/plain').send(`${lines.join('\n')}\n`);
 });
 
@@ -112,7 +113,7 @@ seoRouter.get('/sitemap.xml', async (_req, res) => {
       priority: '0.8',
       changefreq: 'weekly',
     }));
-    res.setHeader('Cache-Control', 'public, max-age=30, stale-while-revalidate=60');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   } catch {
     res.setHeader('Cache-Control', 'no-store');
   }
@@ -165,5 +166,6 @@ ${itemsXml}
   </channel>
 </rss>
 `;
+  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
   res.type('application/rss+xml').send(rss);
 });

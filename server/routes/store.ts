@@ -29,6 +29,7 @@ storeRouter.get('/health', async (_req, res) => {
 
 storeRouter.get('/store/config', (_req, res) => {
   const env = getServerEnv();
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   res.json({
     storeName: env.storeName,
     domain: env.storeDomain,
@@ -46,6 +47,7 @@ storeRouter.get('/promos/active', (_req, res) => {
     killSwitch === 'false' || killSwitch === '0'
       ? { ...DEFAULT_SEASONAL_PROMO, enabled: false }
       : DEFAULT_SEASONAL_PROMO;
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   res.json({
     active: isSeasonalPromoActive(config),
     promo: config,
