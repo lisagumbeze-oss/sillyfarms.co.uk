@@ -10,13 +10,17 @@ import {
 
 async function main() {
   const cmd = process.argv[2] ?? 'dry-run';
+  const rest = process.argv.slice(3);
+  const roundArg = rest.find((a) => a.startsWith('--round='))?.slice('--round='.length);
+  const dateArg = rest.find((a) => a.startsWith('--date='))?.slice('--date='.length);
 
   if (cmd === 'dry-run') {
     const config = loadPriceCutConfig();
-    const variants = await fetchCatalogForPriceCut();
+    const variants = await fetchCatalogForPriceCut(config.seed);
     const summary = buildPriceCutPlan(variants, config);
-    const dateTag = new Date().toISOString().slice(0, 10);
-    const csvPath = writePreviewCsv(summary, dateTag);
+    const dateTag = dateArg || new Date().toISOString().slice(0, 10);
+    const previewTag = roundArg ? `${roundArg}-${dateTag}` : dateTag;
+    const csvPath = writePreviewCsv(summary, previewTag);
 
     console.log('=== SILLY FARMS UK PRICE CUT DRY-RUN ===');
     console.log(`CSV Report: ${csvPath}`);
@@ -45,18 +49,28 @@ async function main() {
   }
 
   if (cmd === 'apply') {
-    const res = await applyPriceCut();
-    console.log('=== APPLIED PRICE CUT ===', res);
+    const res = await applyPriceCut({ roundTag: roundArg, dateTag: dateArg });
+    console.log('=== APPLIED PRICE CUT ===', {
+      batchId: res.batchId,
+      backupPath: res.backupPath,
+      adjustmentsPath: res.adjustmentsPath,
+      appliedCount: res.appliedCount,
+      minEffectivePercent: res.summary.minEffectivePercent,
+      averageEffectivePercent: res.summary.averageEffectivePercent,
+      maxEffectivePercent: res.summary.maxEffectivePercent,
+      catalogValueBeforeGBP: (res.summary.catalogValueBeforeMinorUnits / 100).toFixed(2),
+      catalogValueAfterGBP: (res.summary.catalogValueAfterMinorUnits / 100).toFixed(2),
+    });
     return;
   }
 
   if (cmd === 'rollback') {
-    const batchId = process.argv[3];
-    if (!batchId) {
-      throw new Error('Usage: npm run prices:rollback -- <batchId>');
+    const batchIdOrBackup = process.argv[3];
+    if (!batchIdOrBackup) {
+      throw new Error('Usage: npm run prices:rollback -- <batchId | backupJsonPath>');
     }
-    const restored = await rollbackPriceCut(batchId);
-    console.log(`=== ROLLED BACK ${restored} VARIANTS FOR BATCH ${batchId} ===`);
+    const restored = await rollbackPriceCut(batchIdOrBackup);
+    console.log(`=== ROLLED BACK ${restored} VARIANTS FOR ${batchIdOrBackup} ===`);
     return;
   }
 

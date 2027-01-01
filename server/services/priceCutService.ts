@@ -334,8 +334,12 @@ export function buildPriceCutPlan(
   };
 }
 
-export async function fetchCatalogForPriceCut(): Promise<CatalogVariantInput[]> {
+export async function fetchCatalogForPriceCut(seedId?: string): Promise<CatalogVariantInput[]> {
   const db = requireDb();
+  const adjustmentFilter = seedId
+    ? and(isNull(priceAdjustments.rolledBackAt), eq(priceAdjustments.seedId, seedId))
+    : isNull(priceAdjustments.rolledBackAt);
+
   const [variantRows, activeAdjustments] = await Promise.all([
     db
       .select({
@@ -358,7 +362,7 @@ export async function fetchCatalogForPriceCut(): Promise<CatalogVariantInput[]> 
         originalPriceMinorUnits: priceAdjustments.originalPriceMinorUnits,
       })
       .from(priceAdjustments)
-      .where(isNull(priceAdjustments.rolledBackAt)),
+      .where(adjustmentFilter),
   ]);
 
   const activeMap = new Map(activeAdjustments.map((a) => [a.variantId, a.originalPriceMinorUnits]));
@@ -416,28 +420,57 @@ export function writePreviewCsv(summary: PriceCutSummary, dateTag: string): stri
   return outPath;
 }
 
-export async function applyPriceCut(): Promise<{
+export async function applyPriceCut(options?: {
+  readonly roundTag?: string;
+  readonly dateTag?: string;
+}): Promise<{
   readonly batchId: string;
   readonly backupPath: string;
+  readonly adjustmentsPath: string;
   readonly appliedCount: number;
+  readonly summary: PriceCutSummary;
 }> {
   const db = requireDb();
   const config = loadPriceCutConfig();
-  const variants = await fetchCatalogForPriceCut();
+  const variants = await fetchCatalogForPriceCut(config.seed);
   const summary = buildPriceCutPlan(variants, config);
   const toChange = summary.rows.filter((r) => r.status === 'CHANGED');
 
-  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
-  const batchId = `cut-${stamp}`;
-  const backupPath = path.resolve(SEO_DIR, `price-backup-${stamp}.json`);
+  const nowIso = new Date().toISOString();
+  const stamp = nowIso.replace(/[:.]/g, '-');
+  const roundTag = options?.roundTag?.trim();
+  const dateTag = options?.dateTag?.trim() || nowIso.slice(0, 10);
+  const batchId = roundTag ? `cut-${roundTag}-${dateTag}` : `cut-${stamp}`;
+  const backupFilename = roundTag
+    ? `price-backup-${roundTag}-${dateTag}.json`
+    : `price-backup-${stamp}.json`;
+  const backupPath = path.resolve(SEO_DIR, backupFilename);
+  const adjustmentsFilename = roundTag
+    ? `price-adjustments-${roundTag}.json`
+    : `price-adjustments-${stamp}.json`;
+  const adjustmentsPath = path.resolve(SEO_DIR, adjustmentsFilename);
 
+  // Backup ALL current live prices before any mutation
   fs.writeFileSync(
     backupPath,
     JSON.stringify(
       {
         batchId,
         seed: config.seed,
-        createdAt: new Date().toISOString(),
+        createdAt: nowIso,
+        totalVariants: variants.length,
+        liveSnapshot: variants.map((v) => ({
+          productId: v.productId,
+          productName: v.productName,
+          productSlug: v.productSlug,
+          category: v.category,
+          variantId: v.variantId,
+          variantName: v.variantName,
+          sku: v.sku,
+          currency: v.currency,
+          priceMinorUnits: v.priceMinorUnits,
+          variantStatus: v.variantStatus,
+        })),
         items: toChange,
       },
       null,
@@ -447,7 +480,7 @@ export async function applyPriceCut(): Promise<{
   );
 
   if (toChange.length === 0) {
-    return { batchId, backupPath, appliedCount: 0 };
+    return { batchId, backupPath, adjustmentsPath, appliedCount: 0, summary };
   }
 
   await db.transaction(async (tx) => {
@@ -475,17 +508,97 @@ export async function applyPriceCut(): Promise<{
     }
   });
 
-  return { batchId, backupPath, appliedCount: toChange.length };
+  fs.writeFileSync(
+    adjustmentsPath,
+    JSON.stringify(
+      {
+        batchId,
+        seedId: config.seed,
+        mode: config.mode,
+        appliedAt: nowIso,
+        backupPath,
+        totalVariants: summary.totalVariants,
+        changedCount: summary.changedCount,
+        skippedCount: summary.skippedCount,
+        minEffectivePercent: summary.minEffectivePercent,
+        averageEffectivePercent: summary.averageEffectivePercent,
+        medianEffectivePercent: summary.medianEffectivePercent,
+        maxEffectivePercent: summary.maxEffectivePercent,
+        catalogValueBeforeMinorUnits: summary.catalogValueBeforeMinorUnits,
+        catalogValueAfterMinorUnits: summary.catalogValueAfterMinorUnits,
+        items: toChange,
+      },
+      null,
+      2
+    ),
+    'utf8'
+  );
+
+  return { batchId, backupPath, adjustmentsPath, appliedCount: toChange.length, summary };
 }
 
-export async function rollbackPriceCut(batchId: string): Promise<number> {
+export async function rollbackPriceCut(batchIdOrBackupPath: string): Promise<number> {
   const db = requireDb();
+
+  // Support rolling back directly from a backup JSON file path (or filename in seo/)
+  const resolvedBackup = fs.existsSync(batchIdOrBackupPath)
+    ? batchIdOrBackupPath
+    : fs.existsSync(path.resolve(SEO_DIR, batchIdOrBackupPath))
+      ? path.resolve(SEO_DIR, batchIdOrBackupPath)
+      : null;
+
+  if (resolvedBackup) {
+    const backupData = JSON.parse(fs.readFileSync(resolvedBackup, 'utf8')) as {
+      batchId?: string;
+      liveSnapshot?: Array<{ variantId: string; priceMinorUnits: number }>;
+      items?: Array<{ variantId: string; oldPriceMinorUnits: number }>;
+    };
+    const restoreTargets =
+      backupData.liveSnapshot?.map((v) => ({
+        variantId: v.variantId,
+        originalPriceMinorUnits: v.priceMinorUnits,
+      })) ??
+      backupData.items?.map((i) => ({
+        variantId: i.variantId,
+        originalPriceMinorUnits: i.oldPriceMinorUnits,
+      })) ??
+      [];
+
+    if (restoreTargets.length === 0) return 0;
+
+    await db.transaction(async (tx) => {
+      const now = new Date();
+      for (const target of restoreTargets) {
+        await tx
+          .update(productVariants)
+          .set({
+            priceMinorUnits: target.originalPriceMinorUnits,
+            updatedAt: now,
+          })
+          .where(eq(productVariants.id, target.variantId));
+      }
+      if (backupData.batchId) {
+        await tx
+          .update(priceAdjustments)
+          .set({ rolledBackAt: now })
+          .where(
+            and(
+              eq(priceAdjustments.adjustmentBatchId, backupData.batchId),
+              isNull(priceAdjustments.rolledBackAt)
+            )
+          );
+      }
+    });
+
+    return restoreTargets.length;
+  }
+
   const rows = await db
     .select()
     .from(priceAdjustments)
     .where(
       and(
-        eq(priceAdjustments.adjustmentBatchId, batchId),
+        eq(priceAdjustments.adjustmentBatchId, batchIdOrBackupPath),
         isNull(priceAdjustments.rolledBackAt)
       )
     );
